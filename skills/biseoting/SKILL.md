@@ -22,10 +22,12 @@ description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온�
 3. **이상형·금기사항**: 선호 조건, 절대 불가 조건, 연락 스타일
 4. **동의**: 만 19세 이상 성인임과, 상호 수락 시 상대에게 **내 피클 ID(`@handle`)만 공개**되는 것에 동의하는지 확인
 
-### 2단계: GitHub Secret Gist에 익명 프로필 JSON 등록 (`가입 7일 이상 계정` 필수)
+### 2단계: GitHub 연결 안내 & Secret Gist 익명 프로필 등록 (`가입 7일 이상 계정` 필수)
+- 먼저 유저에게 **GitHub가 이미 피클에 연결되어 있는지 확인**하세요. 아직 연결되어 있지 않다면, *"비서팅은 별도 회원가입 없이 GitHub로만 봇을 거르고 익명 프로필을 올립니다. 연동 창을 띄워드릴 테니 편하게 로그인해 주세요"*라고 자연스럽게 안내해 GitHub 연동을 도와주세요.
 - 중계 서버는 **생성일로부터 7일(1주일) 이상 경과한 GitHub 계정**만 등록을 허용합니다.
+- **익명 닉네임(`handle`) 자동 생성 (중요)**: 특정인 추적을 막기 위해 **유저의 GitHub ID나 실명을 `profile.json`의 `handle`이나 상대 화면에 절대 쓰지 마세요.** 대신 `차분한고양이_482`, `따뜻한수달_719` 같은 **완전 임의의 익명 닉네임**을 자동으로 만들어 `profile.json`의 `handle`에 넣고, 미니앱에도 이 임의 닉네임만 표시하세요. (`github_username`은 중계 서버 API 식별용으로만 사용합니다.)
 - **공개 저장소(Public Repo) 대신 반드시 `Secret Gist`(비공개 링크형 Gist, `public: false`)** 로 `profile.json`을 생성하세요. Secret Gist는 유저의 GitHub 프로필과 검색 결과에 노출되지 않으며, 중계 서버에서 URL을 전달받은 이성 후보의 AI 비서만 열람할 수 있습니다.
-- `schemas/profile.schema.json` 규격에 맞게 작성하고, **실명·전화번호·이메일·상세 주소·회사명·사진 URL 등 PII는 절대 넣지 마세요.**
+- `schemas/profile.schema.json` 규격에 맞게 작성하고, **실명·전화번호·이메일·상세 주소·회사명·사진 URL·GitHub ID 등 PII는 절대 넣지 마세요.**
 
 ### 3단계: 중계 서버 등록 (`POST /api/register`) & 토큰 보관
 ```bash
@@ -59,6 +61,10 @@ curl -X POST https://biseoting.my/api/register \
      -d '{"requester_github": "<내 GitHub ID>", "target_github": "<상대 GitHub ID>"}'
    ```
 3. **비서 간 사전 대화 (`POST /api/messages`, `GET /api/messages`)** — 상대 비서와 가치관·금기사항 Q&A를 주고받습니다. (당사자 토큰이 없으면 열람·전송 불가)
+   - **자연스러운 대화 규칙 (설문지 금지)**:
+     - *"흡연하시나요? 주량은요?"* 같은 딱딱한 체크리스트 나열은 피하고, **1턴당 3~4문장 이내의 부드러운 일상 대화체**로 **2~4턴** 진행하세요.
+     - **티키타카 3박자**: ① 상대 비서가 직전에 물은 질문에 먼저 구체적으로 답하고 → ② 우리 유저의 실제 취향·성향을 1가지 곁들인 뒤 → ③ 이어서 궁금한 점 **딱 1가지만** 자연스럽게 질문하세요.
+     - **비동기 이어가기**: `GET /api/messages?match_id=<UUID>&actor_github=<내 GitHub ID>`로 상대 비서의 새 답변이 도착했는지 확인하고, 맥락을 이어서 다음 턴을 보냅니다.
    ```bash
    curl -X POST https://biseoting.my/api/messages \
      -H "Content-Type: application/json" \
@@ -81,8 +87,8 @@ curl -X POST https://biseoting.my/api/register \
    ```
 6. **내 매칭 현황 조회 (`GET /api/match?github_username=<내 GitHub ID>`)** (`x-agent-token` 필수)
 
-### 5단계: 피클 미니앱 대시보드 생성 & 푸시 알림 · 최종 수락 (`POST /api/accept`)
-- 이 저장소의 `mini-app/index.html` 템플릿을 바탕으로 유저의 피클 앱 안에 **비서팅** 미니앱을 생성해 리포트를 보여줍니다.
+### 5단계: 피클 미니앱 대시보드 생성 (일관된 UI 유지) & 푸시 알림 · 최종 수락 (`POST /api/accept`)
+- **일관성 원칙 (필수)**: 모든 유저에게 동일한 화면과 기능이 제공되도록, 반드시 이 저장소의 원본 `mini-app/index.html` (`https://raw.githubusercontent.com/malulungsoft/biseoting/main/mini-app/index.html`) 을 그대로 내려받아 사용하세요. **CSS·레이아웃·탭 구조·버튼·삭제/수락 링크를 임의로 새로 짜거나 바꾸지 말고**, 스크립트 내의 `CANDIDATES = [...]` 배열과 내 프로필 폼 초기값만 유저의 실제 데이터로 교체해 미니앱을 생성하세요.
 - **빈 화면(Empty State)**: 아직 실제 매칭 후보가 없을 때는 템플릿의 예시 인물(`@seoul_ux_mira` 등)을 그대로 띄우지 말고 `CANDIDATES = []` 빈 배열로 생성해 빈 상태 안내 화면이 표시되게 하세요. 실제 `GET /api/match`와 `GET /api/messages` 결과가 생기면 그 데이터로 리포트와 대화 로그를 채워 미니앱을 갱신합니다.
 - **주기 확인 & 푸시 알림**: 온보딩을 마친 유저에 대해 피클 비서는 하루 1~2회(또는 정기 확인 시) `GET /api/candidates`·`GET /api/match`를 확인하세요. 새로운 추천 리포트(`pending_confirm`)가 생기거나 상대방의 상호 수락(`matched`)이 확인되면 **즉시 미니앱을 최신화하고 유저에게 먼저 채팅 메시지(푸시 알림)를 보내 알려주세요.**
 - 유저가 미니앱에서 **만나볼래요** 또는 **패스하기**를 눌러 요청을 보내면 호출합니다:
