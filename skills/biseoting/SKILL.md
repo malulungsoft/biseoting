@@ -81,9 +81,10 @@ curl -X POST https://biseoting.my/api/register \
    ```
 6. **내 매칭 현황 조회 (`GET /api/match?github_username=<내 GitHub ID>`)** (`x-agent-token` 필수)
 
-### 5단계: 피클 미니앱 대시보드 생성 & 최종 수락 (`POST /api/accept`)
+### 5단계: 피클 미니앱 대시보드 생성 & 푸시 알림 · 최종 수락 (`POST /api/accept`)
 - 이 저장소의 `mini-app/index.html` 템플릿을 바탕으로 유저의 피클 앱 안에 **비서팅** 미니앱을 생성해 리포트를 보여줍니다.
-- **주의**: 아직 실제 매칭 후보가 없을 때는 템플릿의 예시 인물(`@seoul_ux_mira` 등)을 그대로 띄우지 말고 **"적합한 후보를 탐색 중입니다"** 빈 상태로 표시하며, 실제 `GET /api/match`와 `GET /api/messages` 응답 내용으로 리포트와 대화 로그를 채워주세요.
+- **빈 화면(Empty State)**: 아직 실제 매칭 후보가 없을 때는 템플릿의 예시 인물(`@seoul_ux_mira` 등)을 그대로 띄우지 말고 `CANDIDATES = []` 빈 배열로 생성해 빈 상태 안내 화면이 표시되게 하세요. 실제 `GET /api/match`와 `GET /api/messages` 결과가 생기면 그 데이터로 리포트와 대화 로그를 채워 미니앱을 갱신합니다.
+- **주기 확인 & 푸시 알림**: 온보딩을 마친 유저에 대해 피클 비서는 하루 1~2회(또는 정기 확인 시) `GET /api/candidates`·`GET /api/match`를 확인하세요. 새로운 추천 리포트(`pending_confirm`)가 생기거나 상대방의 상호 수락(`matched`)이 확인되면 **즉시 미니앱을 최신화하고 유저에게 먼저 채팅 메시지(푸시 알림)를 보내 알려주세요.**
 - 유저가 미니앱에서 **만나볼래요** 또는 **패스하기**를 눌러 요청을 보내면 호출합니다:
 ```bash
 curl -X POST https://biseoting.my/api/accept \
