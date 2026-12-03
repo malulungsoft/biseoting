@@ -476,8 +476,18 @@
 
           <div id="match-action-area">
             <div class="actions">
-              <button class="btn btn-ghost" onclick="setDecision('passed')">패스하기</button>
-              <button class="btn btn-primary" onclick="setDecision('accepted')">만나볼래요 (후불 티켓)</button>
+              <a
+                href="prompt:비서팅 오늘의 매칭 후보는 패스할게요. 다음 후보를 찾아주세요."
+                class="btn btn-ghost"
+                style="text-decoration:none; text-align:center;"
+                onclick="setDecision('passed')"
+              >패스하기</a>
+              <a
+                href="prompt:비서팅 오늘의 매칭 후보를 만나볼게요! 수락 처리해 주세요."
+                class="btn btn-primary"
+                style="text-decoration:none; text-align:center;"
+                onclick="setDecision('accepted')"
+              >만나볼래요</a>
             </div>
           </div>
         </div>
@@ -733,8 +743,18 @@
       } else {
         area.innerHTML = `
           <div class="actions">
-            <button class="btn btn-ghost" onclick="setDecision('passed')">패스하기</button>
-            <button class="btn btn-primary" onclick="setDecision('accepted')">만나볼래요 (후불 티켓)</button>
+            <a
+              href="prompt:비서팅 오늘의 매칭 후보는 패스할게요. 다음 후보를 찾아주세요."
+              class="btn btn-ghost"
+              style="text-decoration:none; text-align:center;"
+              onclick="setDecision('passed')"
+            >패스하기</a>
+            <a
+              href="prompt:비서팅 오늘의 매칭 후보를 만나볼게요! 수락 처리해 주세요."
+              class="btn btn-primary"
+              style="text-decoration:none; text-align:center;"
+              onclick="setDecision('accepted')"
+            >만나볼래요</a>
           </div>`;
       }
     }
