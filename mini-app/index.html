@@ -622,8 +622,11 @@
           <div class="handle" style="margin-bottom:12px;">내 익명 프로필 설정</div>
           <div class="form-grid">
             <div>
-              <label for="f-handle">익명 핸들 (실명 금지)</label>
-              <input id="f-handle" type="text" value="ax_builder_seoul" />
+              <label for="f-handle">임의 익명 닉네임 (GitHub ID·실명 자동 비노출)</label>
+              <div style="display:flex; gap:8px;">
+                <input id="f-handle" type="text" value="" placeholder="자동 생성 중..." style="flex:1;" />
+                <button type="button" class="btn btn-ghost" style="padding:8px 12px; font-size:12.5px; white-space:nowrap;" onclick="regenHandle()">🎲 변경</button>
+              </div>
             </div>
             <div class="form-row-2">
               <div>
@@ -1006,13 +1009,27 @@
       });
     });
 
+    const ADJ = ["차분한", "따뜻한", "유쾌한", "산뜻한", "포근한", "단단한", "다정한", "명랑한"];
+    const NOUN = ["고양이", "수달", "여우", "코알라", "펭귄", "래서판다", "사슴", "돌고래"];
+    function makeRandomHandle() {
+      const a = ADJ[Math.floor(Math.random() * ADJ.length)];
+      const n = NOUN[Math.floor(Math.random() * NOUN.length)];
+      const num = Math.floor(100 + Math.random() * 900);
+      return `${a}${n}_${num}`;
+    }
+    function regenHandle() {
+      document.getElementById("f-handle").value = makeRandomHandle();
+      updatePreview();
+    }
+
     function getFormProfile() {
       const birthYear = parseInt(document.getElementById("f-birth").value, 10) || 1991;
       const heightCm = parseInt(document.getElementById("f-height").value, 10) || 176;
       const weightKg = parseInt(document.getElementById("f-weight").value, 10) || 72;
+      const rawHandle = document.getElementById("f-handle").value.trim().replace(/[^가-힣a-zA-Z0-9_-]/g, "");
       return {
         schema_version: "1.0.0",
-        handle: document.getElementById("f-handle").value.replace(/[^a-zA-Z0-9_-]/g, "") || "ax_builder_seoul",
+        handle: rawHandle || makeRandomHandle(),
         basic: {
           gender: document.getElementById("f-gender").value,
           birth_year: Math.min(2006, Math.max(1970, birthYear)),
@@ -1095,6 +1112,9 @@
           if (p.dating_values && p.dating_values.contact_frequency) document.getElementById("f-contact").value = p.dating_values.contact_frequency;
           if (p.dating_values && p.dating_values.one_line_bio) document.getElementById("f-bio").value = p.dating_values.one_line_bio;
         } catch (e) {}
+      }
+      if (!document.getElementById("f-handle").value.trim()) {
+        document.getElementById("f-handle").value = makeRandomHandle();
       }
       updatePreview();
     }
