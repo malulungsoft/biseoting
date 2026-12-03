@@ -91,5 +91,12 @@ curl -X POST https://biseoting.my/api/accept \
 - **양쪽 모두 수락**: `{ ok: true, status: "matched", partner_pickle_id: "@상대_피클_ID" }`
 - 매칭이 성사되면 유저에게 상대의 피클 ID를 안내하고, 이후 연락·만남은 두 사람과 각자의 비서가 직접 이어갑니다.
 
+## 탈퇴 및 데이터 삭제 (`DELETE /api/register`)
+유저가 "비서팅 탈퇴해줘"라고 요청하면 본인 `x-agent-token`으로 프로필·매칭·사전 대화 기록을 즉시 삭제할 수 있습니다:
+```bash
+curl -X DELETE "https://biseoting.my/api/register?github_username=<유저 GitHub ID>" \
+  -H "x-agent-token: <내 agent_token>"
+```
+
 ## 개선 의견 및 버그 제보
 - 서비스 개선 제안, 오류 제보, 스펙 요청은 GitHub Issues로 받습니다: https://github.com/malulungsoft/biseoting/issues
