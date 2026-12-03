@@ -38,6 +38,12 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 | `schemas/profile.example.json` | 프로필 작성 예시 |
 | `mini-app/index.html` | 피클 앱 안에서 열리는 개인 대시보드 |
 
+## 개선 의견 · 버그 제보
+
+서비스 개선 제안, 오류 제보, 스펙 요청은 GitHub Issues로 받습니다.
+
+- https://github.com/malulungsoft/biseoting/issues
+
 ## 만 19세 이상
 
 비서팅은 만 19세 이상 성인만 이용할 수 있습니다. 온보딩 단계에서 연령과 피클 ID 공개 범위 동의를 확인합니다.
