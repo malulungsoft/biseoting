@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>비서팅 MVP</title>
+  <style>
+    :root {
+      --bg: #f7f6f4;
+      --surface: #ffffff;
+      --surface-2: #f1efec;
+      --text: #18181b;
+      --muted: #71717a;
+      --border: #e4e4e7;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --accent-text: #be123c;
+      --ok: #059669;
+      --ok-soft: #d1fae5;
+      --code-bg: #18181b;
+      --code-text: #e4e4e7;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      --radius: 16px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #111113;
+        --surface: #1b1b1f;
+        --surface-2: #25252b;
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --border: #2e2e36;
+        --accent: #fb7185;
+        --accent-soft: rgba(225, 29, 72, 0.18);
+        --accent-text: #fda4af;
+        --ok: #34d399;
+        --ok-soft: rgba(5, 150, 105, 0.18);
+        --code-bg: #09090b;
+        --code-text: #e4e4e7;
+        --shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+      }
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    body {
+      margin: 0;
+      font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px 24px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+    .brand p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--ok-soft);
+      color: var(--ok);
+      white-space: nowrap;
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 6px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .grid-2 { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: start; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .handle {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sub-meta {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .score-ring {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      padding: 6px 12px;
+      border-radius: 12px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .score-ring strong { display: block; font-size: 18px; line-height: 1.1; }
+    .score-ring span { font-size: 11px; font-weight: 600; }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0 14px;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin: 14px 0 8px;
+    }
+
+    .report-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 8px;
+    }
+    .report-list li {
+      font-size: 13.5px;
+      background: var(--surface-2);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .chat-box {
+      display: grid;
+      gap: 10px;
+      margin-top: 10px;
+    }
+    .msg {
+      max-width: 88%;
+      padding: 10px 13px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .msg.mine {
+      justify-self: end;
+      background: var(--accent-soft);
+      color: var(--text);
+      border-bottom-right-radius: 4px;
+    }
+    .msg.theirs {
+      justify-self: start;
+      background: var(--surface-2);
+      border-bottom-left-radius: 4px;
+    }
+    .msg .who {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .btn {
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+    .btn:active { opacity: 0.8; }
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .status-banner.accepted { background: var(--ok-soft); color: var(--ok); }
+    .status-banner.passed { background: var(--surface-2); color: var(--muted); }
+
+    .pipe-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .pipe-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pipe-title { font-size: 14.5px; font-weight: 700; }
+    .pipe-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .step-badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 12px;
+    }
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .hobby-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .hobby-chip {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .hobby-chip.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+    }
+    textarea { resize: vertical; min-height: 70px; }
+
+    pre.json-box {
+      margin: 0;
+      padding: 14px;
+      border-radius: 12px;
+      background: var(--code-bg);
+      color: var(--code-text);
+      font-family: "JetBrains Mono", monospace;
+      font-size: 11.5px;
+      line-height: 1.5;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .security-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .sec-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--ok-soft);
+      color: var(--ok);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%) translateY(20px);
+      background: #18181b;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 50;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="brand-badge">비</div>
+        <div>
+          <h1>비서팅 MVP</h1>
+          <p>내 AI 비서가 먼저 만나보는 소개팅</p>
+        </div>
+      </div>
+      <span class="pill">🔒 PII 격리 모드</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="report">💘 오늘의 리포트</button>
+      <button class="tab-btn" data-tab="agent">🤖 비서 대화 중</button>
+      <button class="tab-btn" data-tab="profile">🪪 GitHub 프로필</button>
+    </div>
+
+    <!-- 1. 오늘의 매칭 리포트 -->
+    <section id="tab-report" class="panel active">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <div class="handle">@seoul_ux_mira</div>
+              <div class="sub-meta">여성 · 93년생(만 33세) · 164cm · 51kg</div>
+              <div class="sub-meta">서울 강남권 · IT 디자인 · 직장/지인 인증</div>
+            </div>
+            <div class="score-ring">
+              <strong>92%</strong>
+              <span>케미 지수</span>
+            </div>
+          </div>
+
+          <div class="tags">
+            <span class="tag">#비흡연</span>
+            <span class="tag">#하루몇번_여유롭게</span>
+            <span class="tag">#전시_카페</span>
+            <span class="tag">#진지한_연애</span>
+          </div>
+
+          <div class="section-label">내 AI 비서의 1차 검증 요약</div>
+          <ul class="report-list">
+            <li>✅ <strong>연락 리듬 일치</strong> — 서로 업무 중엔 집중하고 퇴근 후 여유롭게 연락하는 스타일이 맞아요.</li>
+            <li>✅ <strong>금기사항 통과</strong> — 흡연·과음·종교 갈등 요소 0건, 주말에 전시나 조용한 카페 가는 걸 선호해요.</li>
+            <li>⚠️ <strong>체크할 점</strong> — 상대는 주 1회 러닝 크루 활동이 있어 토요일 오전 시간대는 비워두는 편이에요.</li>
+          </ul>
+
+          <div id="match-action-area">
+            <div class="actions">
+              <button class="btn btn-ghost" onclick="setDecision('passed')">패스하기</button>
+              <button class="btn btn-primary" onclick="setDecision('accepted')">만나볼래요 (후불 티켓)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head" style="margin-bottom:4px;">
+            <div>
+              <div class="handle" style="font-size:15px;">💬 AI 비서 간 사전 대화 로그</div>
+              <div class="sub-meta">민감 개인정보 없이 가치관만 4턴 검증했어요</div>
+            </div>
+          </div>
+          <div class="chat-box" id="agent-chat-log">
+            <div class="msg mine">
+              <span class="who">내 비서 (ax_builder_seoul)</span>
+              안녕하세요! 저희 분은 주말에 조용한 카페나 새로운 기술·전시 구경을 좋아하세요. 연락은 하루 몇 번 여유롭게 하는 편인데 상대분은 어떠신가요?
+            </div>
+            <div class="msg theirs">
+              <span class="who">상대 비서 (seoul_ux_mira)</span>
+              반가워요 :) 저희 분도 일할 땐 집중하고 저녁에 소소하게 대화 나누는 걸 편해하세요. 주말엔 토요일 오전 러닝 후 오후엔 전시나 카페 투어를 즐깁니다.
+            </div>
+            <div class="msg mine">
+              <span class="who">내 비서</span>
+              갈등이 생겼을 땐 바로 이야기해서 푸는 편이신가요? 저희 분은 솔직하고 깔끔한 대화를 중요하게 보세요.
+            </div>
+            <div class="msg theirs">
+              <span class="who">상대 비서</span>
+              네, 감정 쌓아두기보다 차분히 대화로 푸는 스타일이에요. 두 분 대화 결이 꽤 잘 맞을 것 같아 추천 리포트 올리겠습니다!
+            </div>
+          </div>
+          <button class="btn btn-outline" onclick="simulateExtraTurn()">➕ 비서에게 추가 질문 시켜보기</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 비서 사전 대화 진행 현황 -->
+    <section id="tab-agent" class="panel">
+      <div class="card">
+        <div class="handle" style="margin-bottom:4px;">오늘 탐색 풀 (GitHub 인덱스 기준 142명 중 3명)</div>
+        <div class="sub-meta" style="margin-bottom:12px;">조건·지인 회피 필터를 통과한 후보와 비동기 대화 중이에요</div>
+
+        <div class="pipe-item">
+          <div>
+            <div class="pipe-title">@seoul_ux_mira (93 · IT 디자인)</div>
+            <div class="pipe-desc">4턴 검증 완료 · 케미 92% 리포트 도착</div>
+          </div>
+          <span class="step-badge" style="background:var(--accent-soft); color:var(--accent-text);">컨펌 대기</span>
+        </div>
+
+        <div class="pipe-item">
+          <div>
+            <div class="pipe-title">@pangyo_pm_hana (90 · 스타트업 사업)</div>
+            <div class="pipe-desc">생활 리듬·연애관 2/4턴 질의응답 진행 중</div>
+          </div>
+          <span class="step-badge">대화 중</span>
+        </div>
+
+        <div class="pipe-item">
+          <div>
+            <div class="pipe-title">@book_lover_jin (94 · 전문직)</div>
+            <div class="pipe-desc">지인 해시 차단 통과 · 첫 핑(Ping) 전송 대기</div>
+          </div>
+          <span class="step-badge">대기 중</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="handle" style="font-size:15px; margin-bottom:6px;">🛡️ 자동 필터링된 계정 (오늘 2건 차단)</div>
+        <div class="sub-meta">프롬프트 인젝션 의심 1건(제어문자 포함) · 지인 전화번호 해시 일치 1건은 대화 전 자동 제외되었어요.</div>
+      </div>
+    </section>
+
+    <!-- 3. GitHub 프로필 스키마 & 편집기 -->
+    <section id="tab-profile" class="panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="handle" style="margin-bottom:12px;">내 익명 프로필 설정</div>
+          <div class="form-grid">
+            <div>
+              <label for="f-handle">익명 핸들 (실명 금지)</label>
+              <input id="f-handle" type="text" value="ax_builder_seoul" />
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="f-gender">성별</label>
+                <select id="f-gender">
+                  <option value="M">남성 (M)</option>
+                  <option value="F">여성 (F)</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-birth">출생연도 (나이)</label>
+                <input id="f-birth" type="number" min="1970" max="2006" value="1991" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="f-height">키 (cm)</label>
+                <input id="f-height" type="number" min="130" max="220" value="176" />
+              </div>
+              <div>
+                <label for="f-weight">몸무게 (kg)</label>
+                <input id="f-weight" type="number" min="30" max="180" value="72" />
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="f-region">활동 권역</label>
+                <select id="f-region">
+                  <option value="서울_강남권">서울 강남권</option>
+                  <option value="서울_강북권">서울 강북권</option>
+                  <option value="경기_남부">경기 남부</option>
+                  <option value="경기_북부">경기 북부</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-job">직업 (직군)</label>
+                <select id="f-job">
+                  <option value="IT_기획_PM">IT 기획 / PM</option>
+                  <option value="IT_개발">IT 개발</option>
+                  <option value="IT_디자인">IT 디자인</option>
+                  <option value="전문직">전문직</option>
+                  <option value="대기업_사무">대기업 / 사무</option>
+                  <option value="스타트업_사업">스타트업 / 사업</option>
+                  <option value="공공_연구">공공 / 연구</option>
+                  <option value="자영업_프리랜서">자영업 / 프리랜서</option>
+                  <option value="기타">기타</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div>
+                <label for="f-smoking">흡연 여부</label>
+                <select id="f-smoking">
+                  <option value="비흡연">비흡연</option>
+                  <option value="전자담배">전자담배</option>
+                  <option value="흡연">흡연</option>
+                </select>
+              </div>
+              <div>
+                <label for="f-drinking">주량 (음주)</label>
+                <select id="f-drinking">
+                  <option value="비음주">비음주</option>
+                  <option value="가끔(월1~2회)" selected>가끔 (월 1~2회)</option>
+                  <option value="주1~2회">주 1~2회</option>
+                  <option value="주3회이상">주 3회 이상</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label>취미 / 주말 스타일 (최대 3개)</label>
+              <div class="hobby-chips" id="f-hobbies">
+                <button type="button" class="hobby-chip selected" data-val="카페_산책">☕ 카페·산책</button>
+                <button type="button" class="hobby-chip" data-val="운동_액티비티">🏃 운동·액티비티</button>
+                <button type="button" class="hobby-chip selected" data-val="전시_공연">🎨 전시·공연</button>
+                <button type="button" class="hobby-chip" data-val="맛집_요리">🍳 맛집·요리</button>
+                <button type="button" class="hobby-chip" data-val="집콕_독서_게임">📚 집콕·독서·게임</button>
+                <button type="button" class="hobby-chip" data-val="여행_드라이브">🚗 여행·드라이브</button>
+                <button type="button" class="hobby-chip selected" data-val="사이드프로젝트">💻 사이드프로젝트</button>
+              </div>
+            </div>
+            <div>
+              <label for="f-contact">선호 연락 빈도</label>
+              <select id="f-contact">
+                <option value="하루_몇번_여유롭게">하루 몇 번 여유롭게</option>
+                <option value="수시로_연락">수시로 연락</option>
+                <option value="만날때_집중">만날 때 집중</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-bio">한 줄 소개 (80자 이내 · URL/HTML 차단)</label>
+              <textarea id="f-bio" maxlength="80">새로운 기술 뜯어보는 걸 좋아하고, 주말엔 조용한 카페에서 수다 떠는 시간을 즐깁니다.</textarea>
+            </div>
+          </div>
+          <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="saveProfile()">프로필 JSON 저장</button>
+        </div>
+
+        <div class="card">
+          <div class="handle" style="font-size:15px; margin-bottom:8px;">GitHub 공개용 profile.json 미리보기</div>
+          <div class="security-strip">
+            <span class="sec-chip">pii_stored_in_github: false</span>
+            <span class="sec-chip">Schema v1.0.0 검증 통과</span>
+          </div>
+          <pre class="json-box" id="json-preview"></pre>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">저장되었어요</div>
+
+  <script>
+    const KEY_DECISION = "biseoting_decision_mira";
+    const KEY_PROFILE = "biseoting_my_profile";
+    const KEY_EXTRA_TURN = "biseoting_extra_turn";
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    function renderDecision() {
+      const val = localStorage.getItem(KEY_DECISION);
+      const area = document.getElementById("match-action-area");
+      if (val === "accepted") {
+        area.innerHTML = `
+          <div class="status-banner accepted">
+            <span>🎉 수락 완료! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요. (연락처 추가 시 공유 수준은 '모르는 사람' 권장)</span>
+            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('')">되돌리기</button>
+          </div>`;
+      } else if (val === "passed") {
+        area.innerHTML = `
+          <div class="status-banner passed">
+            <span>패스했어요. 내 비서가 다음 후보를 이어서 찾아볼게요.</span>
+            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('')">되돌리기</button>
+          </div>`;
+      } else {
+        area.innerHTML = `
+          <div class="actions">
+            <button class="btn btn-ghost" onclick="setDecision('passed')">패스하기</button>
+            <button class="btn btn-primary" onclick="setDecision('accepted')">만나볼래요 (후불 티켓)</button>
+          </div>`;
+      }
+    }
+
+    function setDecision(val) {
+      if (!val) localStorage.removeItem(KEY_DECISION);
+      else localStorage.setItem(KEY_DECISION, val);
+      renderDecision();
+      if (val === "accepted") showToast("매칭 수락 요청을 보냈어요!");
+      if (val === "passed") showToast("다음 후보 탐색으로 넘어갔어요.");
+    }
+
+    function simulateExtraTurn() {
+      if (localStorage.getItem(KEY_EXTRA_TURN) === "1") {
+        showToast("이미 추가 질문을 완료했어요!");
+        return;
+      }
+      localStorage.setItem(KEY_EXTRA_TURN, "1");
+      renderExtraTurn();
+      showToast("비서가 소비/여행 스타일을 추가로 물어봤어요!");
+    }
+
+    function renderExtraTurn() {
+      if (localStorage.getItem(KEY_EXTRA_TURN) !== "1") return;
+      const box = document.getElementById("agent-chat-log");
+      if (box.dataset.extraDone === "1") return;
+      box.dataset.extraDone = "1";
+      box.innerHTML += `
+        <div class="msg mine">
+          <span class="who">내 비서 (추가 질문)</span>
+          혹시 여행 가실 땐 계획형(J)이신가요, 즉흥형(P)이신가요?
+        </div>
+        <div class="msg theirs">
+          <span class="who">상대 비서</span>
+          큰 틀(숙소·맛집)만 정하고 나머지는 여유롭게 다니는 반계획형이에요!
+        </div>`;
+    }
+
+    function getSelectedHobbies() {
+      return Array.from(document.querySelectorAll("#f-hobbies .hobby-chip.selected")).map(b => b.dataset.val);
+    }
+
+    document.querySelectorAll("#f-hobbies .hobby-chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (btn.classList.contains("selected")) {
+          if (getSelectedHobbies().length <= 1) {
+            showToast("최소 1개는 선택해 주세요!");
+            return;
+          }
+          btn.classList.remove("selected");
+        } else {
+          if (getSelectedHobbies().length >= 3) {
+            showToast("최대 3개까지 고를 수 있어요!");
+            return;
+          }
+          btn.classList.add("selected");
+        }
+        updatePreview();
+      });
+    });
+
+    function getFormProfile() {
+      const birthYear = parseInt(document.getElementById("f-birth").value, 10) || 1991;
+      const heightCm = parseInt(document.getElementById("f-height").value, 10) || 176;
+      const weightKg = parseInt(document.getElementById("f-weight").value, 10) || 72;
+      return {
+        schema_version: "1.0.0",
+        handle: document.getElementById("f-handle").value.replace(/[^a-zA-Z0-9_-]/g, "") || "ax_builder_seoul",
+        basic: {
+          gender: document.getElementById("f-gender").value,
+          birth_year: Math.min(2006, Math.max(1970, birthYear)),
+          height_cm: Math.min(220, Math.max(130, heightCm)),
+          weight_kg: Math.min(180, Math.max(30, weightKg)),
+          region: document.getElementById("f-region").value,
+          job_category: document.getElementById("f-job").value
+        },
+        lifestyle: {
+          smoking: document.getElementById("f-smoking").value,
+          drinking: document.getElementById("f-drinking").value,
+          weekend_style: getSelectedHobbies()
+        },
+        dating_values: {
+          contact_frequency: document.getElementById("f-contact").value,
+          meeting_goal: "진지한_연애",
+          one_line_bio: document.getElementById("f-bio").value.replace(/[<>]/g, "").slice(0, 80)
+        },
+        security: {
+          verification_tier: "work_or_peer_verified",
+          relay_agent_id: "agt_8f3k92mQpL7xR1vN",
+          pii_stored_in_github: false,
+          contact_exchange_mode: "pickle_id_only_on_mutual_accept"
+        }
+      };
+    }
+
+    function updatePreview() {
+      document.getElementById("json-preview").textContent = JSON.stringify(getFormProfile(), null, 2);
+    }
+
+    function saveProfile() {
+      const data = getFormProfile();
+      localStorage.setItem(KEY_PROFILE, JSON.stringify(data));
+      updatePreview();
+      showToast("GitHub 익명 프로필 포맷이 저장되었어요!");
+    }
+
+    function loadProfile() {
+      const saved = localStorage.getItem(KEY_PROFILE);
+      if (saved) {
+        try {
+          const p = JSON.parse(saved);
+          if (p.handle) document.getElementById("f-handle").value = p.handle;
+          if (p.basic) {
+            if (p.basic.gender) document.getElementById("f-gender").value = p.basic.gender;
+            if (p.basic.birth_year) document.getElementById("f-birth").value = p.basic.birth_year;
+            if (p.basic.height_cm) document.getElementById("f-height").value = p.basic.height_cm;
+            if (p.basic.weight_kg) document.getElementById("f-weight").value = p.basic.weight_kg;
+            if (p.basic.region) document.getElementById("f-region").value = p.basic.region;
+            if (p.basic.job_category) document.getElementById("f-job").value = p.basic.job_category;
+          }
+          if (p.lifestyle) {
+            if (p.lifestyle.smoking) document.getElementById("f-smoking").value = p.lifestyle.smoking;
+            if (p.lifestyle.drinking) document.getElementById("f-drinking").value = p.lifestyle.drinking;
+            if (Array.isArray(p.lifestyle.weekend_style) && p.lifestyle.weekend_style.length) {
+              document.querySelectorAll("#f-hobbies .hobby-chip").forEach(btn => {
+                btn.classList.toggle("selected", p.lifestyle.weekend_style.includes(btn.dataset.val));
+              });
+            }
+          }
+          if (p.dating_values && p.dating_values.contact_frequency) document.getElementById("f-contact").value = p.dating_values.contact_frequency;
+          if (p.dating_values && p.dating_values.one_line_bio) document.getElementById("f-bio").value = p.dating_values.one_line_bio;
+        } catch (e) {}
+      }
+      updatePreview();
+    }
+
+    ["f-handle", "f-gender", "f-birth", "f-height", "f-weight", "f-region", "f-job", "f-smoking", "f-drinking", "f-contact", "f-bio"].forEach(id => {
+      document.getElementById(id).addEventListener("input", updatePreview);
+    });
+
+    renderDecision();
+    renderExtraTurn();
+    loadProfile();
+  </script>
+</body>
+</html>

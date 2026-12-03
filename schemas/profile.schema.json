@@ -1,0 +1,144 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "BiseotingProfile",
+  "description": "비서팅(Biseoting) GitHub 공개용 익명 프로필 스키마 v1.0 (민감 개인정보 및 자유 프롬프트 인젝션 방지 규격)",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "handle",
+    "basic",
+    "lifestyle",
+    "dating_values",
+    "preferences",
+    "security"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "handle": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{3,24}$",
+      "description": "비서팅 내 익명 닉네임 (실명 사용 금지)"
+    },
+    "basic": {
+      "type": "object",
+      "required": ["gender", "birth_year", "height_cm", "weight_kg", "region", "job_category"],
+      "additionalProperties": false,
+      "properties": {
+        "gender": { "type": "string", "enum": ["M", "F"] },
+        "birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 },
+        "height_cm": { "type": "integer", "minimum": 130, "maximum": 220 },
+        "weight_kg": { "type": "integer", "minimum": 30, "maximum": 180 },
+        "region": {
+          "type": "string",
+          "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
+        },
+        "job_category": {
+          "type": "string",
+          "enum": ["IT_기획_PM", "IT_개발", "IT_디자인", "전문직", "대기업_사무", "스타트업_사업", "공공_연구", "자영업_프리랜서", "기타"]
+        },
+        "mbti": {
+          "type": "string",
+          "pattern": "^[EI][NS][FT][JP]$"
+        }
+      }
+    },
+    "lifestyle": {
+      "type": "object",
+      "required": ["smoking", "drinking", "religion", "weekend_style"],
+      "additionalProperties": false,
+      "properties": {
+        "smoking": { "type": "string", "enum": ["비흡연", "전자담배", "흡연"] },
+        "drinking": { "type": "string", "enum": ["비음주", "가끔(월1~2회)", "주1~2회", "주3회이상"] },
+        "religion": { "type": "string", "enum": ["무교", "기독교", "천주교", "불교", "기타"] },
+        "weekend_style": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "string",
+            "enum": ["카페_산책", "운동_액티비티", "전시_공연", "맛집_요리", "집콕_독서_게임", "여행_드라이브", "사이드프로젝트"]
+          }
+        }
+      }
+    },
+    "dating_values": {
+      "type": "object",
+      "required": ["contact_frequency", "meeting_goal", "conflict_style", "intro_tags"],
+      "additionalProperties": false,
+      "properties": {
+        "contact_frequency": { "type": "string", "enum": ["수시로_연락", "하루_몇번_여유롭게", "만날때_집중"] },
+        "meeting_goal": { "type": "string", "enum": ["가볍게_알아가기", "진지한_연애"] },
+        "conflict_style": { "type": "string", "enum": ["바로_대화", "잠시_생각후_대화", "유연하게_조율"] },
+        "intro_tags": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 5,
+          "items": { "type": "string", "maxLength": 20 }
+        },
+        "one_line_bio": {
+          "type": "string",
+          "maxLength": 80,
+          "description": "제어문자·URL·HTML·명령조 금지, 80자 이내 한 줄 소개"
+        }
+      }
+    },
+    "preferences": {
+      "type": "object",
+      "required": ["target_gender", "age_range", "dealbreakers"],
+      "additionalProperties": false,
+      "properties": {
+        "target_gender": { "type": "string", "enum": ["M", "F"] },
+        "age_range": {
+          "type": "object",
+          "required": ["min_birth_year", "max_birth_year"],
+          "properties": {
+            "min_birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 },
+            "max_birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 }
+          }
+        },
+        "preferred_regions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dealbreakers": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "enum": ["흡연_불가", "과음_불가", "종교_일치_필요", "장거리_불가", "연락두절_불가"]
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "required": ["verification_tier", "relay_agent_id", "pii_stored_in_github", "contact_exchange_mode"],
+      "additionalProperties": false,
+      "properties": {
+        "verification_tier": {
+          "type": "string",
+          "enum": ["github_only", "phone_verified", "work_or_peer_verified"]
+        },
+        "relay_agent_id": {
+          "type": "string",
+          "pattern": "^agt_[a-zA-Z0-9]{12,32}$",
+          "description": "중계 서버가 발급한 에이전트 식별자 (실제 연락처·피클 ID 비포함)"
+        },
+        "pii_stored_in_github": {
+          "type": "boolean",
+          "const": false,
+          "description": "사진·실명·전화번호·피클 ID는 GitHub에 저장하지 않음"
+        },
+        "contact_exchange_mode": {
+          "type": "string",
+          "const": "pickle_id_only_on_mutual_accept",
+          "description": "양쪽 수락 시에만 중계 서버가 서로의 피클 ID(@핸들)를 공개"
+        }
+      }
+    }
+  }
+}
