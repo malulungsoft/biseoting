@@ -141,6 +141,49 @@
     .panel { display: none; }
     .panel.active { display: block; }
 
+    .carousel-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+    .car-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .car-btn:disabled { opacity: 0.4; cursor: default; }
+    .car-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .car-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--border);
+      transition: all 0.15s;
+    }
+    .car-dot.active {
+      width: 18px;
+      background: var(--accent);
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -306,16 +349,32 @@
     .status-banner.passed { background: var(--surface-2); color: var(--muted); }
 
     .pipe-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      border-bottom: 1px solid var(--border);
+      font-family: inherit;
+      color: inherit;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
+      padding: 13px 6px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: background 0.12s;
     }
-    .pipe-item:last-child { border-bottom: 0; padding-bottom: 0; }
+    .pipe-item:hover { background: var(--surface-2); }
+    .pipe-item:last-child { border-bottom: 0; }
     .pipe-title { font-size: 14.5px; font-weight: 700; }
     .pipe-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .pipe-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
     .step-badge {
       font-size: 11.5px;
       font-weight: 700;
@@ -324,6 +383,52 @@
       background: var(--surface-2);
       color: var(--text);
       white-space: nowrap;
+    }
+    .chev { color: var(--muted); font-size: 16px; font-weight: 700; }
+
+    /* 상세 모달 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    @media (min-width: 760px) {
+      .modal-backdrop { align-items: center; }
+    }
+    .modal-sheet {
+      width: 100%;
+      max-width: 620px;
+      max-height: 86vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .form-grid {
@@ -419,7 +524,7 @@
       opacity: 0;
       pointer-events: none;
       transition: all 0.2s ease;
-      z-index: 50;
+      z-index: 95;
       white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -444,113 +549,54 @@
       <button class="tab-btn" data-tab="profile">🪪 GitHub 프로필</button>
     </div>
 
-    <!-- 1. 오늘의 매칭 리포트 -->
+    <!-- 1. 오늘의 매칭 리포트 (좌우 캐러셀) -->
     <section id="tab-report" class="panel active">
-      <div class="grid-2">
+      <div class="carousel-bar">
+        <button type="button" class="car-btn" id="car-prev" onclick="moveSlide(-1)">◀ 이전</button>
+        <div class="car-dots" id="car-dots"></div>
+        <button type="button" class="car-btn" id="car-next" onclick="moveSlide(1)">다음 ▶</button>
+      </div>
+
+      <div class="grid-2" id="carousel-stage">
         <div class="card">
           <div class="card-head">
             <div>
-              <div class="handle">@seoul_ux_mira</div>
-              <div class="sub-meta">여성 · 93년생(만 33세) · 164cm · 51kg</div>
-              <div class="sub-meta">서울 강남권 · IT 디자인 · 직장/지인 인증</div>
+              <div class="handle" id="rep-handle"></div>
+              <div class="sub-meta" id="rep-meta1"></div>
+              <div class="sub-meta" id="rep-meta2"></div>
             </div>
             <div class="score-ring">
-              <strong>92%</strong>
+              <strong id="rep-score"></strong>
               <span>케미 지수</span>
             </div>
           </div>
 
-          <div class="tags">
-            <span class="tag">#비흡연</span>
-            <span class="tag">#하루몇번_여유롭게</span>
-            <span class="tag">#전시_카페</span>
-            <span class="tag">#진지한_연애</span>
-          </div>
+          <div class="tags" id="rep-tags"></div>
 
           <div class="section-label">내 AI 비서의 1차 검증 요약</div>
-          <ul class="report-list">
-            <li>✅ <strong>연락 리듬 일치</strong> — 서로 업무 중엔 집중하고 퇴근 후 여유롭게 연락하는 스타일이 맞아요.</li>
-            <li>✅ <strong>금기사항 통과</strong> — 흡연·과음·종교 갈등 요소 0건, 주말에 전시나 조용한 카페 가는 걸 선호해요.</li>
-            <li>⚠️ <strong>체크할 점</strong> — 상대는 주 1회 러닝 크루 활동이 있어 토요일 오전 시간대는 비워두는 편이에요.</li>
-          </ul>
+          <ul class="report-list" id="rep-summary"></ul>
 
-          <div id="match-action-area">
-            <div class="actions">
-              <a
-                href="prompt:비서팅 오늘의 매칭 후보는 패스할게요. 다음 후보를 찾아주세요."
-                class="btn btn-ghost"
-                style="text-decoration:none; text-align:center;"
-                onclick="setDecision('passed')"
-              >패스하기</a>
-              <a
-                href="prompt:비서팅 오늘의 매칭 후보를 만나볼게요! 수락 처리해 주세요."
-                class="btn btn-primary"
-                style="text-decoration:none; text-align:center;"
-                onclick="setDecision('accepted')"
-              >만나볼래요</a>
-            </div>
-          </div>
+          <div id="match-action-area"></div>
         </div>
 
         <div class="card">
           <div class="card-head" style="margin-bottom:4px;">
             <div>
               <div class="handle" style="font-size:15px;">💬 AI 비서 간 사전 대화 로그</div>
-              <div class="sub-meta">민감 개인정보 없이 가치관만 4턴 검증했어요</div>
+              <div class="sub-meta">민감 개인정보 없이 가치관만 검증했어요</div>
             </div>
           </div>
-          <div class="chat-box" id="agent-chat-log">
-            <div class="msg mine">
-              <span class="who">내 비서 (ax_builder_seoul)</span>
-              안녕하세요! 저희 분은 주말에 조용한 카페나 새로운 기술·전시 구경을 좋아하세요. 연락은 하루 몇 번 여유롭게 하는 편인데 상대분은 어떠신가요?
-            </div>
-            <div class="msg theirs">
-              <span class="who">상대 비서 (seoul_ux_mira)</span>
-              반가워요 :) 저희 분도 일할 땐 집중하고 저녁에 소소하게 대화 나누는 걸 편해하세요. 주말엔 토요일 오전 러닝 후 오후엔 전시나 카페 투어를 즐깁니다.
-            </div>
-            <div class="msg mine">
-              <span class="who">내 비서</span>
-              갈등이 생겼을 땐 바로 이야기해서 푸는 편이신가요? 저희 분은 솔직하고 깔끔한 대화를 중요하게 보세요.
-            </div>
-            <div class="msg theirs">
-              <span class="who">상대 비서</span>
-              네, 감정 쌓아두기보다 차분히 대화로 푸는 스타일이에요. 두 분 대화 결이 꽤 잘 맞을 것 같아 추천 리포트 올리겠습니다!
-            </div>
-          </div>
-          <button class="btn btn-outline" onclick="simulateExtraTurn()">➕ 비서에게 추가 질문 시켜보기</button>
+          <div class="chat-box" id="agent-chat-log"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. 비서 사전 대화 진행 현황 -->
+    <!-- 2. 비서 사전 대화 진행 현황 (리스트 -> 탭 시 상세 모달) -->
     <section id="tab-agent" class="panel">
       <div class="card">
         <div class="handle" style="margin-bottom:4px;">탐색 및 대화 현황 (예시 미리보기)</div>
-        <div class="sub-meta" style="margin-bottom:12px;">실제 비서팅 매칭이 시작되면 내 비서가 후보와 나눈 대화·진행 상태가 이곳에 채워집니다</div>
-
-        <div class="pipe-item">
-          <div>
-            <div class="pipe-title">@seoul_ux_mira (93 · IT 디자인)</div>
-            <div class="pipe-desc">4턴 검증 완료 · 케미 92% 리포트 도착</div>
-          </div>
-          <span class="step-badge" style="background:var(--accent-soft); color:var(--accent-text);">컨펌 대기</span>
-        </div>
-
-        <div class="pipe-item">
-          <div>
-            <div class="pipe-title">@pangyo_pm_hana (90 · 스타트업 사업)</div>
-            <div class="pipe-desc">생활 리듬·연애관 2/4턴 질의응답 진행 중</div>
-          </div>
-          <span class="step-badge">대화 중</span>
-        </div>
-
-        <div class="pipe-item">
-          <div>
-            <div class="pipe-title">@book_lover_jin (94 · 전문직)</div>
-            <div class="pipe-desc">이성·권역 필터 통과 · 첫 대화 대기</div>
-          </div>
-          <span class="step-badge">대기 중</span>
-        </div>
+        <div class="sub-meta" style="margin-bottom:10px;">카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요</div>
+        <div id="agent-list"></div>
       </div>
 
       <div class="card">
@@ -702,12 +748,88 @@
     </section>
   </div>
 
+  <!-- 두 번째 탭 카드 클릭 시 열리는 상대 상세 + 대화 모달 -->
+  <div class="modal-backdrop" id="detail-modal" onclick="if(event.target===this) closeDetail()">
+    <div class="modal-sheet">
+      <div class="modal-top">
+        <div class="handle" id="md-handle"></div>
+        <button type="button" class="modal-close" onclick="closeDetail()">✕</button>
+      </div>
+      <div class="sub-meta" id="md-meta1"></div>
+      <div class="sub-meta" id="md-meta2"></div>
+      <div class="tags" id="md-tags"></div>
+      <div class="section-label">비서 검증 요약</div>
+      <ul class="report-list" id="md-summary"></ul>
+      <div class="section-label">비서 간 사전 대화</div>
+      <div class="chat-box" id="md-chat"></div>
+      <div id="md-actions"></div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">저장되었어요</div>
 
   <script>
-    const KEY_DECISION = "biseoting_decision_mira";
+    const CANDIDATES = [
+      {
+        id: "mira",
+        handle: "@seoul_ux_mira",
+        meta1: "여성 · 93년생(만 33세) · 164cm · 51kg",
+        meta2: "서울 강남권 · IT 디자인 · 4턴 검증 완료",
+        score: "92%",
+        statusLabel: "컨펌 대기",
+        statusHighlight: true,
+        tags: ["#비흡연", "#하루몇번_여유롭게", "#전시_카페", "#진지한_연애"],
+        summary: [
+          "✅ <strong>연락 리듬 일치</strong> — 서로 업무 중엔 집중하고 퇴근 후 여유롭게 연락하는 스타일이 맞아요.",
+          "✅ <strong>금기사항 통과</strong> — 흡연·과음·종교 갈등 요소 0건, 주말에 전시나 조용한 카페 가는 걸 선호해요.",
+          "⚠️ <strong>체크할 점</strong> — 상대는 주 1회 러닝 크루 활동이 있어 토요일 오전 시간대는 비워두는 편이에요."
+        ],
+        chat: [
+          { who: "mine", label: "내 비서", text: "안녕하세요! 저희 분은 주말에 조용한 카페나 새로운 기술·전시 구경을 좋아하세요. 연락은 하루 몇 번 여유롭게 하는 편인데 상대분은 어떠신가요?" },
+          { who: "theirs", label: "상대 비서 (seoul_ux_mira)", text: "반가워요 :) 저희 분도 일할 땐 집중하고 저녁에 소소하게 대화 나누는 걸 편해하세요. 주말엔 토요일 오전 러닝 후 오후엔 전시나 카페 투어를 즐깁니다." },
+          { who: "mine", label: "내 비서", text: "갈등이 생겼을 땐 바로 이야기해서 푸는 편이신가요? 저희 분은 솔직하고 깔끔한 대화를 중요하게 보세요." },
+          { who: "theirs", label: "상대 비서", text: "네, 감정 쌓아두기보다 차분히 대화로 푸는 스타일이에요. 두 분 대화 결이 꽤 잘 맞을 것 같아 추천 리포트 올리겠습니다!" }
+        ]
+      },
+      {
+        id: "hana",
+        handle: "@pangyo_pm_hana",
+        meta1: "여성 · 90년생(만 36세) · 167cm · 53kg",
+        meta2: "경기 남부(판교) · 스타트업 사업 · 2/4턴 대화 중",
+        score: "87%",
+        statusLabel: "대화 중",
+        statusHighlight: false,
+        tags: ["#비흡연", "#주1~2회_와인", "#사이드프로젝트", "#맛집_요리"],
+        summary: [
+          "✅ <strong>업무/관심사 시너지</strong> — IT·스타트업 업계 이해도가 높아 대화가 잘 통할 가능성이 커요.",
+          "⏳ <strong>대화 진행 중</strong> — 현재 주말 데이트 빈도와 결혼·연애 가치관을 추가로 조율하고 있어요."
+        ],
+        chat: [
+          { who: "mine", label: "내 비서", text: "안녕하세요! IT 쪽에서 일하시는 분이라 반갑네요. 퇴근 후 평일 저녁 약속 빈도는 어느 정도가 편하신가요?" },
+          { who: "theirs", label: "상대 비서 (pangyo_pm_hana)", text: "주 1~2회 평일 저녁 식사나 주말 낮 카페 만남도 좋아요! 서로 일 바쁠 땐 배려해 주는 편입니다." }
+        ]
+      },
+      {
+        id: "jin",
+        handle: "@book_lover_jin",
+        meta1: "여성 · 94년생(만 32세) · 162cm · 49kg",
+        meta2: "서울 강북권 · 전문직 · 첫 대화 대기",
+        score: "84%",
+        statusLabel: "대기 중",
+        statusHighlight: false,
+        tags: ["#비흡연", "#비음주", "#집콕_독서", "#만날때_집중"],
+        summary: [
+          "✅ <strong>기본 조건 부합</strong> — 비흡연·차분한 성향·강북/강남 이동 가능 조건을 모두 충족했어요.",
+          "⏳ <strong>첫 대화 대기</strong> — 상대 AI 비서의 첫 응답을 기다리는 중입니다."
+        ],
+        chat: [
+          { who: "mine", label: "내 비서", text: "안녕하세요! 비서팅을 통해 인사드립니다. 차분하고 진지한 만남을 선호하신다고 해서 먼저 말 걸어봅니다 :)" }
+        ]
+      }
+    ];
+
+    let currentIdx = 0;
     const KEY_PROFILE = "biseoting_my_profile";
-    const KEY_EXTRA_TURN = "biseoting_extra_turn";
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -725,72 +847,115 @@
       });
     });
 
-    function renderDecision() {
-      const val = localStorage.getItem(KEY_DECISION);
-      const area = document.getElementById("match-action-area");
+    function decisionKey(id) { return "biseoting_decision_" + id; }
+
+    function renderActionBlock(targetEl, c, onUpdate) {
+      const val = localStorage.getItem(decisionKey(c.id));
       if (val === "accepted") {
-        area.innerHTML = `
+        targetEl.innerHTML = `
           <div class="status-banner accepted">
-            <span>🎉 수락 완료! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요. (연락처 추가 시 공유 수준은 '모르는 사람' 권장)</span>
-            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('')">되돌리기</button>
+            <span>🎉 수락 완료! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.</span>
+            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${c.id}', '')">되돌리기</button>
           </div>`;
       } else if (val === "passed") {
-        area.innerHTML = `
+        targetEl.innerHTML = `
           <div class="status-banner passed">
             <span>패스했어요. 내 비서가 다음 후보를 이어서 찾아볼게요.</span>
-            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('')">되돌리기</button>
+            <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${c.id}', '')">되돌리기</button>
           </div>`;
       } else {
-        area.innerHTML = `
+        const passPrompt = encodeURIComponent("비서팅 후보(" + c.handle + ")는 패스할게요. 다음 후보를 찾아주세요.");
+        const accPrompt = encodeURIComponent("비서팅 후보(" + c.handle + ")를 만나볼게요! 수락 처리해 주세요.");
+        targetEl.innerHTML = `
           <div class="actions">
-            <a
-              href="prompt:비서팅 오늘의 매칭 후보는 패스할게요. 다음 후보를 찾아주세요."
-              class="btn btn-ghost"
-              style="text-decoration:none; text-align:center;"
-              onclick="setDecision('passed')"
-            >패스하기</a>
-            <a
-              href="prompt:비서팅 오늘의 매칭 후보를 만나볼게요! 수락 처리해 주세요."
-              class="btn btn-primary"
-              style="text-decoration:none; text-align:center;"
-              onclick="setDecision('accepted')"
-            >만나볼래요</a>
+            <a href="prompt:${passPrompt}" class="btn btn-ghost" style="text-decoration:none; text-align:center;" onclick="setDecision('${c.id}', 'passed')">패스하기</a>
+            <a href="prompt:${accPrompt}" class="btn btn-primary" style="text-decoration:none; text-align:center;" onclick="setDecision('${c.id}', 'accepted')">만나볼래요</a>
           </div>`;
       }
     }
 
-    function setDecision(val) {
-      if (!val) localStorage.removeItem(KEY_DECISION);
-      else localStorage.setItem(KEY_DECISION, val);
-      renderDecision();
+    function setDecision(id, val) {
+      if (!val) localStorage.removeItem(decisionKey(id));
+      else localStorage.setItem(decisionKey(id), val);
+      renderCarousel();
+      if (activeDetailId === id) openDetail(id);
       if (val === "accepted") showToast("매칭 수락 요청을 보냈어요!");
       if (val === "passed") showToast("다음 후보 탐색으로 넘어갔어요.");
     }
 
-    function simulateExtraTurn() {
-      if (localStorage.getItem(KEY_EXTRA_TURN) === "1") {
-        showToast("이미 추가 질문을 완료했어요!");
-        return;
-      }
-      localStorage.setItem(KEY_EXTRA_TURN, "1");
-      renderExtraTurn();
-      showToast("비서가 소비/여행 스타일을 추가로 물어봤어요!");
+    function moveSlide(delta) {
+      const next = currentIdx + delta;
+      if (next < 0 || next >= CANDIDATES.length) return;
+      currentIdx = next;
+      renderCarousel();
     }
 
-    function renderExtraTurn() {
-      if (localStorage.getItem(KEY_EXTRA_TURN) !== "1") return;
-      const box = document.getElementById("agent-chat-log");
-      if (box.dataset.extraDone === "1") return;
-      box.dataset.extraDone = "1";
-      box.innerHTML += `
-        <div class="msg mine">
-          <span class="who">내 비서 (추가 질문)</span>
-          혹시 여행 가실 땐 계획형(J)이신가요, 즉흥형(P)이신가요?
-        </div>
-        <div class="msg theirs">
-          <span class="who">상대 비서</span>
-          큰 틀(숙소·맛집)만 정하고 나머지는 여유롭게 다니는 반계획형이에요!
-        </div>`;
+    function renderCarousel() {
+      const c = CANDIDATES[currentIdx];
+      document.getElementById("car-prev").disabled = currentIdx === 0;
+      document.getElementById("car-next").disabled = currentIdx === CANDIDATES.length - 1;
+
+      const dotsHtml = CANDIDATES.map((_, i) =>
+        `<span class="car-dot ${i === currentIdx ? "active" : ""}"></span>`
+      ).join("") + `<span style="margin-left:4px;">${currentIdx + 1} / ${CANDIDATES.length}</span>`;
+      document.getElementById("car-dots").innerHTML = dotsHtml;
+
+      document.getElementById("rep-handle").textContent = c.handle;
+      document.getElementById("rep-meta1").textContent = c.meta1;
+      document.getElementById("rep-meta2").textContent = c.meta2;
+      document.getElementById("rep-score").textContent = c.score;
+      document.getElementById("rep-tags").innerHTML = c.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("rep-summary").innerHTML = c.summary.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("agent-chat-log").innerHTML = c.chat.map(m =>
+        `<div class="msg ${m.who}"><span class="who">${m.label}</span>${m.text}</div>`
+      ).join("");
+      renderActionBlock(document.getElementById("match-action-area"), c);
+    }
+
+    // 터치 스와이프 지원
+    let touchX = 0;
+    const stage = document.getElementById("carousel-stage");
+    stage.addEventListener("touchstart", e => { touchX = e.changedTouches[0].clientX; }, { passive: true });
+    stage.addEventListener("touchend", e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 55) moveSlide(dx < 0 ? 1 : -1);
+    }, { passive: true });
+
+    function renderAgentList() {
+      document.getElementById("agent-list").innerHTML = CANDIDATES.map(c => `
+        <button type="button" class="pipe-item" onclick="openDetail('${c.id}')">
+          <div>
+            <div class="pipe-title">${c.handle} (${c.score})</div>
+            <div class="pipe-desc">${c.meta2}</div>
+          </div>
+          <div class="pipe-right">
+            <span class="step-badge" style="${c.statusHighlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${c.statusLabel}</span>
+            <span class="chev">›</span>
+          </div>
+        </button>
+      `).join("");
+    }
+
+    let activeDetailId = null;
+    function openDetail(id) {
+      const c = CANDIDATES.find(x => x.id === id);
+      if (!c) return;
+      activeDetailId = id;
+      document.getElementById("md-handle").textContent = `${c.handle} · 케미 ${c.score}`;
+      document.getElementById("md-meta1").textContent = c.meta1;
+      document.getElementById("md-meta2").textContent = c.meta2;
+      document.getElementById("md-tags").innerHTML = c.tags.map(t => `<span class="tag">${t}</span>`).join("");
+      document.getElementById("md-summary").innerHTML = c.summary.map(s => `<li>${s}</li>`).join("");
+      document.getElementById("md-chat").innerHTML = c.chat.map(m =>
+        `<div class="msg ${m.who}"><span class="who">${m.label}</span>${m.text}</div>`
+      ).join("");
+      renderActionBlock(document.getElementById("md-actions"), c);
+      document.getElementById("detail-modal").classList.add("open");
+    }
+
+    function closeDetail() {
+      activeDetailId = null;
+      document.getElementById("detail-modal").classList.remove("open");
     }
 
     function getSelectedHobbies() {
@@ -871,13 +1036,11 @@
 
     function confirmDeleteProfile() {
       localStorage.removeItem(KEY_PROFILE);
-      localStorage.removeItem(KEY_DECISION);
-      localStorage.removeItem(KEY_EXTRA_TURN);
+      CANDIDATES.forEach(c => localStorage.removeItem(decisionKey(c.id)));
       localStorage.removeItem("biseoting_agent_token");
       localStorage.removeItem("biseoting_github_username");
       document.getElementById("delete-confirm-box").style.display = "none";
-      renderDecision();
-      renderExtraTurn();
+      renderCarousel();
       showToast("로컬 프로필 삭제! 전송 창을 눌러 서버 기록까지 지워주세요.");
     }
 
@@ -915,8 +1078,8 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    renderDecision();
-    renderExtraTurn();
+    renderCarousel();
+    renderAgentList();
     loadProfile();
   </script>
 </body>
