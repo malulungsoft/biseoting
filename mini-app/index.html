@@ -1010,12 +1010,16 @@
     });
 
     const ADJ = ["차분한", "따뜻한", "유쾌한", "산뜻한", "포근한", "단단한", "다정한", "명랑한"];
-    const NOUN = ["고양이", "수달", "여우", "코알라", "펭귄", "래서판다", "사슴", "돌고래"];
+    const NOUN = ["고양이", "수달", "여우", "코알라", "펭귄", "레서판다", "사슴", "돌고래"];
+    const CODE_CHARS = "abcdefghjkmnpqrstuvwxyz23456789";
     function makeRandomHandle() {
       const a = ADJ[Math.floor(Math.random() * ADJ.length)];
       const n = NOUN[Math.floor(Math.random() * NOUN.length)];
-      const num = Math.floor(100 + Math.random() * 900);
-      return `${a}${n}_${num}`;
+      let suffix = "";
+      for (let i = 0; i < 4; i++) {
+        suffix += CODE_CHARS[Math.floor(Math.random() * CODE_CHARS.length)];
+      }
+      return `${a}${n}_${suffix}`;
     }
     function regenHandle() {
       document.getElementById("f-handle").value = makeRandomHandle();
