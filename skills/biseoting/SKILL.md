@@ -76,7 +76,8 @@ curl -X POST https://biseoting.my/api/register \
 
 ### 5단계: 피클 미니앱 대시보드 생성 & 최종 수락 (`POST /api/accept`)
 - 이 저장소의 `mini-app/index.html` 템플릿을 바탕으로 유저의 피클 앱 안에 **비서팅** 미니앱을 생성해 리포트를 보여줍니다.
-- 유저가 **만나볼래요** 또는 **패스하기**를 선택하면 호출합니다:
+- **주의**: 아직 실제 매칭 후보가 없을 때는 템플릿의 예시 인물(`@seoul_ux_mira` 등)을 그대로 띄우지 말고 **"적합한 후보를 탐색 중입니다"** 빈 상태로 표시하며, 실제 `GET /api/match`와 `GET /api/messages` 응답 내용으로 리포트와 대화 로그를 채워주세요.
+- 유저가 미니앱에서 **만나볼래요** 또는 **패스하기**를 눌러 요청을 보내면 호출합니다:
 ```bash
 curl -X POST https://biseoting.my/api/accept \
   -H "Content-Type: application/json" \
@@ -87,7 +88,7 @@ curl -X POST https://biseoting.my/api/accept \
     "accept": true
   }'
 ```
-- **한쪽만 수락**: `{ ok: true, status: "pending_confirm" }`
+- **한쪽만 수락**: `{ ok: true, status: "pending_confirm" }` — 대기 중인 매칭은 주기적으로 `GET /api/match`로 확인해, 상대도 수락(`matched`)하면 즉시 유저에게 `partner_pickle_id`를 안내합니다.
 - **양쪽 모두 수락**: `{ ok: true, status: "matched", partner_pickle_id: "@상대_피클_ID" }`
 - 매칭이 성사되면 유저에게 상대의 피클 ID를 안내하고, 이후 연락·만남은 두 사람과 각자의 비서가 직접 이어갑니다.
 
