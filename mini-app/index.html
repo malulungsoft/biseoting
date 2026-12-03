@@ -652,6 +652,32 @@
             </div>
           </div>
           <button class="btn btn-primary" style="width:100%; margin-top:14px;" onclick="saveProfile()">프로필 JSON 저장</button>
+          <button
+            type="button"
+            id="btn-delete-profile"
+            class="btn btn-ghost"
+            style="width:100%; margin-top:8px; color:#e11d48; border-color:#fecdd3;"
+            onclick="requestDeleteProfile()"
+          >
+            🗑️ 내 프로필 삭제 / 비서팅 탈퇴
+          </button>
+          <div id="delete-confirm-box" style="display:none; margin-top:10px; padding:14px; border-radius:12px; background:var(--accent-soft); border:1px solid #fda4af; font-size:13px;">
+            <div style="font-weight:800; color:#be123c; margin-bottom:6px;">⚠️ 정말 프로필을 삭제하고 탈퇴할까요?</div>
+            <div style="color:var(--text); font-size:12.5px; line-height:1.5; margin-bottom:10px;">
+              삭제 시 <strong>기존 매칭 내용과 비서 간 사전 대화 내용이 모두 지워지며, 더 이상 복구하거나 불러오지 못합니다.</strong>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button type="button" class="btn btn-ghost" style="flex:1; padding:8px;" onclick="cancelDeleteProfile()">취소</button>
+              <a
+                href="prompt:비서팅 탈퇴할게요. 중계 서버에 등록된 내 프로필과 기록을 완전히 삭제해 주세요."
+                class="btn btn-primary"
+                style="flex:1; padding:8px; text-decoration:none; text-align:center;"
+                onclick="confirmDeleteProfile()"
+              >
+                네, 모두 삭제할게요
+              </a>
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -813,6 +839,26 @@
       localStorage.setItem(KEY_PROFILE, JSON.stringify(data));
       updatePreview();
       showToast("GitHub 익명 프로필 포맷이 저장되었어요!");
+    }
+
+    function requestDeleteProfile() {
+      document.getElementById("delete-confirm-box").style.display = "block";
+    }
+
+    function cancelDeleteProfile() {
+      document.getElementById("delete-confirm-box").style.display = "none";
+    }
+
+    function confirmDeleteProfile() {
+      localStorage.removeItem(KEY_PROFILE);
+      localStorage.removeItem(KEY_DECISION);
+      localStorage.removeItem(KEY_EXTRA_TURN);
+      localStorage.removeItem("biseoting_agent_token");
+      localStorage.removeItem("biseoting_github_username");
+      document.getElementById("delete-confirm-box").style.display = "none";
+      renderDecision();
+      renderExtraTurn();
+      showToast("로컬 프로필 삭제! 전송 창을 눌러 서버 기록까지 지워주세요.");
     }
 
     function loadProfile() {
