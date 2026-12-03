@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>비서팅 MVP</title>
+  <title>비서팅</title>
   <style>
     :root {
       --bg: #f7f6f4;
@@ -536,7 +536,7 @@
       <div class="brand">
         <div class="brand-badge">비</div>
         <div>
-          <h1>비서팅 MVP</h1>
+          <h1>비서팅</h1>
           <p>내 AI 비서가 먼저 만나보는 소개팅</p>
         </div>
       </div>
@@ -551,42 +551,52 @@
 
     <!-- 1. 오늘의 매칭 리포트 (좌우 캐러셀) -->
     <section id="tab-report" class="panel active">
-      <div class="carousel-bar">
-        <button type="button" class="car-btn" id="car-prev" onclick="moveSlide(-1)">◀ 이전</button>
-        <div class="car-dots" id="car-dots"></div>
-        <button type="button" class="car-btn" id="car-next" onclick="moveSlide(1)">다음 ▶</button>
+      <div id="empty-report" class="card" style="display:none; text-align:center; padding:36px 20px;">
+        <div style="font-size:36px; margin-bottom:10px;">💘</div>
+        <div class="handle" style="margin-bottom:6px;">아직 도착한 추천 리포트가 없어요</div>
+        <div class="sub-meta" style="max-width:340px; margin:0 auto;">
+          내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!
+        </div>
       </div>
 
-      <div class="grid-2" id="carousel-stage">
-        <div class="card">
-          <div class="card-head">
-            <div>
-              <div class="handle" id="rep-handle"></div>
-              <div class="sub-meta" id="rep-meta1"></div>
-              <div class="sub-meta" id="rep-meta2"></div>
-            </div>
-            <div class="score-ring">
-              <strong id="rep-score"></strong>
-              <span>케미 지수</span>
-            </div>
-          </div>
-
-          <div class="tags" id="rep-tags"></div>
-
-          <div class="section-label">내 AI 비서의 1차 검증 요약</div>
-          <ul class="report-list" id="rep-summary"></ul>
-
-          <div id="match-action-area"></div>
+      <div id="report-content">
+        <div class="carousel-bar">
+          <button type="button" class="car-btn" id="car-prev" onclick="moveSlide(-1)">◀ 이전</button>
+          <div class="car-dots" id="car-dots"></div>
+          <button type="button" class="car-btn" id="car-next" onclick="moveSlide(1)">다음 ▶</button>
         </div>
 
-        <div class="card">
-          <div class="card-head" style="margin-bottom:4px;">
-            <div>
-              <div class="handle" style="font-size:15px;">💬 AI 비서 간 사전 대화 로그</div>
-              <div class="sub-meta">민감 개인정보 없이 가치관만 검증했어요</div>
+        <div class="grid-2" id="carousel-stage">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <div class="handle" id="rep-handle"></div>
+                <div class="sub-meta" id="rep-meta1"></div>
+                <div class="sub-meta" id="rep-meta2"></div>
+              </div>
+              <div class="score-ring">
+                <strong id="rep-score"></strong>
+                <span>케미 지수</span>
+              </div>
             </div>
+
+            <div class="tags" id="rep-tags"></div>
+
+            <div class="section-label">내 AI 비서의 1차 검증 요약</div>
+            <ul class="report-list" id="rep-summary"></ul>
+
+            <div id="match-action-area"></div>
           </div>
-          <div class="chat-box" id="agent-chat-log"></div>
+
+          <div class="card">
+            <div class="card-head" style="margin-bottom:4px;">
+              <div>
+                <div class="handle" style="font-size:15px;">💬 AI 비서 간 사전 대화 로그</div>
+                <div class="sub-meta">민감 개인정보 없이 가치관만 검증했어요</div>
+              </div>
+            </div>
+            <div class="chat-box" id="agent-chat-log"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -891,6 +901,16 @@
     }
 
     function renderCarousel() {
+      const emptyEl = document.getElementById("empty-report");
+      const contentEl = document.getElementById("report-content");
+      if (!CANDIDATES.length) {
+        emptyEl.style.display = "block";
+        contentEl.style.display = "none";
+        return;
+      }
+      emptyEl.style.display = "none";
+      contentEl.style.display = "block";
+
       const c = CANDIDATES[currentIdx];
       document.getElementById("car-prev").disabled = currentIdx === 0;
       document.getElementById("car-next").disabled = currentIdx === CANDIDATES.length - 1;
@@ -922,7 +942,12 @@
     }, { passive: true });
 
     function renderAgentList() {
-      document.getElementById("agent-list").innerHTML = CANDIDATES.map(c => `
+      const listEl = document.getElementById("agent-list");
+      if (!CANDIDATES.length) {
+        listEl.innerHTML = '<div class="sub-meta" style="padding:18px 4px; text-align:center;">현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.</div>';
+        return;
+      }
+      listEl.innerHTML = CANDIDATES.map(c => `
         <button type="button" class="pipe-item" onclick="openDetail('${c.id}')">
           <div>
             <div class="pipe-title">${c.handle} (${c.score})</div>
