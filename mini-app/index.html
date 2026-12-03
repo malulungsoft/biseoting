@@ -543,6 +543,19 @@
       <span class="pill">🔒 PII 격리 모드</span>
     </header>
 
+    <div id="skill-update-banner" class="card" style="display:none; margin-bottom:14px; border:1.5px solid #ffb8c9; background:linear-gradient(135deg,#fff5f7,#ffffff); padding:14px 16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:14px; font-weight:800; color:#e11d48;">🔄 새로운 비서팅 스킬(v<span id="latest-ver-num"></span>)이 출시됐어요!</div>
+          <div id="latest-ver-notes" style="font-size:12px; color:var(--muted); margin-top:3px;">업데이트하면 매칭 대화·알림 품질이 개선돼요.</div>
+        </div>
+        <a id="skill-update-btn"
+           href="prompt:https://github.com/malulungsoft/biseoting 읽고 내 비서팅 스킬과 미니앱을 최신 버전으로 업데이트해줘. 기존 매칭과 내 프로필 데이터는 그대로 유지해줘!"
+           class="btn btn-primary"
+           style="text-decoration:none; padding:9px 14px; font-size:13px; white-space:nowrap;">최신 스킬 업데이트</a>
+      </div>
+    </div>
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="report">💘 오늘의 리포트</button>
       <button class="tab-btn" data-tab="agent">🤖 비서 대화 중</button>
@@ -1127,9 +1140,43 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
+    const APP_SKILL_VERSION = "1.2.0";
+
+    function isNewerVersion(latest, current) {
+      const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
+      const b = String(current || "").split(".").map(n => parseInt(n, 10) || 0);
+      for (let i = 0; i < Math.max(a.length, b.length); i++) {
+        if ((a[i] || 0) > (b[i] || 0)) return true;
+        if ((a[i] || 0) < (b[i] || 0)) return false;
+      }
+      return false;
+    }
+
+    async function checkSkillUpdate() {
+      const endpoints = ["api/version", "https://biseoting.my/api/health"];
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (!res.ok) continue;
+          const data = await res.json();
+          if (data && data.latest_skill_version && isNewerVersion(data.latest_skill_version, APP_SKILL_VERSION)) {
+            document.getElementById("latest-ver-num").textContent = data.latest_skill_version;
+            if (data.update_notes) {
+              document.getElementById("latest-ver-notes").textContent = data.update_notes;
+            }
+            const promptText = `https://github.com/malulungsoft/biseoting 읽고 내 비서팅 스킬과 미니앱을 최신 버전(v${data.latest_skill_version})으로 업데이트해줘. 기존 매칭과 내 프로필 데이터는 그대로 유지해줘!`;
+            document.getElementById("skill-update-btn").href = "prompt:" + promptText;
+            document.getElementById("skill-update-banner").style.display = "block";
+            return;
+          }
+        } catch (e) {}
+      }
+    }
+
     renderCarousel();
     renderAgentList();
     loadProfile();
+    checkSkillUpdate();
   </script>
 </body>
 </html>
