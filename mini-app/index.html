@@ -1809,7 +1809,7 @@
 
     function copyMyCardLine() {
       const text = "내 비서가 내 연애 스타일을 이렇게 평가하는데 맞냐 ㅋㅋ (비서팅 https://biseoting.my/)";
-      // 미니앱 WebView에는 navigator.clipboard가 없는/막힌 경우가 많아
+      // 미니앱 WebView에는 브라우저 클립보드 API가 없는/막힌 경우가 많아
       // 문구를 항상 길게 눌러 선택·복사할 수 있게 보여 두고, execCommand로 자동 복사를 시도한다.
       const fb = document.getElementById("copy-fallback");
       if (fb) {
