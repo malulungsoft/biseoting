@@ -1550,17 +1550,6 @@
       광주: "광주",
       기타: "기타 지역"
     };
-    const CARD_JOB_LABEL = {
-      IT_기획_PM: "IT 기획/PM",
-      IT_개발: "IT 개발",
-      IT_디자인: "IT 디자인",
-      전문직: "전문직",
-      대기업_사무: "대기업/사무",
-      스타트업_사업: "스타트업/사업",
-      공공_연구: "공공/연구",
-      자영업_프리랜서: "자영업/프리랜서",
-      기타: "기타"
-    };
     const CARD_HOBBY_PHRASE = {
       카페_산책: "카페 산책",
       운동_액티비티: "몸을 쓰는 액티비티",
@@ -1636,7 +1625,6 @@
     function getCardContent() {
       const p = getFormProfile();
       const region = CARD_REGION_LABEL[p.basic.region] || String(p.basic.region || "").replace(/_/g, " ");
-      const job = CARD_JOB_LABEL[p.basic.job_category] || "";
       const review = (MY_AI.ai_review || "").trim() || defaultAiReview(p);
       const savedTags = normalizeCardTags(MY_AI.ai_tags);
       const tags = savedTags.length ? savedTags : defaultAiTags(p);
@@ -1644,8 +1632,7 @@
         review: review,
         tags: tags,
         region: region,
-        job: job,
-        meta: job ? region + " · " + job : region
+        meta: region
       };
     }
 
