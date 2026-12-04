@@ -184,6 +184,42 @@
       background: var(--accent);
     }
 
+    /* 캐러셀 아래 '전체 후보 더보기' */
+    .more-candidates {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 14px;
+    }
+
+    /* 리스트 탭: 표시 개수·자동 페이징 */
+    .list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .list-count {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .list-loading {
+      display: none;
+      text-align: center;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      padding: 14px 0 4px;
+    }
+    .list-sentinel {
+      height: 1px;
+      width: 100%;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -611,15 +647,37 @@
             <div class="chat-box" id="agent-chat-log"></div>
           </div>
         </div>
+
+        <!-- 후보가 5명을 넘으면 캐러셀 아래에서 전체 리스트로 안내 -->
+        <button
+          type="button"
+          id="btn-more-candidates"
+          class="btn btn-outline more-candidates"
+          onclick="goToCandidateList()"
+        >전체 후보 더보기 (총 0명)</button>
       </div>
     </section>
 
     <!-- 2. 비서 사전 대화 진행 현황 (리스트 -> 탭 시 상세 모달) -->
     <section id="tab-agent" class="panel">
-      <div class="card">
-        <div class="handle" style="margin-bottom:4px;">탐색 및 대화 현황 (예시 미리보기)</div>
-        <div class="sub-meta" style="margin-bottom:10px;">카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요</div>
+      <div class="card" id="candidate-list-top">
+        <div class="handle" style="margin-bottom:4px;">탐색 및 대화 현황</div>
+        <div class="sub-meta" style="margin-bottom:10px;">최신·미결정 후보가 먼저 보여요. 카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요</div>
+        <div class="list-head">
+          <span class="list-count" id="list-count"></span>
+        </div>
         <div id="agent-list"></div>
+        <div id="list-footer" style="display:none;">
+          <div class="list-loading" id="list-loading"></div>
+          <button
+            type="button"
+            id="list-more-btn"
+            class="btn btn-ghost"
+            style="width:100%; margin-top:10px; font-size:13px;"
+            onclick="loadNextListPage()"
+          >더 보기</button>
+          <div class="list-sentinel" id="list-sentinel"></div>
+        </div>
       </div>
 
       <div class="card">
@@ -855,7 +913,10 @@
     ];
 
     let currentIdx = 0;
+    let currentCandidateId = null;
     const KEY_PROFILE = "biseoting_my_profile";
+    const CAROUSEL_MAX = 5;   // 첫 탭 캐러셀에 보여줄 최대 인원
+    const PAGE_SIZE = 20;     // 리스트 탭에서 한 번에 렌더링하는 인원
 
     function showToast(msg) {
       const el = document.getElementById("toast");
@@ -864,13 +925,17 @@
       setTimeout(() => el.classList.remove("show"), 2200);
     }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        document.querySelectorAll(".panel").forEach(p => p.classList.remove("active"));
-        btn.classList.add("active");
-        document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+    function activateTab(name) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.tab === name);
       });
+      document.querySelectorAll(".panel").forEach(p => {
+        p.classList.toggle("active", p.id === "tab-" + name);
+      });
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => activateTab(btn.dataset.tab));
     });
 
     function decisionKey(id) { return "biseoting_decision_" + id; }
@@ -900,40 +965,93 @@
       }
     }
 
+    function decisionOf(id) { return localStorage.getItem(decisionKey(id)) || ""; }
+
+    function candidateTime(c) {
+      if (!c || !c.date) return null;
+      const t = Date.parse(c.date);
+      return isNaN(t) ? null : t;
+    }
+
+    // 원본 CANDIDATES는 그대로 두고, 화면 표시용 정렬본만 만든다.
+    // 순서: 미결정 → 수락 → 패스, 같은 그룹 안에서는 date 최신순(없으면 원본 앞쪽 인덱스).
+    function buildSortedCandidates() {
+      const groupRank = { "": 0, accepted: 1, passed: 2 };
+      return CANDIDATES
+        .map((c, i) => {
+          const g = groupRank[decisionOf(c.id)];
+          return { c: c, i: i, t: candidateTime(c), g: g === undefined ? 0 : g };
+        })
+        .sort((a, b) => {
+          if (a.g !== b.g) return a.g - b.g;
+          if (a.t !== b.t) return (b.t === null ? -Infinity : b.t) - (a.t === null ? -Infinity : a.t);
+          return a.i - b.i;
+        })
+        .map(x => x.c);
+    }
+
+    let SORTED_CANDIDATES = buildSortedCandidates();
+    let listRenderedCount = 0;
+    let listLoading = false;
+    let listGeneration = 0;
+    let listObserver = null;
+
+    function visibleCarousel() {
+      return SORTED_CANDIDATES.slice(0, CAROUSEL_MAX);
+    }
+
     function setDecision(id, val) {
+      const anchor = captureListAnchor();
       if (!val) localStorage.removeItem(decisionKey(id));
       else localStorage.setItem(decisionKey(id), val);
+      SORTED_CANDIDATES = buildSortedCandidates();
       renderCarousel();
+      renderList({ keepRendered: true });
+      restoreListAnchor(anchor);
       if (activeDetailId === id) openDetail(id);
       if (val === "accepted") showToast("매칭 수락 요청을 보냈어요!");
       if (val === "passed") showToast("다음 후보 탐색으로 넘어갔어요.");
     }
 
     function moveSlide(delta) {
+      const items = visibleCarousel();
       const next = currentIdx + delta;
-      if (next < 0 || next >= CANDIDATES.length) return;
+      if (next < 0 || next >= items.length) return;
       currentIdx = next;
+      currentCandidateId = items[next].id;
       renderCarousel();
     }
 
     function renderCarousel() {
       const emptyEl = document.getElementById("empty-report");
       const contentEl = document.getElementById("report-content");
-      if (!CANDIDATES.length) {
+      const moreBtn = document.getElementById("btn-more-candidates");
+      const total = SORTED_CANDIDATES.length;
+      if (!total) {
         emptyEl.style.display = "block";
         contentEl.style.display = "none";
+        if (moreBtn) moreBtn.style.display = "none";
         return;
       }
       emptyEl.style.display = "none";
       contentEl.style.display = "block";
 
-      const c = CANDIDATES[currentIdx];
-      document.getElementById("car-prev").disabled = currentIdx === 0;
-      document.getElementById("car-next").disabled = currentIdx === CANDIDATES.length - 1;
+      const items = visibleCarousel();
+      let idx = 0;
+      if (currentCandidateId) {
+        const found = items.findIndex(x => x.id === currentCandidateId);
+        if (found >= 0) idx = found;
+      }
+      currentIdx = idx;
+      currentCandidateId = items[idx].id;
+      const c = items[idx];
 
-      const dotsHtml = CANDIDATES.map((_, i) =>
-        `<span class="car-dot ${i === currentIdx ? "active" : ""}"></span>`
-      ).join("") + `<span style="margin-left:4px;">${currentIdx + 1} / ${CANDIDATES.length}</span>`;
+      document.getElementById("car-prev").disabled = idx === 0 || items.length <= 1;
+      document.getElementById("car-next").disabled = idx === items.length - 1 || items.length <= 1;
+
+      const dotsHtml = items.map((_, i) =>
+        `<span class="car-dot ${i === idx ? "active" : ""}"></span>`
+      ).join("") + `<span style="margin-left:4px;">${idx + 1} / ${items.length}</span>`;
       document.getElementById("car-dots").innerHTML = dotsHtml;
 
       document.getElementById("rep-handle").textContent = c.handle;
@@ -946,6 +1064,28 @@
         `<div class="msg ${m.who}"><span class="who">${m.label}</span>${m.text}</div>`
       ).join("");
       renderActionBlock(document.getElementById("match-action-area"), c);
+
+      if (moreBtn) {
+        if (total > CAROUSEL_MAX) {
+          moreBtn.style.display = "flex";
+          moreBtn.textContent = `전체 후보 더보기 (총 ${total}명)`;
+        } else {
+          moreBtn.style.display = "none";
+        }
+      }
+    }
+
+    // 캐러셀의 '전체 후보 더보기' → 리스트 탭으로 이동 + 리스트 상단으로 부드럽게 스크롤
+    function goToCandidateList() {
+      activateTab("agent");
+      renderList({ reset: true });
+      const top = document.getElementById("candidate-list-top");
+      if (!top) return;
+      const y = top.getBoundingClientRect().top + window.pageYOffset - 12;
+      if (typeof window.scrollTo === "function") {
+        try { window.scrollTo({ top: y < 0 ? 0 : y, behavior: "smooth" }); }
+        catch (e) { window.scrollTo(0, y < 0 ? 0 : y); }
+      }
     }
 
     // 터치 스와이프 지원
@@ -957,24 +1097,138 @@
       if (Math.abs(dx) > 55) moveSlide(dx < 0 ? 1 : -1);
     }, { passive: true });
 
-    function renderAgentList() {
-      const listEl = document.getElementById("agent-list");
-      if (!CANDIDATES.length) {
-        listEl.innerHTML = '<div class="sub-meta" style="padding:18px 4px; text-align:center;">현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.</div>';
-        return;
-      }
-      listEl.innerHTML = CANDIDATES.map(c => `
-        <button type="button" class="pipe-item" onclick="openDetail('${c.id}')">
+    function statusOf(c) {
+      const d = decisionOf(c.id);
+      if (d === "accepted") return { label: "수락함", highlight: true };
+      if (d === "passed") return { label: "패스함", highlight: false };
+      return { label: c.statusLabel || "대화 중", highlight: !!c.statusHighlight };
+    }
+
+    function listItemHtml(c) {
+      const st = statusOf(c);
+      return `
+        <button type="button" class="pipe-item" data-candidate-id="${c.id}" onclick="openDetail('${c.id}')">
           <div>
             <div class="pipe-title">${c.handle} (${c.score})</div>
             <div class="pipe-desc">${c.meta2}</div>
           </div>
           <div class="pipe-right">
-            <span class="step-badge" style="${c.statusHighlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${c.statusLabel}</span>
+            <span class="step-badge" style="${st.highlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${st.label}</span>
             <span class="chev">›</span>
           </div>
-        </button>
-      `).join("");
+        </button>`;
+    }
+
+    // 리스트 탭: 20개씩 렌더링. reset=true 면 첫 페이지부터, keepRendered 면 보던 만큼 유지.
+    function renderList(opts) {
+      const o = opts || {};
+      const listEl = document.getElementById("agent-list");
+      const footer = document.getElementById("list-footer");
+      const total = SORTED_CANDIDATES.length;
+      listGeneration += 1;
+      listLoading = false;
+      if (!total) {
+        listRenderedCount = 0;
+        listEl.innerHTML = '<div class="sub-meta" style="padding:18px 4px; text-align:center;">현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.</div>';
+        if (footer) footer.style.display = "none";
+        updateListFooter();
+        return;
+      }
+      const keep = o.keepRendered ? Math.max(PAGE_SIZE, listRenderedCount) : PAGE_SIZE;
+      const count = Math.min(total, keep);
+      listEl.innerHTML = SORTED_CANDIDATES.slice(0, count).map(listItemHtml).join("");
+      listRenderedCount = count;
+      updateListFooter();
+      observeListSentinel();
+    }
+
+    function loadNextListPage() {
+      const total = SORTED_CANDIDATES.length;
+      if (listLoading || listRenderedCount >= total) return;
+      listLoading = true;
+      updateListFooter();
+      const from = listRenderedCount;
+      const gen = listGeneration;
+      // '불러오는 중' 표시가 실제로 그려진 뒤 다음 20개를 붙인다.
+      window.setTimeout(function () {
+        if (gen !== listGeneration) return;
+        const listEl = document.getElementById("agent-list");
+        const next = Math.min(total, from + PAGE_SIZE);
+        const chunk = SORTED_CANDIDATES.slice(from, next);
+        if (chunk.length) listEl.insertAdjacentHTML("beforeend", chunk.map(listItemHtml).join(""));
+        listRenderedCount = next;
+        listLoading = false;
+        updateListFooter();
+        observeListSentinel();
+      }, 80);
+    }
+
+    function updateListFooter() {
+      const total = SORTED_CANDIDATES.length;
+      const countEl = document.getElementById("list-count");
+      const footer = document.getElementById("list-footer");
+      const loadingEl = document.getElementById("list-loading");
+      const moreBtn = document.getElementById("list-more-btn");
+      if (countEl) {
+        if (!total) countEl.textContent = "";
+        else if (listRenderedCount >= total) countEl.textContent = `총 ${total}명 · 전체 표시 완료`;
+        else countEl.textContent = `총 ${total}명 중 ${listRenderedCount}명 표시`;
+      }
+      if (!footer) return;
+      if (!total) { footer.style.display = "none"; return; }
+      footer.style.display = "block";
+      if (loadingEl) {
+        loadingEl.style.display = listLoading ? "block" : "none";
+        loadingEl.textContent = `⏳ 불러오는 중… ${listRenderedCount} / ${total}명`;
+      }
+      if (moreBtn) {
+        const remain = total - listRenderedCount;
+        moreBtn.style.display = (listLoading || remain <= 0) ? "none" : "block";
+        moreBtn.textContent = `▼ 다음 ${remain}명 더 보기 (${listRenderedCount} / ${total}명)`;
+      }
+    }
+
+    // 스크롤이 바닥 근처에 닿으면 다음 페이지를 자동으로 붙인다(IntersectionObserver).
+    // 관측이 막히는 WebView를 위해 위의 fallback 버튼도 함께 제공한다.
+    function observeListSentinel() {
+      const sentinel = document.getElementById("list-sentinel");
+      if (!sentinel || typeof IntersectionObserver === "undefined") return;
+      if (listObserver) listObserver.disconnect();
+      listObserver = new IntersectionObserver(function (entries) {
+        for (let i = 0; i < entries.length; i++) {
+          if (entries[i].isIntersecting) loadNextListPage();
+        }
+      }, { root: null, rootMargin: "320px 0px", threshold: 0 });
+      listObserver.observe(sentinel);
+    }
+
+    // 결정 변경으로 목록 순서가 바뀔 때 보던 위치를 유지하기 위한 앵커
+    function captureListAnchor() {
+      const panel = document.getElementById("tab-agent");
+      if (!panel || !panel.classList.contains("active")) return null;
+      const items = document.querySelectorAll("#agent-list .pipe-item");
+      for (let i = 0; i < items.length; i++) {
+        const r = items[i].getBoundingClientRect();
+        if (r.bottom > 40) {
+          return { id: items[i].dataset.candidateId, top: r.top, scrollY: window.pageYOffset };
+        }
+      }
+      return { id: null, top: 0, scrollY: window.pageYOffset };
+    }
+
+    function restoreListAnchor(anchor) {
+      if (!anchor) return;
+      if (anchor.id) {
+        const items = document.querySelectorAll("#agent-list .pipe-item");
+        for (let i = 0; i < items.length; i++) {
+          if (items[i].dataset.candidateId === anchor.id) {
+            const delta = items[i].getBoundingClientRect().top - anchor.top;
+            if (Math.abs(delta) <= 240) { window.scrollBy(0, delta); return; }
+            break;
+          }
+        }
+      }
+      window.scrollTo(0, anchor.scrollY);
     }
 
     let activeDetailId = null;
@@ -1099,7 +1353,11 @@
       localStorage.removeItem("biseoting_agent_token");
       localStorage.removeItem("biseoting_github_username");
       document.getElementById("delete-confirm-box").style.display = "none";
+      SORTED_CANDIDATES = buildSortedCandidates();
+      currentCandidateId = null;
+      currentIdx = 0;
       renderCarousel();
+      renderList({ reset: true });
       showToast("로컬 프로필 삭제! 전송 창을 눌러 서버 기록까지 지워주세요.");
     }
 
@@ -1174,7 +1432,7 @@
     }
 
     renderCarousel();
-    renderAgentList();
+    renderList({ reset: true });
     loadProfile();
     checkSkillUpdate();
   </script>
