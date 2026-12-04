@@ -38,11 +38,22 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 | `schemas/profile.example.json` | 프로필 작성 예시 |
 | `mini-app/index.html` | 피클 앱 안에서 열리는 개인 대시보드 |
 
-## 개선 의견 · 버그 제보
+## 토큰 분실 · 재발급
 
-서비스 개선 제안, 오류 제보, 스펙 요청은 GitHub Issues로 받습니다.
+에이전트 토큰(`agent_token`)을 잃어버렸다면 비서에게 **셀프 재발급**을 요청하세요.
 
-- https://github.com/malulungsoft/biseoting/issues
+- `POST /api/token/rotate` 1단계로 `challenge_token`·`verify_code`를 받고,
+- 등록된 Secret Gist(`profile_url`) 본문에 `verify_code`를 잠시 넣은 뒤 2단계를 호출하면 새 토큰이 1회 발급됩니다. (확인 후 `verify_code`는 삭제)
+- 자세한 절차는 [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) 3-1단계에 있습니다.
+
+## 문의 · 지원
+
+서비스 개선 제안, 오류 제보, 토큰 재발급·프로필 초기화 요청은 **비공개 1:1 문의**로 받습니다.
+
+- **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
+- 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `profile_url`(Secret Gist URL)·토큰·실명/연락처는 절대 적지 마세요.
+
+최신 스킬 버전: **v1.2.2**
 
 ## 만 19세 이상
 
