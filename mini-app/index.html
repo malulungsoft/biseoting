@@ -283,27 +283,44 @@
       font-weight: 500;
     }
 
-    /* 🏅 1기(Founding Member) 매트 골드 라벨 — 반짝이·그라데이션 없이 담백하게 */
-    .tier-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      font-size: 10.5px;
+    /* ✦ Founding Member — 텍스트 칩 대신 카드 자체를 샴페인 골드로 차별화 */
+    .founding-letter {
+      display: block;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      color: #8A6510;
-      background: #F9F2DF;
-      border: 1px solid #DFC882;
-      border-radius: 999px;
-      padding: 2px 8px;
-      white-space: nowrap;
-      vertical-align: middle;
+      letter-spacing: 0.3em;
+      color: #9C7526;
+      text-transform: uppercase;
+      margin-bottom: 9px;
     }
-    .tier-badge-sm {
-      font-size: 9.5px;
-      padding: 1px 6px;
-      margin-left: 5px;
+    .founding-letter-sm {
+      font-size: 8.5px;
+      letter-spacing: 0.24em;
+      color: #A67C22;
+      margin-bottom: 4px;
     }
+    /* 후보 캐러셀 카드: 은은한 샴페인 골드 그라데이션 + 골드 보더 + 은은한 골드 그림자 */
+    .card.is-founding {
+      background: linear-gradient(155deg, #FFFEFB 0%, #FBF5E8 58%, #F5E8CD 100%);
+      border: 1.5px solid #D8BA73;
+      box-shadow: 0 10px 28px rgba(178, 141, 63, 0.14);
+    }
+    /* 전체 리스트 카드: 같은 골드 처리로 일반 흰색 카드와 바로 구분 */
+    .pipe-item.is-founding {
+      background: linear-gradient(155deg, #FFFEFB 0%, #FBF5E8 58%, #F5E8CD 100%);
+      border: 1.5px solid #D8BA73;
+      border-radius: 14px;
+      margin: 5px 0;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(178, 141, 63, 0.1);
+    }
+    .pipe-item.is-founding:hover {
+      background: linear-gradient(155deg, #FFFCF3 0%, #F9F0DC 58%, #F1E1BD 100%);
+    }
+    .pipe-item.is-founding:last-child {
+      border-bottom: 1.5px solid #D8BA73;
+    }
+    .pipe-item.is-founding .chev { color: #B2914B; }
 
     .section-label {
       font-size: 12px;
@@ -622,24 +639,24 @@
       height: 4px;
       background: #FF4D6D;
     }
-    /* 1기 멤버 카드: 은은한 샴페인 골드 헤어라인 */
+    /* ✦ Founding 카드: 웜 아이보리 → 샴페인 골드 미세 그라데이션 + 골드 보더 */
     .mycard-frame.is-founding {
-      border-color: #DFC882;
-      box-shadow: 0 10px 30px rgba(138, 101, 16, 0.1);
+      background: linear-gradient(168deg, #FFFDF8 0%, #FBF4E4 55%, #F5E8CD 100%);
+      border: 1.5px solid #D4B46A;
+      box-shadow: 0 12px 32px rgba(140, 104, 24, 0.14);
+    }
+    .mycard-frame.is-founding::before {
+      background: linear-gradient(90deg, #C9A961, #EFDCB0);
     }
     .mycard-founding {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
-      font-size: 9px;
+      font-size: 9.5px;
       font-weight: 800;
-      letter-spacing: 0.06em;
-      color: #8A6510;
-      background: #F9F2DF;
-      border: 1px solid #DFC882;
-      border-radius: 999px;
-      padding: 3px 8px;
+      letter-spacing: 0.26em;
+      color: #8C6818;
       white-space: nowrap;
+      text-transform: uppercase;
     }
     .mycard-top {
       display: flex;
@@ -834,10 +851,10 @@
         </div>
 
         <div class="grid-2" id="carousel-stage">
-          <div class="card">
+          <div class="card" id="rep-card">
+            <div class="founding-letter" id="rep-founding" style="display:none;">✦ FOUNDING</div>
             <div class="card-head">
               <div>
-                <div id="rep-tier" class="tier-badge" style="display:none; margin-bottom:6px;">🏅 1기 멤버</div>
                 <div class="handle" id="rep-handle"></div>
                 <div class="sub-meta" id="rep-meta1"></div>
                 <div class="sub-meta" id="rep-meta2"></div>
@@ -917,7 +934,7 @@
           <div class="mycard-frame" id="mycard-frame" aria-label="내 연애 프로필 카드 미리보기">
             <div class="mycard-top">
               <span class="mycard-brand">BISEOTING</span>
-              <span class="mycard-founding" id="mycard-founding">🏅 1기 멤버 · FOUNDING</span>
+              <span class="mycard-founding" id="mycard-founding" style="display:none;">✦ FOUNDING</span>
             </div>
             <div class="mycard-label">내 비서가 본 내 연애 프로필<span class="mycard-kicker">MY CARD</span></div>
             <div class="mycard-quote">“</div>
@@ -1170,7 +1187,7 @@
     const KEY_PROFILE = "biseoting_my_profile";
     // 비서가 채워 주는 카드용 선택 필드 (Secret Gist profile.json에는 넣지 않는다)
     let MY_AI = { ai_review: "", ai_tags: [] };
-    // 내 등급 (1기 시즌 기본값 founding · 서버가 standard를 주면 갱신)
+    // 내 등급 (모집 기간 기본값 founding · 서버가 standard를 주면 갱신)
     let MY_TIER = "founding";
     const CAROUSEL_MAX = 5;   // 첫 탭 캐러셀에 보여줄 최대 인원
     const PAGE_SIZE = 20;     // 리스트 탭에서 한 번에 렌더링하는 인원
@@ -1312,8 +1329,11 @@
       document.getElementById("car-dots").innerHTML = dotsHtml;
 
       document.getElementById("rep-handle").textContent = c.handle;
-      const tierEl = document.getElementById("rep-tier");
-      if (tierEl) tierEl.style.display = c.member_tier === "founding" ? "inline-flex" : "none";
+      const founding = c.member_tier === "founding";
+      const foundingEl = document.getElementById("rep-founding");
+      if (foundingEl) foundingEl.style.display = founding ? "block" : "none";
+      const repCard = document.getElementById("rep-card");
+      if (repCard) repCard.classList.toggle("is-founding", founding);
       document.getElementById("rep-meta1").textContent = c.meta1;
       document.getElementById("rep-meta2").textContent = c.meta2;
       document.getElementById("rep-score").textContent = c.score;
@@ -1365,13 +1385,15 @@
 
     function listItemHtml(c) {
       const st = statusOf(c);
-      const tier = c.member_tier === "founding"
-        ? '<span class="tier-badge tier-badge-sm">🏅 1기 멤버</span>'
+      const founding = c.member_tier === "founding";
+      const letter = founding
+        ? '<span class="founding-letter founding-letter-sm">✦ FOUNDING</span>'
         : "";
       return `
-        <button type="button" class="pipe-item" data-candidate-id="${c.id}" onclick="openDetail('${c.id}')">
+        <button type="button" class="pipe-item${founding ? " is-founding" : ""}" data-candidate-id="${c.id}" onclick="openDetail('${c.id}')">
           <div>
-            <div class="pipe-title">${c.handle} (${c.score})${tier}</div>
+            ${letter}
+            <div class="pipe-title">${c.handle} (${c.score})</div>
             <div class="pipe-desc">${c.meta2}</div>
           </div>
           <div class="pipe-right">
@@ -1698,7 +1720,7 @@
         .map(t => '<span class="mycard-tag">' + escapeCardHtml(t) + "</span>")
         .join("");
       document.getElementById("mycard-meta").textContent = c.meta;
-      // 1기(Founding) 멤버만 골드 라벨·골드 헤어라인 표시
+      // Founding Member만 골드 그라데이션 배경·골드 보더·✦ FOUNDING 레터링 표시
       const founding = MY_TIER === "founding";
       const badge = document.getElementById("mycard-founding");
       if (badge) badge.style.display = founding ? "inline-flex" : "none";
@@ -1765,13 +1787,29 @@
       const SERIF = "Hahmlet, Pretendard, Georgia, serif";
       const founding = MY_TIER === "founding";
 
-      ctx.fillStyle = "#FAF8F5";
+      if (founding) {
+        // 세로 미세 그라데이션 (웜 아이보리 → 샴페인 골드)
+        const bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, "#FFFDF8");
+        bg.addColorStop(0.55, "#FBF4E4");
+        bg.addColorStop(1, "#F5E8CD");
+        ctx.fillStyle = bg;
+      } else {
+        ctx.fillStyle = "#FAF8F5";
+      }
       ctx.fillRect(0, 0, W, H);
-      // 1기 멤버는 은은한 샴페인 골드 헤어라인
-      ctx.strokeStyle = founding ? "#DFC882" : "#EADFD6";
-      ctx.lineWidth = 3;
+      // Founding 카드는 세련된 골드 보더
+      ctx.strokeStyle = founding ? "#D4B46A" : "#EADFD6";
+      ctx.lineWidth = founding ? 4 : 3;
       ctx.strokeRect(40, 40, W - 80, H - 80);
-      ctx.fillStyle = "#FF4D6D";
+      if (founding) {
+        const bar = ctx.createLinearGradient(40, 0, 250, 0);
+        bar.addColorStop(0, "#C9A961");
+        bar.addColorStop(1, "#EFDCB0");
+        ctx.fillStyle = bar;
+      } else {
+        ctx.fillStyle = "#FF4D6D";
+      }
       ctx.fillRect(40, 40, 210, 10);
 
       ctx.textBaseline = "alphabetic";
@@ -1780,23 +1818,13 @@
       ctx.font = "800 30px " + SANS;
       ctx.fillText("B I S E O T I N G", 96, 160);
 
-      // 상단 1기 배지 (매트 골드)
+      // 상단 우측 ✦ FOUNDING 에디토리얼 레터링 (칩·배지 없이 담백하게)
       if (founding) {
-        const label = "🏅 1기 멤버 · FOUNDING";
+        ctx.textAlign = "right";
+        ctx.fillStyle = "#8C6818";
+        ctx.font = "800 23px " + SANS;
+        ctx.fillText("✦  F O U N D I N G", W - 96, 158);
         ctx.textAlign = "left";
-        ctx.font = "800 24px " + SANS;
-        const bw = Math.ceil(ctx.measureText(label).width) + 44;
-        const bh = 52;
-        const bx = W - 96 - bw;
-        const by = 112;
-        canvasRoundRect(ctx, bx, by, bw, bh, 26);
-        ctx.fillStyle = "#F9F2DF";
-        ctx.fill();
-        ctx.strokeStyle = "#DFC882";
-        ctx.lineWidth = 2;
-        ctx.stroke();
-        ctx.fillStyle = "#8A6510";
-        ctx.fillText(label, bx + 22, by + 36);
       }
 
       ctx.textAlign = "left";
@@ -1981,7 +2009,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.4";
+    const APP_SKILL_VERSION = "1.2.5";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
