@@ -659,6 +659,14 @@
       padding: 4px 9px;
       white-space: nowrap;
     }
+    .mycard-sign {
+      margin-top: 14px;
+      font-family: Hahmlet, Pretendard, Georgia, serif;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+      color: #A99A8E;
+    }
     .mycard-foot {
       display: flex;
       align-items: baseline;
@@ -872,6 +880,7 @@
             <div class="mycard-quote">“</div>
             <div class="mycard-review" id="mycard-review"></div>
             <div class="mycard-tags" id="mycard-tags"></div>
+            <div class="mycard-sign">— 당신의 AI 비서</div>
             <div class="mycard-foot">
               <span id="mycard-meta"></span>
               <span class="mycard-watermark">biseoting.my</span>
@@ -1592,6 +1601,7 @@
         .map(t => String(t == null ? "" : t).trim())
         .filter(Boolean)
         .map(t => (t.charAt(0) === "#" ? t : "#" + t))
+        .map(t => (Array.from(t).length > 16 ? Array.from(t).slice(0, 16).join("") : t))
         .slice(0, 5);
     }
 
@@ -1751,6 +1761,9 @@
       });
 
       const tagsBottom = drawTagChips(ctx, c.tags, 96, y + 18, 888);
+      ctx.fillStyle = "#A99A8E";
+      ctx.font = "500 30px " + SERIF;
+      ctx.fillText("— 당신의 AI 비서", 96, tagsBottom + 64);
 
       ctx.strokeStyle = "#EADFD6";
       ctx.lineWidth = 2;
