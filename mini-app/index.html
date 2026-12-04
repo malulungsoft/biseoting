@@ -1785,11 +1785,8 @@
       return { canvas: canvas, tagsBottom: tagsBottom };
     }
 
-    async function saveMyCardImage() {
+    function saveMyCardImage() {
       try {
-        if (document.fonts && document.fonts.ready) {
-          try { await document.fonts.ready; } catch (e) {}
-        }
         const drawn = drawMyCardCanvas();
         const dataUrl = drawn.canvas.toDataURL("image/png");
         if (!dataUrl || dataUrl.indexOf("data:image/png") !== 0) {
@@ -1812,37 +1809,37 @@
 
     async function copyMyCardLine() {
       const text = "내 비서가 내 연애 스타일을 이렇게 평가하는데 맞냐 ㅋㅋ (비서팅 https://biseoting.my/)";
+      // 미니앱 WebView에서는 클립보드 API가 막히는 경우가 많다.
+      // 문구는 항상 길게 눌러 선택·복사할 수 있게 보여 두고, 자동 복사를 한 번 더 시도한다.
+      const fb = document.getElementById("copy-fallback");
+      if (fb) {
+        fb.textContent = text;
+        fb.style.display = "block";
+      }
       let ok = false;
       try {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(text);
-          ok = true;
-        }
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+        ta.remove();
       } catch (e) { ok = false; }
       if (!ok) {
         try {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.top = "-1000px";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          ta.setSelectionRange(0, text.length);
-          ok = document.execCommand("copy");
-          ta.remove();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          }
         } catch (e) { ok = false; }
       }
-      const fb = document.getElementById("copy-fallback");
-      if (ok) {
-        if (fb) fb.style.display = "none";
-        showToast("한 줄 문구를 복사했어요!");
-      } else if (fb) {
-        fb.textContent = text;
-        fb.style.display = "block";
-        showToast("자동 복사가 안 됐어요. 아래 문구를 길게 눌러 복사해 주세요.");
-      }
+      if (ok) showToast("한 줄 문구를 복사했어요!");
+      else showToast("아래 문구를 길게 눌러 복사해 주세요.");
     }
 
     function updatePreview() {
