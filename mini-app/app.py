@@ -15,7 +15,7 @@ def version():
     try:
         req = urllib.request.Request(
             "https://biseoting.my/api/health",
-            headers={"User-Agent": "biseoting-miniapp/1.2.3"},
+            headers={"User-Agent": "biseoting-miniapp/1.2.4"},
         )
         with urllib.request.urlopen(req, timeout=5) as res:
             data = json.loads(res.read().decode("utf-8"))

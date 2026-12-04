@@ -283,6 +283,28 @@
       font-weight: 500;
     }
 
+    /* 🏅 1기(Founding Member) 매트 골드 라벨 — 반짝이·그라데이션 없이 담백하게 */
+    .tier-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #8A6510;
+      background: #F9F2DF;
+      border: 1px solid #DFC882;
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+      vertical-align: middle;
+    }
+    .tier-badge-sm {
+      font-size: 9.5px;
+      padding: 1px 6px;
+      margin-left: 5px;
+    }
+
     .section-label {
       font-size: 12px;
       font-weight: 700;
@@ -600,6 +622,25 @@
       height: 4px;
       background: #FF4D6D;
     }
+    /* 1기 멤버 카드: 은은한 샴페인 골드 헤어라인 */
+    .mycard-frame.is-founding {
+      border-color: #DFC882;
+      box-shadow: 0 10px 30px rgba(138, 101, 16, 0.1);
+    }
+    .mycard-founding {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 9px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #8A6510;
+      background: #F9F2DF;
+      border: 1px solid #DFC882;
+      border-radius: 999px;
+      padding: 3px 8px;
+      white-space: nowrap;
+    }
     .mycard-top {
       display: flex;
       align-items: center;
@@ -618,6 +659,7 @@
       font-weight: 800;
       letter-spacing: 0.18em;
       color: #A99A8E;
+      margin-left: 6px;
     }
     .mycard-label {
       font-size: 11.5px;
@@ -795,6 +837,7 @@
           <div class="card">
             <div class="card-head">
               <div>
+                <div id="rep-tier" class="tier-badge" style="display:none; margin-bottom:6px;">🏅 1기 멤버</div>
                 <div class="handle" id="rep-handle"></div>
                 <div class="sub-meta" id="rep-meta1"></div>
                 <div class="sub-meta" id="rep-meta2"></div>
@@ -874,9 +917,9 @@
           <div class="mycard-frame" id="mycard-frame" aria-label="내 연애 프로필 카드 미리보기">
             <div class="mycard-top">
               <span class="mycard-brand">BISEOTING</span>
-              <span class="mycard-kicker">MY CARD</span>
+              <span class="mycard-founding" id="mycard-founding">🏅 1기 멤버 · FOUNDING</span>
             </div>
-            <div class="mycard-label">내 비서가 본 내 연애 프로필</div>
+            <div class="mycard-label">내 비서가 본 내 연애 프로필<span class="mycard-kicker">MY CARD</span></div>
             <div class="mycard-quote">“</div>
             <div class="mycard-review" id="mycard-review"></div>
             <div class="mycard-tags" id="mycard-tags"></div>
@@ -1063,6 +1106,7 @@
     const CANDIDATES = [
       {
         id: "mira",
+        member_tier: "founding",
         handle: "@seoul_ux_mira",
         meta1: "여성 · 93년생(만 33세) · 164cm · 51kg",
         meta2: "서울 강남권 · IT 디자인 · 4턴 검증 완료",
@@ -1084,6 +1128,7 @@
       },
       {
         id: "hana",
+        member_tier: "founding",
         handle: "@pangyo_pm_hana",
         meta1: "여성 · 90년생(만 36세) · 167cm · 53kg",
         meta2: "경기 남부(판교) · 스타트업 사업 · 2/4턴 대화 중",
@@ -1102,6 +1147,7 @@
       },
       {
         id: "jin",
+        member_tier: "founding",
         handle: "@book_lover_jin",
         meta1: "여성 · 94년생(만 32세) · 162cm · 49kg",
         meta2: "서울 강북권 · 전문직 · 첫 대화 대기",
@@ -1124,6 +1170,8 @@
     const KEY_PROFILE = "biseoting_my_profile";
     // 비서가 채워 주는 카드용 선택 필드 (Secret Gist profile.json에는 넣지 않는다)
     let MY_AI = { ai_review: "", ai_tags: [] };
+    // 내 등급 (1기 시즌 기본값 founding · 서버가 standard를 주면 갱신)
+    let MY_TIER = "founding";
     const CAROUSEL_MAX = 5;   // 첫 탭 캐러셀에 보여줄 최대 인원
     const PAGE_SIZE = 20;     // 리스트 탭에서 한 번에 렌더링하는 인원
 
@@ -1264,6 +1312,8 @@
       document.getElementById("car-dots").innerHTML = dotsHtml;
 
       document.getElementById("rep-handle").textContent = c.handle;
+      const tierEl = document.getElementById("rep-tier");
+      if (tierEl) tierEl.style.display = c.member_tier === "founding" ? "inline-flex" : "none";
       document.getElementById("rep-meta1").textContent = c.meta1;
       document.getElementById("rep-meta2").textContent = c.meta2;
       document.getElementById("rep-score").textContent = c.score;
@@ -1315,10 +1365,13 @@
 
     function listItemHtml(c) {
       const st = statusOf(c);
+      const tier = c.member_tier === "founding"
+        ? '<span class="tier-badge tier-badge-sm">🏅 1기 멤버</span>'
+        : "";
       return `
         <button type="button" class="pipe-item" data-candidate-id="${c.id}" onclick="openDetail('${c.id}')">
           <div>
-            <div class="pipe-title">${c.handle} (${c.score})</div>
+            <div class="pipe-title">${c.handle} (${c.score})${tier}</div>
             <div class="pipe-desc">${c.meta2}</div>
           </div>
           <div class="pipe-right">
@@ -1645,6 +1698,12 @@
         .map(t => '<span class="mycard-tag">' + escapeCardHtml(t) + "</span>")
         .join("");
       document.getElementById("mycard-meta").textContent = c.meta;
+      // 1기(Founding) 멤버만 골드 라벨·골드 헤어라인 표시
+      const founding = MY_TIER === "founding";
+      const badge = document.getElementById("mycard-founding");
+      if (badge) badge.style.display = founding ? "inline-flex" : "none";
+      const frame = document.getElementById("mycard-frame");
+      if (frame) frame.classList.toggle("is-founding", founding);
     }
 
     // 캔버스용 둥근 모서리 (구형 WebKit의 ctx.roundRect 미지원 대응)
@@ -1704,10 +1763,12 @@
       const ctx = canvas.getContext("2d");
       const SANS = "Pretendard, -apple-system, BlinkMacSystemFont, sans-serif";
       const SERIF = "Hahmlet, Pretendard, Georgia, serif";
+      const founding = MY_TIER === "founding";
 
       ctx.fillStyle = "#FAF8F5";
       ctx.fillRect(0, 0, W, H);
-      ctx.strokeStyle = "#EADFD6";
+      // 1기 멤버는 은은한 샴페인 골드 헤어라인
+      ctx.strokeStyle = founding ? "#DFC882" : "#EADFD6";
       ctx.lineWidth = 3;
       ctx.strokeRect(40, 40, W - 80, H - 80);
       ctx.fillStyle = "#FF4D6D";
@@ -1718,15 +1779,35 @@
       ctx.fillStyle = "#FF4D6D";
       ctx.font = "800 30px " + SANS;
       ctx.fillText("B I S E O T I N G", 96, 160);
-      ctx.fillStyle = "#A99A8E";
-      ctx.font = "800 24px " + SANS;
-      ctx.textAlign = "right";
-      ctx.fillText("M Y   C A R D", W - 96, 160);
+
+      // 상단 1기 배지 (매트 골드)
+      if (founding) {
+        const label = "🏅 1기 멤버 · FOUNDING";
+        ctx.textAlign = "left";
+        ctx.font = "800 24px " + SANS;
+        const bw = Math.ceil(ctx.measureText(label).width) + 44;
+        const bh = 52;
+        const bx = W - 96 - bw;
+        const by = 112;
+        canvasRoundRect(ctx, bx, by, bw, bh, 26);
+        ctx.fillStyle = "#F9F2DF";
+        ctx.fill();
+        ctx.strokeStyle = "#DFC882";
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.fillStyle = "#8A6510";
+        ctx.fillText(label, bx + 22, by + 36);
+      }
 
       ctx.textAlign = "left";
       ctx.fillStyle = "#8C7B6E";
       ctx.font = "700 32px " + SANS;
       ctx.fillText("내 비서가 본 내 연애 프로필", 96, 250);
+      ctx.fillStyle = "#A99A8E";
+      ctx.font = "800 22px " + SANS;
+      ctx.textAlign = "right";
+      ctx.fillText("M Y   C A R D", W - 96, 248);
+      ctx.textAlign = "left";
 
       ctx.fillStyle = "#FF4D6D";
       ctx.font = "600 132px " + SERIF;
@@ -1867,6 +1948,7 @@
           const p = JSON.parse(saved);
           MY_AI.ai_review = typeof p.ai_review === "string" ? p.ai_review : "";
           MY_AI.ai_tags = Array.isArray(p.ai_tags) ? p.ai_tags : [];
+          if (p.member_tier === "founding" || p.member_tier === "standard") MY_TIER = p.member_tier;
           if (p.handle) document.getElementById("f-handle").value = p.handle;
           if (p.basic) {
             if (p.basic.gender) document.getElementById("f-gender").value = p.basic.gender;
@@ -1899,7 +1981,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.3";
+    const APP_SKILL_VERSION = "1.2.4";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
