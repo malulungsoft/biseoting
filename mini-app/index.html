@@ -546,6 +546,172 @@
       color: var(--ok);
     }
 
+    /* 🃏 내 비서가 본 내 연애 프로필 카드 */
+    .mycard-section {
+      margin-bottom: 16px;
+    }
+    .mycard-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 2px 2px 10px;
+    }
+    .mycard-head h2 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .mycard-head span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .mycard-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 14px;
+    }
+    @media (min-width: 760px) {
+      .mycard-layout { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: center; }
+    }
+    .mycard-frame {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      margin: 0 auto;
+      background: #FAF8F5;
+      border: 1px solid #EADFD6;
+      border-radius: 16px;
+      padding: 24px 22px 18px;
+      color: #2A2422;
+      box-shadow: 0 10px 30px rgba(43, 30, 24, 0.08);
+      overflow: hidden;
+      min-width: 0;
+    }
+    .mycard-frame::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 96px;
+      height: 4px;
+      background: #FF4D6D;
+    }
+    .mycard-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .mycard-brand {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: #FF4D6D;
+    }
+    .mycard-kicker {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      color: #A99A8E;
+    }
+    .mycard-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8C7B6E;
+      letter-spacing: 0.01em;
+      margin-bottom: 6px;
+    }
+    .mycard-quote {
+      font-family: Hahmlet, Pretendard, Georgia, serif;
+      font-size: 46px;
+      line-height: 0.7;
+      color: #FF4D6D;
+      margin: 2px 0 4px -2px;
+      height: 30px;
+    }
+    .mycard-review {
+      font-family: Hahmlet, Pretendard, Georgia, serif;
+      font-size: 18.5px;
+      line-height: 1.64;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: #2A2422;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+    .mycard-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 16px;
+    }
+    .mycard-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: #C9314F;
+      background: #FFEDF1;
+      border-radius: 999px;
+      padding: 4px 9px;
+      white-space: nowrap;
+    }
+    .mycard-foot {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 12px;
+      border-top: 1px solid #EADFD6;
+      font-size: 11px;
+      font-weight: 600;
+      color: #8C7B6E;
+    }
+    .mycard-foot #mycard-meta {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .mycard-watermark {
+      flex-shrink: 0;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #C9314F;
+    }
+    .mycard-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+      max-width: 420px;
+      width: 100%;
+      margin: 0 auto;
+    }
+    .mycard-actions .btn { width: 100%; }
+    .mycard-note {
+      margin: 2px 2px 0;
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .copy-fallback {
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: var(--text);
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      user-select: all;
+      -webkit-user-select: all;
+      word-break: break-all;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -561,7 +727,9 @@
       pointer-events: none;
       transition: all 0.2s ease;
       z-index: 95;
-      white-space: nowrap;
+      max-width: calc(100vw - 40px);
+      text-align: center;
+      white-space: normal;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
   </style>
@@ -688,6 +856,36 @@
 
     <!-- 3. GitHub 프로필 스키마 & 편집기 -->
     <section id="tab-profile" class="panel">
+      <!-- 🃏 내 비서가 본 내 연애 프로필 공유 카드 -->
+      <div class="mycard-section">
+        <div class="mycard-head">
+          <h2>🃏 내 비서가 본 내 연애 프로필</h2>
+          <span>카드로 저장해서 공유해 보세요</span>
+        </div>
+        <div class="mycard-layout">
+          <div class="mycard-frame" id="mycard-frame" aria-label="내 연애 프로필 카드 미리보기">
+            <div class="mycard-top">
+              <span class="mycard-brand">BISEOTING</span>
+              <span class="mycard-kicker">MY CARD</span>
+            </div>
+            <div class="mycard-label">내 비서가 본 내 연애 프로필</div>
+            <div class="mycard-quote">“</div>
+            <div class="mycard-review" id="mycard-review"></div>
+            <div class="mycard-tags" id="mycard-tags"></div>
+            <div class="mycard-foot">
+              <span id="mycard-meta"></span>
+              <span class="mycard-watermark">biseoting.my</span>
+            </div>
+          </div>
+          <div class="mycard-actions">
+            <button type="button" class="btn btn-primary" onclick="saveMyCardImage()">카드 이미지 저장</button>
+            <button type="button" class="btn btn-ghost" onclick="copyMyCardLine()">한 줄 문구 복사</button>
+            <p class="mycard-note">실명·연락처·GitHub ID 없이, 비서가 본 성향만 담았어요. 카드에는 활동 권역까지만 표시됩니다.</p>
+            <div class="copy-fallback" id="copy-fallback" style="display:none;"></div>
+          </div>
+        </div>
+      </div>
+
       <div class="grid-2">
         <div class="card">
           <div class="handle" style="margin-bottom:12px;">내 익명 프로필 설정</div>
@@ -915,6 +1113,8 @@
     let currentIdx = 0;
     let currentCandidateId = null;
     const KEY_PROFILE = "biseoting_my_profile";
+    // 비서가 채워 주는 카드용 선택 필드 (Secret Gist profile.json에는 넣지 않는다)
+    let MY_AI = { ai_review: "", ai_tags: [] };
     const CAROUSEL_MAX = 5;   // 첫 탭 캐러셀에 보여줄 최대 인원
     const PAGE_SIZE = 20;     // 리스트 탭에서 한 번에 렌더링하는 인원
 
@@ -1328,12 +1528,321 @@
       };
     }
 
+    // ─── 🃏 내 비서가 본 내 연애 프로필 카드 ─────────────────────
+    const CARD_REGION_LABEL = {
+      서울_강남권: "서울 강남권",
+      서울_강북권: "서울 강북권",
+      경기_남부: "경기 남부",
+      경기_북부: "경기 북부",
+      인천: "인천",
+      부산: "부산",
+      대구: "대구",
+      대전: "대전",
+      광주: "광주",
+      기타: "기타 지역"
+    };
+    const CARD_JOB_LABEL = {
+      IT_기획_PM: "IT 기획/PM",
+      IT_개발: "IT 개발",
+      IT_디자인: "IT 디자인",
+      전문직: "전문직",
+      대기업_사무: "대기업/사무",
+      스타트업_사업: "스타트업/사업",
+      공공_연구: "공공/연구",
+      자영업_프리랜서: "자영업/프리랜서",
+      기타: "기타"
+    };
+    const CARD_HOBBY_PHRASE = {
+      카페_산책: "카페 산책",
+      운동_액티비티: "몸을 쓰는 액티비티",
+      전시_공연: "전시와 공연",
+      맛집_요리: "맛집 탐방",
+      집콕_독서_게임: "집에서의 독서와 게임",
+      여행_드라이브: "여행과 드라이브",
+      사이드프로젝트: "사이드프로젝트"
+    };
+    const CARD_HOBBY_TAG = {
+      카페_산책: "#카페산책",
+      운동_액티비티: "#운동액티비티",
+      전시_공연: "#전시공연",
+      맛집_요리: "#맛집요리",
+      집콕_독서_게임: "#집콕독서",
+      여행_드라이브: "#여행드라이브",
+      사이드프로젝트: "#사이드프로젝트"
+    };
+    const CARD_CONTACT_PHRASE = {
+      하루_몇번_여유롭게: "하루 몇 번 여유롭게",
+      수시로_연락: "수시로 톡톡",
+      만날때_집중: "만날 때 집중해서"
+    };
+    const CARD_CONTACT_TAG = {
+      하루_몇번_여유롭게: "#여유로운연락",
+      수시로_연락: "#수시로톡톡",
+      만날때_집중: "#만날때집중"
+    };
+
+    function escapeCardHtml(s) {
+      return String(s).replace(/[&<>"']/g, ch => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[ch]);
+    }
+
+    function normalizeCardTags(list) {
+      return (Array.isArray(list) ? list : [])
+        .map(t => String(t == null ? "" : t).trim())
+        .filter(Boolean)
+        .map(t => (t.charAt(0) === "#" ? t : "#" + t))
+        .slice(0, 5);
+    }
+
+    // ai_review가 비어 있을 때 프로필 조건을 조합해 만드는 기본 한 줄 평
+    function defaultAiReview(p) {
+      const l = p.lifestyle || {};
+      const d = p.dating_values || {};
+      const hobbies = (Array.isArray(l.weekend_style) ? l.weekend_style : [])
+        .map(v => CARD_HOBBY_PHRASE[v])
+        .filter(Boolean);
+      const weekend = hobbies.length ? hobbies.join(" · ") : "소소한 일상";
+      const contact = CARD_CONTACT_PHRASE[d.contact_frequency] || "편한 리듬으로";
+      const goal = d.meeting_goal === "가볍게_알아가기"
+        ? "가볍게 시작해 천천히 가까워지는"
+        : "진지한 연애를 향해 천천히 깊어지는";
+      return "주말엔 " + weekend + "로 충전하고, 연락은 " + contact + " 하는 편 — " + goal + " 타입이에요.";
+    }
+
+    function defaultAiTags(p) {
+      const l = p.lifestyle || {};
+      const d = p.dating_values || {};
+      const tags = [];
+      (Array.isArray(l.weekend_style) ? l.weekend_style : []).slice(0, 2).forEach(v => {
+        if (CARD_HOBBY_TAG[v]) tags.push(CARD_HOBBY_TAG[v]);
+      });
+      if (l.smoking === "비흡연") tags.push("#비흡연");
+      if (CARD_CONTACT_TAG[d.contact_frequency]) tags.push(CARD_CONTACT_TAG[d.contact_frequency]);
+      tags.push(d.meeting_goal === "가볍게_알아가기" ? "#가볍게알아가기" : "#진지한연애");
+      return tags.slice(0, 5);
+    }
+
+    function getCardContent() {
+      const p = getFormProfile();
+      const region = CARD_REGION_LABEL[p.basic.region] || String(p.basic.region || "").replace(/_/g, " ");
+      const job = CARD_JOB_LABEL[p.basic.job_category] || "";
+      const review = (MY_AI.ai_review || "").trim() || defaultAiReview(p);
+      const savedTags = normalizeCardTags(MY_AI.ai_tags);
+      const tags = savedTags.length ? savedTags : defaultAiTags(p);
+      return {
+        review: review,
+        tags: tags,
+        region: region,
+        job: job,
+        meta: job ? region + " · " + job : region
+      };
+    }
+
+    function renderMyCard() {
+      const reviewEl = document.getElementById("mycard-review");
+      if (!reviewEl) return;
+      const c = getCardContent();
+      reviewEl.textContent = c.review;
+      document.getElementById("mycard-tags").innerHTML = c.tags
+        .map(t => '<span class="mycard-tag">' + escapeCardHtml(t) + "</span>")
+        .join("");
+      document.getElementById("mycard-meta").textContent = c.meta;
+    }
+
+    // 캔버스용 둥근 모서리 (구형 WebKit의 ctx.roundRect 미지원 대응)
+    function canvasRoundRect(ctx, x, y, w, h, r) {
+      const rr = Math.min(r, h / 2, w / 2);
+      ctx.beginPath();
+      ctx.moveTo(x + rr, y);
+      ctx.arcTo(x + w, y, x + w, y + h, rr);
+      ctx.arcTo(x + w, y + h, x, y + h, rr);
+      ctx.arcTo(x, y + h, x, y, rr);
+      ctx.arcTo(x, y, x + w, y, rr);
+      ctx.closePath();
+    }
+
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const chars = Array.from(String(text || "").trim().replace(/\s+/g, " "));
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          lines.push(line);
+          line = chars[i] === " " ? "" : chars[i];
+        } else {
+          line = test;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawTagChips(ctx, tags, x, y, maxWidth) {
+      const fs = 28, padX = 22, h = 56, gap = 14;
+      ctx.font = "700 " + fs + "px Pretendard, -apple-system, BlinkMacSystemFont, sans-serif";
+      ctx.textAlign = "left";
+      let cx = x, cy = y;
+      tags.forEach(t => {
+        const w = Math.ceil(ctx.measureText(t).width) + padX * 2;
+        if (cx + w > x + maxWidth) { cx = x; cy += h + gap; }
+        canvasRoundRect(ctx, cx, cy, w, h, 28);
+        ctx.fillStyle = "#FFEDF1";
+        ctx.fill();
+        ctx.fillStyle = "#C9314F";
+        ctx.fillText(t, cx + padX, cy + h / 2 + fs * 0.36);
+        cx += w + gap;
+      });
+      return cy + h;
+    }
+
+    // 미리보기와 같은 디자인을 1080×1350 캔버스에 다시 그린다.
+    function drawMyCardCanvas() {
+      const c = getCardContent();
+      const W = 1080, H = 1350;
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+      const SANS = "Pretendard, -apple-system, BlinkMacSystemFont, sans-serif";
+      const SERIF = "Hahmlet, Pretendard, Georgia, serif";
+
+      ctx.fillStyle = "#FAF8F5";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#EADFD6";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(40, 40, W - 80, H - 80);
+      ctx.fillStyle = "#FF4D6D";
+      ctx.fillRect(40, 40, 210, 10);
+
+      ctx.textBaseline = "alphabetic";
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#FF4D6D";
+      ctx.font = "800 30px " + SANS;
+      ctx.fillText("B I S E O T I N G", 96, 160);
+      ctx.fillStyle = "#A99A8E";
+      ctx.font = "800 24px " + SANS;
+      ctx.textAlign = "right";
+      ctx.fillText("M Y   C A R D", W - 96, 160);
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#8C7B6E";
+      ctx.font = "700 32px " + SANS;
+      ctx.fillText("내 비서가 본 내 연애 프로필", 96, 250);
+
+      ctx.fillStyle = "#FF4D6D";
+      ctx.font = "600 132px " + SERIF;
+      ctx.fillText("“", 84, 380);
+
+      ctx.fillStyle = "#2A2422";
+      ctx.font = "500 52px " + SERIF;
+      const maxLines = 6;
+      let lines = wrapCanvasLines(ctx, c.review, 900);
+      if (lines.length > maxLines) {
+        lines = lines.slice(0, maxLines);
+        lines[maxLines - 1] = lines[maxLines - 1].replace(/[ ,·]+$/, "") + "…";
+      }
+      const lineHeight = 82;
+      let y = 452;
+      lines.forEach(line => {
+        ctx.fillText(line, 96, y);
+        y += lineHeight;
+      });
+
+      const tagsBottom = drawTagChips(ctx, c.tags, 96, y + 18, 888);
+
+      ctx.strokeStyle = "#EADFD6";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(96, 1180);
+      ctx.lineTo(W - 96, 1180);
+      ctx.stroke();
+
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#8C7B6E";
+      ctx.font = "600 30px " + SANS;
+      ctx.fillText(c.meta, 96, 1246);
+      ctx.fillStyle = "#FF4D6D";
+      ctx.font = "800 32px " + SANS;
+      ctx.textAlign = "right";
+      ctx.fillText("biseoting.my", W - 96, 1246);
+      ctx.textAlign = "left";
+
+      return { canvas: canvas, tagsBottom: tagsBottom };
+    }
+
+    async function saveMyCardImage() {
+      try {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (e) {}
+        }
+        const drawn = drawMyCardCanvas();
+        const dataUrl = drawn.canvas.toDataURL("image/png");
+        if (!dataUrl || dataUrl.indexOf("data:image/png") !== 0) {
+          throw new Error("png generation failed");
+        }
+        const a = document.createElement("a");
+        a.href = dataUrl;
+        a.download = "biseoting_my_card.png";
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        window.setTimeout(function () {
+          if (a.parentNode) a.parentNode.removeChild(a);
+        }, 1000);
+        showToast("카드 이미지를 만들었어요. 공유 시트에서 저장해 주세요!");
+      } catch (e) {
+        showToast("카드 이미지 생성에 실패했어요. 잠시 후 다시 시도해 주세요.");
+      }
+    }
+
+    async function copyMyCardLine() {
+      const text = "내 비서가 내 연애 스타일을 이렇게 평가하는데 맞냐 ㅋㅋ (비서팅 https://biseoting.my/)";
+      let ok = false;
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          ok = true;
+        }
+      } catch (e) { ok = false; }
+      if (!ok) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.top = "-1000px";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          ok = document.execCommand("copy");
+          ta.remove();
+        } catch (e) { ok = false; }
+      }
+      const fb = document.getElementById("copy-fallback");
+      if (ok) {
+        if (fb) fb.style.display = "none";
+        showToast("한 줄 문구를 복사했어요!");
+      } else if (fb) {
+        fb.textContent = text;
+        fb.style.display = "block";
+        showToast("자동 복사가 안 됐어요. 아래 문구를 길게 눌러 복사해 주세요.");
+      }
+    }
+
     function updatePreview() {
       document.getElementById("json-preview").textContent = JSON.stringify(getFormProfile(), null, 2);
+      renderMyCard();
     }
 
     function saveProfile() {
       const data = getFormProfile();
+      const review = (MY_AI.ai_review || "").trim();
+      const aiTags = normalizeCardTags(MY_AI.ai_tags);
+      if (review) data.ai_review = review;
+      if (aiTags.length) data.ai_tags = aiTags;
       localStorage.setItem(KEY_PROFILE, JSON.stringify(data));
       updatePreview();
       showToast("GitHub 익명 프로필 포맷이 저장되었어요!");
@@ -1349,6 +1858,7 @@
 
     function confirmDeleteProfile() {
       localStorage.removeItem(KEY_PROFILE);
+      MY_AI = { ai_review: "", ai_tags: [] };
       CANDIDATES.forEach(c => localStorage.removeItem(decisionKey(c.id)));
       localStorage.removeItem("biseoting_agent_token");
       localStorage.removeItem("biseoting_github_username");
@@ -1366,6 +1876,8 @@
       if (saved) {
         try {
           const p = JSON.parse(saved);
+          MY_AI.ai_review = typeof p.ai_review === "string" ? p.ai_review : "";
+          MY_AI.ai_tags = Array.isArray(p.ai_tags) ? p.ai_tags : [];
           if (p.handle) document.getElementById("f-handle").value = p.handle;
           if (p.basic) {
             if (p.basic.gender) document.getElementById("f-gender").value = p.basic.gender;
@@ -1398,7 +1910,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.2";
+    const APP_SKILL_VERSION = "1.2.3";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);

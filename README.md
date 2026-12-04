@@ -57,7 +57,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 - **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
 - 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `profile_url`(Secret Gist URL)·토큰·실명/연락처는 절대 적지 마세요.
 
-최신 스킬 버전: **v1.2.2**
+최신 스킬 버전: **v1.2.3** — 미니앱 ‘내 프로필’ 탭에 내 비서가 본 내 연애 프로필 공유 카드(카드 이미지 저장·한 줄 문구 복사) 추가
 
 ## 만 19세 이상
 
