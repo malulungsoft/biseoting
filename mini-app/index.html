@@ -1807,10 +1807,10 @@
       }
     }
 
-    async function copyMyCardLine() {
+    function copyMyCardLine() {
       const text = "내 비서가 내 연애 스타일을 이렇게 평가하는데 맞냐 ㅋㅋ (비서팅 https://biseoting.my/)";
-      // 미니앱 WebView에서는 클립보드 API가 막히는 경우가 많다.
-      // 문구는 항상 길게 눌러 선택·복사할 수 있게 보여 두고, 자동 복사를 한 번 더 시도한다.
+      // 미니앱 WebView에는 navigator.clipboard가 없는/막힌 경우가 많아
+      // 문구를 항상 길게 눌러 선택·복사할 수 있게 보여 두고, execCommand로 자동 복사를 시도한다.
       const fb = document.getElementById("copy-fallback");
       if (fb) {
         fb.textContent = text;
@@ -1830,14 +1830,6 @@
         ok = document.execCommand("copy");
         ta.remove();
       } catch (e) { ok = false; }
-      if (!ok) {
-        try {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            await navigator.clipboard.writeText(text);
-            ok = true;
-          }
-        } catch (e) { ok = false; }
-      }
       if (ok) showToast("한 줄 문구를 복사했어요!");
       else showToast("아래 문구를 길게 눌러 복사해 주세요.");
     }
