@@ -76,14 +76,29 @@ def save_credential():
 
 @app.delete("/api/register")
 def delete_register():
+    return _withdraw()
+
+
+@app.post("/api/withdraw")
+def withdraw():
+    """웹뷰가 DELETE 메서드를 막는 경우를 위한 POST 경로(같은 일을 한다)."""
+    return _withdraw()
+
+
+def _withdraw():
     """미니앱 '탈퇴' 버튼 → 중계 서버 DELETE /api/register 프록시.
 
-    미니앱 웹뷰는 자기 백엔드(api/...)만 호출할 수 있으므로,
+    미니앱 웹뷰는 자기 백엔드(api/...)와만 통신할 수 있으므로,
     서버 프로필·매칭·대화 기록 삭제는 이 백엔드가 대신 호출한다.
     인증(x-agent-token)은 중계 서버가 그대로 검증한다(이 백엔드는 전달만 한다).
     """
     stored = _read_cred()
-    username = (request.args.get("github_username") or "").strip().lstrip("@") or stored["github_username"]
+    body = request.get_json(silent=True) or {}
+    username = (
+        (request.args.get("github_username") or "").strip().lstrip("@")
+        or str(body.get("github_username") or "").strip().lstrip("@")
+        or stored["github_username"]
+    )
     token = (request.headers.get("x-agent-token") or "").strip() or stored["agent_token"]
     if not username or not token:
         return jsonify(ok=False, error="github_username 과 x-agent-token 이 필요합니다."), 400

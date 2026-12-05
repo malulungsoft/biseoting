@@ -3512,16 +3512,24 @@
       //    (인증 정보는 백엔드가 보관할 수도 있다), 보기 전용 웹 화면에서만 서버로 직접 호출한다.
       let serverDeleted = false;
       const qs = username ? "?github_username=" + encodeURIComponent(username) : "";
-      const attempts = [{ url: "api/register" + qs, token: token }];
-      if (username && token) attempts.push({ url: "https://biseoting.my/api/register" + qs, token: token });
+      const attempts = [
+        { url: "api/register" + qs, method: "DELETE", token: token },
+        { url: "api/withdraw", method: "POST", token: token }
+      ];
+      if (username && token) attempts.push({ url: "https://biseoting.my/api/register" + qs, method: "DELETE", token: token });
       for (let i = 0; i < attempts.length; i++) {
         try {
           const headers = {};
           if (attempts[i].token) headers["x-agent-token"] = attempts[i].token;
-          const res = await fetch(attempts[i].url, { method: "DELETE", headers: headers, cache: "no-store" });
+          const opts = { method: attempts[i].method, headers: headers, cache: "no-store" };
+          if (attempts[i].method === "POST") {
+            headers["Content-Type"] = "application/json";
+            opts.body = JSON.stringify({ github_username: username });
+          }
+          const res = await fetch(attempts[i].url, opts);
           if (res.ok || res.status === 404) { serverDeleted = true; break; }
         } catch (e) {
-          // 다음 경로(직접 호출)로 넘어간다
+          // 다음 경로로 넘어간다
         }
       }
 
