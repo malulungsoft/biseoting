@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-USER_AGENT = "biseoting-miniapp/1.2.8"
+USER_AGENT = "biseoting-miniapp/1.2.9"
 
 
 def _cred_path():

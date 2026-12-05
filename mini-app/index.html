@@ -1668,7 +1668,7 @@
           <div class="mycard-actions">
             <button type="button" class="btn btn-primary" onclick="saveMyCardImage()">카드 이미지 저장</button>
             <button type="button" class="btn btn-ghost" onclick="copyMyCardLine()">한 줄 문구 복사</button>
-            <p class="mycard-note">실명·연락처·GitHub ID 없이, 비서가 본 성향만 담았어요. 카드에는 활동 권역까지만 표시됩니다.</p>
+            <p class="mycard-note">실명·연락처·GitHub ID 없이, 비서가 본 성향만 담았어요. 카드에는 활동 권역과 키·몸무게(비워 두면 비공개)만 표시됩니다.</p>
             <div class="copy-fallback" id="copy-fallback" style="display:none;"></div>
           </div>
         </div>
@@ -1726,8 +1726,8 @@
                 <input id="f-height" type="number" min="130" max="220" value="176" />
               </div>
               <div>
-                <label for="f-weight">몸무게 (kg)</label>
-                <input id="f-weight" type="number" min="30" max="180" value="72" />
+                <label for="f-weight">몸무게 (kg, 선택)</label>
+                <input id="f-weight" type="number" min="30" max="180" value="" placeholder="비공개" />
               </div>
             </div>
             <div class="form-row-2">
@@ -1956,7 +1956,7 @@
         agent_consonant: "ㄴ",
         date: "2026-12-05T11:05:00+09:00",
         handle: "@book_lover_jin",
-        meta1: "여성 · 94년생(만 32세) · 162cm · 49kg",
+        meta1: "여성 · 94년생(만 32세) · 162cm · 비공개",
         meta2: "서울 강북권 · 전문직 · 첫 대화 대기",
         score: "84%",
         statusLabel: "대기 중",
@@ -3063,7 +3063,9 @@
     function getFormProfile() {
       const birthYear = parseInt(document.getElementById("f-birth").value, 10) || 1991;
       const heightCm = parseInt(document.getElementById("f-height").value, 10) || 176;
-      const weightKg = parseInt(document.getElementById("f-weight").value, 10) || 72;
+      // 몸무게는 선택 항목 — 비어 있으면 profile.basic 에서 키를 아예 생략한다(카드에는 '비공개').
+      const weightRaw = document.getElementById("f-weight").value.trim();
+      const weightNum = weightRaw === "" ? null : parseInt(weightRaw, 10);
       const rawHandle = document.getElementById("f-handle").value.trim().replace(/[^가-힣a-zA-Z0-9_-]/g, "");
       return {
         schema_version: "1.0.0",
@@ -3072,7 +3074,9 @@
           gender: document.getElementById("f-gender").value,
           birth_year: Math.min(2006, Math.max(1970, birthYear)),
           height_cm: Math.min(220, Math.max(130, heightCm)),
-          weight_kg: Math.min(180, Math.max(30, weightKg)),
+          ...(Number.isInteger(weightNum) && weightNum >= 30 && weightNum <= 180
+            ? { weight_kg: weightNum }
+            : {}),
           region: document.getElementById("f-region").value,
           job_category: document.getElementById("f-job").value
         },
@@ -3088,7 +3092,8 @@
         },
         security: {
           verification_tier: "work_or_peer_verified",
-          relay_agent_id: "agt_8f3k92mQpL7xR1vN",
+          // relay_agent_id 는 선택 항목(등록 전 생략 가능) — POST /api/register 응답으로 발급된다.
+          // 응답의 relay_agent_id(agt_...)를 받아 두었다면 그 값을 넣어도 된다.
           pii_stored_in_github: false,
           contact_exchange_mode: "pickle_id_only_on_mutual_accept"
         }
@@ -3180,6 +3185,16 @@
       return tags.slice(0, 5);
     }
 
+    // 몸무게는 선택 항목 — 값이 없거나 null·범위 밖이면 카드에 '비공개'로 표시한다.
+    function formatWeightKg(v) {
+      const n = parseInt(v, 10);
+      return (Number.isInteger(n) && n >= 30 && n <= 180) ? n + "kg" : "비공개";
+    }
+    function formatHeightCm(v) {
+      const n = parseInt(v, 10);
+      return (Number.isInteger(n) && n >= 130 && n <= 220) ? n + "cm" : "비공개";
+    }
+
     function getCardContent() {
       const p = getFormProfile();
       const region = CARD_REGION_LABEL[p.basic.region] || String(p.basic.region || "").replace(/_/g, " ");
@@ -3190,7 +3205,7 @@
         review: review,
         tags: tags,
         region: region,
-        meta: region
+        meta: region + " · " + formatHeightCm(p.basic.height_cm) + " · " + formatWeightKg(p.basic.weight_kg)
       };
     }
 
@@ -3239,6 +3254,19 @@
       }
       if (line) lines.push(line);
       return lines;
+    }
+
+    // 카드 하단 한 줄(권역·키·몸무게)이 워터마크를 침범하지 않도록 말줄임표 처리
+    function truncateCanvasText(ctx, text, maxWidth) {
+      const s = String(text || "");
+      if (ctx.measureText(s).width <= maxWidth) return s;
+      const ell = "…";
+      let out = "";
+      for (let i = 0; i < s.length; i++) {
+        if (ctx.measureText(out + s[i] + ell).width > maxWidth) break;
+        out += s[i];
+      }
+      return out.replace(/[ ,·]+$/, "") + ell;
     }
 
     function drawTagChips(ctx, tags, x, y, maxWidth) {
@@ -3377,7 +3405,7 @@
       ctx.textAlign = "left";
       ctx.fillStyle = "#8C7B6E";
       ctx.font = "600 30px " + SANS;
-      ctx.fillText(c.meta, 96, 1246);
+      ctx.fillText(truncateCanvasText(ctx, c.meta, W - 96 - 96 - 240), 96, 1246);
       ctx.fillStyle = "#FF4D6D";
       ctx.font = "800 32px " + SANS;
       ctx.textAlign = "right";
@@ -3597,7 +3625,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.8";
+    const APP_SKILL_VERSION = "1.2.9";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
