@@ -1816,15 +1816,25 @@
             </div>
             <div style="display:flex; gap:8px;">
               <button type="button" class="btn btn-ghost" style="flex:1; padding:8px;" onclick="cancelDeleteProfile()">취소</button>
-              <a
-                href="prompt:비서팅 탈퇴할게요. 중계 서버에 등록된 내 프로필과 기록을 완전히 삭제해 주세요."
+              <button
+                type="button"
+                id="btn-delete-confirm"
                 class="btn btn-primary"
-                style="flex:1; padding:8px; text-decoration:none; text-align:center;"
+                style="flex:1; padding:8px;"
                 onclick="confirmDeleteProfile()"
               >
                 네, 모두 삭제할게요
-              </a>
+              </button>
             </div>
+          </div>
+          <div id="delete-result-box" style="display:none; margin-top:10px; padding:14px; border-radius:12px; background:#f0fdf4; border:1px solid #bbf7d0; font-size:13px;">
+            <div id="delete-result-msg" style="font-weight:700; color:#166534; line-height:1.5; margin-bottom:10px;"></div>
+            <a
+              id="delete-result-prompt"
+              href="prompt:비서팅 탈퇴할게요. 중계 서버에 등록된 내 프로필과 기록을 완전히 삭제해 주세요."
+              class="btn btn-ghost"
+              style="display:none; width:100%; padding:8px; text-decoration:none; text-align:center; color:#be123c; border-color:#fecdd3;"
+            >비서에게 Gist·스케줄 정리 요청하기</a>
           </div>
         </div>
 
@@ -3443,6 +3453,10 @@
     }
 
     function requestDeleteProfile() {
+      const box = document.getElementById("delete-result-box");
+      if (box) box.style.display = "none";
+      const btn = document.getElementById("btn-delete-confirm");
+      if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
       document.getElementById("delete-confirm-box").style.display = "block";
     }
 
@@ -3450,19 +3464,88 @@
       document.getElementById("delete-confirm-box").style.display = "none";
     }
 
-    function confirmDeleteProfile() {
-      localStorage.removeItem(KEY_PROFILE);
-      MY_AI = { ai_review: "", ai_tags: [] };
-      CANDIDATES.forEach(c => localStorage.removeItem(decisionKey(c.id)));
-      localStorage.removeItem("biseoting_agent_token");
-      localStorage.removeItem("biseoting_github_username");
-      document.getElementById("delete-confirm-box").style.display = "none";
+    // 탈퇴: 로컬만 지우고 끝내지 않고, 중계 서버의 프로필·매칭·대화 기록까지 즉시 삭제한다.
+    // 웹뷰는 자기 백엔드(api/...)와만 통신할 수 있으므로 'api/register' 프록시를 먼저 호출하고,
+    // 보기 전용 웹 링크처럼 백엔드가 없는 화면에서는 https://biseoting.my 로 직접 호출한다.
+    function showDeleteResult(serverDeleted) {
+      const box = document.getElementById("delete-result-box");
+      const msg = document.getElementById("delete-result-msg");
+      const link = document.getElementById("delete-result-prompt");
+      if (!box || !msg || !link) return;
+      if (serverDeleted) {
+        box.style.background = "#f0fdf4";
+        box.style.borderColor = "#bbf7d0";
+        msg.style.color = "#166534";
+        msg.textContent = "서버 프로필·매칭·대화 기록과 로컬 데이터가 모두 삭제되었어요!";
+        link.textContent = "비서에게 Gist·스케줄 정리 요청하기";
+        link.setAttribute("href", "prompt:비서팅 탈퇴했어요. 서버 기록은 이미 삭제됐으니 내 Secret Gist 프로필과 비서팅 관련 정기 스케줄도 정리해 주세요.");
+        showToast("서버 프로필·매칭·대화 기록과 로컬 데이터가 모두 삭제되었어요!");
+      } else {
+        box.style.background = "#fffbeb";
+        box.style.borderColor = "#fde68a";
+        msg.style.color = "#92400e";
+        msg.textContent = "로컬은 삭제되었어요. 아래 버튼을 눌러 비서에게 서버·Gist 정리까지 요청해 주세요.";
+        link.textContent = "비서에게 서버·Gist 정리 요청하기";
+        link.setAttribute("href", "prompt:비서팅 탈퇴할게요. 중계 서버에 등록된 내 프로필과 기록을 완전히 삭제해 주세요.");
+        showToast("로컬은 삭제되었어요. 비서에게 서버 기록 삭제를 요청해 주세요.");
+      }
+      link.style.display = "block";
+      box.style.display = "block";
+    }
+
+    async function confirmDeleteProfile() {
+      const confirmBox = document.getElementById("delete-confirm-box");
+      const btn = document.getElementById("btn-delete-confirm");
+      if (btn && btn.disabled) return; // 중복 클릭 방지
+      if (btn) { btn.disabled = true; btn.textContent = "삭제 중…"; btn.style.opacity = "0.6"; }
+
+      // 1) 로컬 저장소를 지우기 전에 서버 인증 정보를 먼저 읽는다 (지운 뒤에는 복구 불가)
+      let username = "";
+      let token = "";
+      try {
+        username = (localStorage.getItem("biseoting_github_username") || "").trim().replace(/^@/, "");
+        token = (localStorage.getItem("biseoting_agent_token") || "").trim();
+      } catch (e) {}
+
+      // 2) 중계 서버 즉시 삭제 (성공 200·이미 없음 404 모두 "서버에 남은 기록 없음"으로 본다)
+      //    웹뷰는 자기 백엔드(api/...)와만 통신할 수 있으므로 백엔드 프록시를 먼저 호출하고
+      //    (인증 정보는 백엔드가 보관할 수도 있다), 보기 전용 웹 화면에서만 서버로 직접 호출한다.
+      let serverDeleted = false;
+      const qs = username ? "?github_username=" + encodeURIComponent(username) : "";
+      const attempts = [{ url: "api/register" + qs, token: token }];
+      if (username && token) attempts.push({ url: "https://biseoting.my/api/register" + qs, token: token });
+      for (let i = 0; i < attempts.length; i++) {
+        try {
+          const headers = {};
+          if (attempts[i].token) headers["x-agent-token"] = attempts[i].token;
+          const res = await fetch(attempts[i].url, { method: "DELETE", headers: headers, cache: "no-store" });
+          if (res.ok || res.status === 404) { serverDeleted = true; break; }
+        } catch (e) {
+          // 다음 경로(직접 호출)로 넘어간다
+        }
+      }
+
+      // 3) 로컬 저장소 정리 + UI 초기화 (서버 결과와 무관하게 로컬은 지운다)
+      try {
+        localStorage.removeItem(KEY_PROFILE);
+        MY_AI = { ai_review: "", ai_tags: [] };
+        CANDIDATES.forEach(c => localStorage.removeItem(decisionKey(c.id)));
+        Object.keys(localStorage).forEach(k => {
+          if (k.indexOf("biseoting_decision_") === 0) localStorage.removeItem(k);
+        });
+        localStorage.removeItem("biseoting_agent_token");
+        localStorage.removeItem("biseoting_github_username");
+      } catch (e) {}
+      if (confirmBox) confirmBox.style.display = "none";
       SORTED_CANDIDATES = buildSortedCandidates();
       currentCandidateId = null;
       currentIdx = 0;
       renderCarousel();
       renderList({ reset: true });
-      showToast("로컬 프로필 삭제! 전송 창을 눌러 서버 기록까지 지워주세요.");
+
+      // 4) 결과 안내 — 전송을 취소해도 서버 기록은 이미 서버에서 사라진 상태다.
+      showDeleteResult(serverDeleted);
+      if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
     function loadProfile() {
