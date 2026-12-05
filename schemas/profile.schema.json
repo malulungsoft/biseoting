@@ -25,13 +25,13 @@
     },
     "basic": {
       "type": "object",
-      "required": ["gender", "birth_year", "height_cm", "weight_kg", "region", "job_category"],
+      "required": ["gender", "birth_year", "height_cm", "region", "job_category"],
       "additionalProperties": false,
       "properties": {
         "gender": { "type": "string", "enum": ["M", "F"] },
         "birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 },
         "height_cm": { "type": "integer", "minimum": 130, "maximum": 220 },
-        "weight_kg": { "type": "integer", "minimum": 30, "maximum": 180 },
+        "weight_kg": { "type": ["integer", "null"], "minimum": 30, "maximum": 180, "description": "선택 항목 — 생략하거나 null 이면 프로필 카드에 '비공개'로 표시" },
         "region": {
           "type": "string",
           "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
@@ -116,7 +116,7 @@
     },
     "security": {
       "type": "object",
-      "required": ["verification_tier", "relay_agent_id", "pii_stored_in_github", "contact_exchange_mode"],
+      "required": ["verification_tier", "pii_stored_in_github", "contact_exchange_mode"],
       "additionalProperties": false,
       "properties": {
         "verification_tier": {
@@ -126,7 +126,7 @@
         "relay_agent_id": {
           "type": "string",
           "pattern": "^agt_[a-zA-Z0-9]{12,32}$",
-          "description": "중계 서버가 발급한 에이전트 식별자 (실제 연락처·피클 ID 비포함)"
+          "description": "중계 서버가 발급하거나 등록 시 부여되는 선택적 에이전트 식별자 (등록 전에는 생략 가능, 실제 연락처·피클 ID 비포함)"
         },
         "pii_stored_in_github": {
           "type": "boolean",
