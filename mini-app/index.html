@@ -2240,14 +2240,14 @@
         if (r.status === "passed") {
           world += loungeSeatHtml(s0, mine, animMine, true, r.id, isFull ? myConsonant() : "");
           addBubble(a0.x, a0.y, "?", "mute", r.id);
-          addBubble((a0.cx + a1.cx) / 2, Math.max(941 - s0.bottom, 941 - s1.bottom) + 24, "지나감", "mute", r.id);
+          addBubble(a0.cx, Math.max(941 - s0.bottom, 941 - s1.bottom) + 24, "지나감", "mute", r.id);
         } else {
           world += loungeSeatHtml(s0, mine, animMine, true, r.id, isFull ? myConsonant() : "");
           world += loungeSeatHtml(s1, r.partnerColor, animPartner, true, r.id, isFull ? r.partnerConsonant : "");
           if (isFull && r.status !== "matched") {
             const st = LOUNGE_STATUS[r.status];
             const label = st.long + (r.turns && r.status === "agent_chatting" ? " · " + r.turns + "턴째" : "");
-            addBubble((a0.cx + a1.cx) / 2, Math.max(941 - s0.bottom, 941 - s1.bottom) + 24, label, st.cls, r.id);
+            addBubble(a1.cx, Math.max(941 - s0.bottom, 941 - s1.bottom) + 24, label, st.cls, r.id);
           }
         }
       });
