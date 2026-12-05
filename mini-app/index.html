@@ -2128,7 +2128,18 @@
         };
       });
       rooms.sort(function (a, b) { return a.no - b.no; });
-      const shown = rooms.slice(Math.max(0, rooms.length - 5));
+      // v1.2.7 — 방이 5개를 넘으면 단순 최신 5개 대신 상태 우선순위(성사 > 수락 대기 > 대화 중 > 패스),
+      // 같은 상태 안에서는 최신 방(큰 번호)을 먼저 고르고, 테이블은 방 번호 오름차순으로 A~E에 배정한다.
+      const statusRank = { matched: 0, pending_confirm: 1, agent_chatting: 2, passed: 3 };
+      function loungeStatusRank(s) { return statusRank[s] === undefined ? 4 : statusRank[s]; }
+      const shown = (rooms.length > 5
+        ? rooms.slice().sort(function (a, b) {
+            const d = loungeStatusRank(a.status) - loungeStatusRank(b.status);
+            if (d !== 0) return d;
+            return b.no - a.no;
+          }).slice(0, 5)
+        : rooms.slice()
+      ).sort(function (a, b) { return a.no - b.no; });
       shown.forEach(function (r, i) { r.table = LOUNGE_ROOM_ORDER[i]; });
       return { all: rooms, shown: shown };
     }
@@ -3484,7 +3495,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.6";
+    const APP_SKILL_VERSION = "1.2.7";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
