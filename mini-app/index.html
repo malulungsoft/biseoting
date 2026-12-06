@@ -528,6 +528,45 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 10px;
     }
+    .lifestyle-block {
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--bg);
+    }
+    .lifestyle-block .lifestyle-title {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .lifestyle-block .lifestyle-title span {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .lifestyle-block .lifestyle-desc {
+      margin-bottom: 10px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .lifestyle-block .lifestyle-help {
+      margin-top: 10px;
+      font-size: 11px;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+    /* 좁은 화면에서 라벨이 어색하게 잘리지 않도록 생활습관 항목은 한 줄에 하나씩 */
+    .lifestyle-block .form-row-2 {
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
     .hobby-chips {
       display: flex;
       flex-wrap: wrap;
@@ -1786,13 +1825,65 @@
                 <button type="button" class="hobby-chip selected" data-val="사이드프로젝트">💻 사이드프로젝트</button>
               </div>
             </div>
+            <div class="lifestyle-block">
+              <div class="lifestyle-title">연애 생활습관 5가지 <span>선택 · 비워도 등록됩니다</span></div>
+              <p class="lifestyle-desc">사귀고 나서 가장 많이 부딪히는 것들. 미리 알면 덜 부딪혀요.</p>
+              <div class="form-row-2">
             <div>
-              <label for="f-contact">선호 연락 빈도</label>
+              <label for="f-contact">① 연락 빈도 · 답장 텀</label>
               <select id="f-contact">
                 <option value="하루_몇번_여유롭게">하루 몇 번 여유롭게</option>
                 <option value="수시로_연락">수시로 연락</option>
                 <option value="만날때_집중">만날 때 집중</option>
               </select>
+            </div>
+            <div>
+              <label for="f-weekend-energy">② 주말 에너지 · 약속 스타일</label>
+              <select id="f-weekend-energy">
+                <option value="">선택 안 함</option>
+                <option value="바깥_데이트_선호">바깥 데이트 선호</option>
+                <option value="하루는_집_충전">하루는 집에서 충전</option>
+                <option value="유연하게_조율">유연하게 조율</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-spending">③ 소비 · 데이트 비용 감각</label>
+              <select id="f-spending">
+                <option value="">선택 안 함</option>
+                <option value="기념일_집중형">기념일 집중형</option>
+                <option value="소소하게_자주형">소소하게 자주형</option>
+                <option value="상황맞춰_유연형">상황 맞춰 유연형</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-conflict">④ 갈등 푸는 속도</label>
+              <select id="f-conflict">
+                <option value="유연하게_조율">유연하게 조율</option>
+                <option value="바로_대화">바로 대화</option>
+                <option value="잠시_생각후_대화">잠시 생각 후 대화</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-sleep">⑤ 수면 리듬</label>
+              <select id="f-sleep">
+                <option value="">선택 안 함</option>
+                <option value="아침형_일찍취침">아침형 · 일찍 취침</option>
+                <option value="올빼미형_늦게취침">올빼미형 · 늦게 취침</option>
+                <option value="유동적">유동적</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-pet">⑤ 반려동물</label>
+              <select id="f-pet">
+                <option value="">선택 안 함</option>
+                <option value="반려동물_키움">반려동물 키움</option>
+                <option value="좋아함_선호">좋아함 (선호)</option>
+                <option value="알레르기_비선호">알레르기 · 비선호</option>
+                <option value="상관없음">상관없음</option>
+              </select>
+            </div>
+              </div>
+              <p class="lifestyle-help">⑤ 음주는 위의 '주량' 항목으로 함께 저장됩니다. 비워 둔 항목은 프로필 JSON에서 생략됩니다.</p>
             </div>
             <div>
               <label for="f-bio">한 줄 소개 (80자 이내 · URL/HTML 차단)</label>
@@ -3067,6 +3158,21 @@
       const weightRaw = document.getElementById("f-weight").value.trim();
       const weightNum = weightRaw === "" ? null : parseInt(weightRaw, 10);
       const rawHandle = document.getElementById("f-handle").value.trim().replace(/[^가-힣a-zA-Z0-9_-]/g, "");
+      // 연애 생활습관 5가지 — 새 항목(주말 에너지·수면·반려동물·소비 감각)은 선택이라
+      // 비워 두면 profile JSON에서 키 자체를 생략한다(기존 유저·구버전 호환).
+      const weekendEnergy = document.getElementById("f-weekend-energy").value;
+      const sleepRhythm = document.getElementById("f-sleep").value;
+      const petStance = document.getElementById("f-pet").value;
+      const spendingStyle = document.getElementById("f-spending").value;
+      const conflictStyle = document.getElementById("f-conflict").value || "유연하게_조율";
+      const lifestyle = {
+        smoking: document.getElementById("f-smoking").value,
+        drinking: document.getElementById("f-drinking").value,
+        weekend_style: getSelectedHobbies()
+      };
+      if (weekendEnergy) lifestyle.weekend_energy = weekendEnergy;
+      if (sleepRhythm) lifestyle.sleep_rhythm = sleepRhythm;
+      if (petStance) lifestyle.pet_stance = petStance;
       return {
         schema_version: "1.0.0",
         handle: rawHandle || makeRandomHandle(),
@@ -3080,14 +3186,12 @@
           region: document.getElementById("f-region").value,
           job_category: document.getElementById("f-job").value
         },
-        lifestyle: {
-          smoking: document.getElementById("f-smoking").value,
-          drinking: document.getElementById("f-drinking").value,
-          weekend_style: getSelectedHobbies()
-        },
+        lifestyle: lifestyle,
         dating_values: {
           contact_frequency: document.getElementById("f-contact").value,
           meeting_goal: "진지한_연애",
+          conflict_style: conflictStyle,
+          ...(spendingStyle ? { spending_style: spendingStyle } : {}),
           one_line_bio: document.getElementById("f-bio").value.replace(/[<>]/g, "").slice(0, 80)
         },
         security: {
@@ -3141,6 +3245,27 @@
       수시로_연락: "#수시로톡톡",
       만날때_집중: "#만날때집중"
     };
+    const CARD_ENERGY_PHRASE = {
+      바깥_데이트_선호: "바깥 데이트로 채우고",
+      하루는_집_충전: "하루쯤 집에서 충전하고",
+      유연하게_조율: "그날 기분 따라 유연하게 보내고"
+    };
+    const CARD_ENERGY_TAG = {
+      바깥_데이트_선호: "#바깥데이트",
+      하루는_집_충전: "#집에서충전",
+      유연하게_조율: "#유연한주말"
+    };
+    const CARD_SPENDING_PHRASE = {
+      기념일_집중형: "소비는 기념일에 힘주는 편",
+      소소하게_자주형: "소비는 소소하게 자주 챙기는 편",
+      상황맞춰_유연형: "비용은 상황 맞춰 유연한 편"
+    };
+    const CARD_PET_TAG = {
+      반려동물_키움: "#반려동물키움",
+      좋아함_선호: "#반려동물좋아함",
+      알레르기_비선호: "#반려동물알레르기",
+      상관없음: "#반려동물상관없음"
+    };
 
     function escapeCardHtml(s) {
       return String(s).replace(/[&<>"']/g, ch => ({
@@ -3164,12 +3289,15 @@
       const hobbies = (Array.isArray(l.weekend_style) ? l.weekend_style : [])
         .map(v => CARD_HOBBY_PHRASE[v])
         .filter(Boolean);
-      const weekend = hobbies.length ? hobbies.join(" · ") : "소소한 일상";
+      const weekend = CARD_ENERGY_PHRASE[l.weekend_energy]
+        || (hobbies.length ? hobbies.join(" · ") + "로 충전하고" : "소소한 일상으로 충전하고");
       const contact = CARD_CONTACT_PHRASE[d.contact_frequency] || "편한 리듬으로";
+      const spending = CARD_SPENDING_PHRASE[d.spending_style];
       const goal = d.meeting_goal === "가볍게_알아가기"
         ? "가볍게 시작해 천천히 가까워지는"
         : "진지한 연애를 향해 천천히 깊어지는";
-      return "주말엔 " + weekend + "로 충전하고, 연락은 " + contact + " 하는 편 — " + goal + " 타입이에요.";
+      return "주말엔 " + weekend + ", 연락은 " + contact + " 하는 편 — " + goal + " 타입이에요."
+        + (spending ? " " + spending + "이에요." : "");
     }
 
     function defaultAiTags(p) {
@@ -3181,6 +3309,8 @@
       });
       if (l.smoking === "비흡연") tags.push("#비흡연");
       if (CARD_CONTACT_TAG[d.contact_frequency]) tags.push(CARD_CONTACT_TAG[d.contact_frequency]);
+      if (CARD_ENERGY_TAG[l.weekend_energy]) tags.push(CARD_ENERGY_TAG[l.weekend_energy]);
+      if (CARD_PET_TAG[l.pet_stance]) tags.push(CARD_PET_TAG[l.pet_stance]);
       tags.push(d.meeting_goal === "가볍게_알아가기" ? "#가볍게알아가기" : "#진지한연애");
       return tags.slice(0, 5);
     }
@@ -3581,6 +3711,9 @@
           if (p.lifestyle) {
             if (p.lifestyle.smoking) document.getElementById("f-smoking").value = p.lifestyle.smoking;
             if (p.lifestyle.drinking) document.getElementById("f-drinking").value = p.lifestyle.drinking;
+            if (p.lifestyle.weekend_energy) document.getElementById("f-weekend-energy").value = p.lifestyle.weekend_energy;
+            if (p.lifestyle.sleep_rhythm) document.getElementById("f-sleep").value = p.lifestyle.sleep_rhythm;
+            if (p.lifestyle.pet_stance) document.getElementById("f-pet").value = p.lifestyle.pet_stance;
             if (Array.isArray(p.lifestyle.weekend_style) && p.lifestyle.weekend_style.length) {
               document.querySelectorAll("#f-hobbies .hobby-chip").forEach(btn => {
                 btn.classList.toggle("selected", p.lifestyle.weekend_style.includes(btn.dataset.val));
@@ -3588,6 +3721,8 @@
             }
           }
           if (p.dating_values && p.dating_values.contact_frequency) document.getElementById("f-contact").value = p.dating_values.contact_frequency;
+          if (p.dating_values && p.dating_values.conflict_style) document.getElementById("f-conflict").value = p.dating_values.conflict_style;
+          if (p.dating_values && p.dating_values.spending_style) document.getElementById("f-spending").value = p.dating_values.spending_style;
           if (p.dating_values && p.dating_values.one_line_bio) document.getElementById("f-bio").value = p.dating_values.one_line_bio;
         } catch (e) {}
       }
@@ -3598,11 +3733,11 @@
       syncCharWithHandle();
     }
 
-    ["f-handle", "f-gender", "f-birth", "f-height", "f-weight", "f-region", "f-job", "f-smoking", "f-drinking", "f-contact", "f-bio"].forEach(id => {
+    ["f-handle", "f-gender", "f-birth", "f-height", "f-weight", "f-region", "f-job", "f-smoking", "f-drinking", "f-contact", "f-weekend-energy", "f-spending", "f-conflict", "f-sleep", "f-pet", "f-bio"].forEach(id => {
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.2.9";
+    const APP_SKILL_VERSION = "1.3.0";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
