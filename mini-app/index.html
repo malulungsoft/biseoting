@@ -519,6 +519,31 @@
       cursor: pointer;
     }
 
+    /* v1.3.1 신규 GitHub 계정 1회성 안내 팝업 */
+    .guide-sheet { max-width: 460px; }
+    .guide-emoji { font-size: 30px; line-height: 1; margin-bottom: 10px; }
+    .guide-title {
+      margin: 0 0 10px;
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .guide-body {
+      margin: 0 0 8px;
+      font-size: 14px;
+      line-height: 1.7;
+      color: var(--text);
+      word-break: keep-all;
+    }
+    .guide-note {
+      margin: 0 0 16px;
+      font-size: 12.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .guide-actions .btn { width: 100%; }
+
     .form-grid {
       display: grid;
       gap: 12px;
@@ -1956,6 +1981,19 @@
       <div class="section-label">비서 간 사전 대화</div>
       <div class="chat-box" id="md-chat"></div>
       <div id="md-actions"></div>
+    </div>
+  </div>
+
+  <!-- v1.3.1 신규 GitHub 계정 1회성 안내 (7일 미만 계정에만 노출) -->
+  <div class="modal-backdrop" id="new-github-guide" onclick="if(event.target===this) closeNewGithubGuide()">
+    <div class="modal-sheet guide-sheet" role="dialog" aria-modal="true" aria-labelledby="ngg-title">
+      <div class="guide-emoji" aria-hidden="true">🌱</div>
+      <h3 class="guide-title" id="ngg-title">환영해요! 첫 이용 안내</h3>
+      <p class="guide-body" id="ngg-body">스팸 방지를 위해 새로 개설한 GitHub 계정은 가입 후 7일 동안 하루 1개의 방만 열 수 있어요. 7일이 지나면 자동으로 하루 5개까지 늘어나니 편하게 시작해 보세요!</p>
+      <p class="guide-note" id="ngg-upgrade"></p>
+      <div class="guide-actions">
+        <button type="button" class="btn btn-primary" onclick="closeNewGithubGuide()">확인했어요</button>
+      </div>
     </div>
   </div>
 
@@ -3737,7 +3775,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.3.0";
+    const APP_SKILL_VERSION = "1.3.1";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -3770,11 +3808,66 @@
       }
     }
 
+    /* ── v1.3.1 신규 GitHub 계정 1회성 안내 팝업 ─────────────────────────
+       서버(/api/me → GET /api/match)가 내려주는 me.is_new_github 가 true 일 때만,
+       한 번도 확인하지 않은 유저에게 1회 띄운다. 확인 후 localStorage 에 기록. */
+    let NEW_GITHUB_GUIDE_KEY = "";
+
+    function closeNewGithubGuide() {
+      const el = document.getElementById("new-github-guide");
+      if (el) el.classList.remove("open");
+      try {
+        if (NEW_GITHUB_GUIDE_KEY) localStorage.setItem(NEW_GITHUB_GUIDE_KEY, "1");
+      } catch (e) {}
+    }
+
+    function guideMonthDay(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return (d.getMonth() + 1) + "월 " + d.getDate() + "일";
+    }
+
+    async function checkNewGithubGuide() {
+      let data = null;
+      try {
+        const res = await fetch("api/me", { cache: "no-store" });
+        if (!res.ok) return;
+        data = await res.json();
+      } catch (e) {
+        return; // 백엔드·네트워크가 없으면 팝업을 띄우지 않는다.
+      }
+      const me = data && data.me ? data.me : null;
+      if (!me || !me.is_new_github) return;
+
+      NEW_GITHUB_GUIDE_KEY = "biseoting_new_github_guide_seen_" + (me.github_username || "me");
+      try {
+        if (localStorage.getItem(NEW_GITHUB_GUIDE_KEY)) return;
+      } catch (e) {}
+
+      const limit = Math.max(1, Number(me.daily_room_limit || me.daily_match_limit || 5));
+      const body = document.getElementById("ngg-body");
+      if (body) {
+        body.innerHTML =
+          "스팸 방지를 위해 새로 개설한 GitHub 계정은 가입 후 <b>7일 동안 하루 1개의 방</b>만 열 수 있어요. " +
+          "7일이 지나면 자동으로 <b>하루 " + limit + "개</b>까지 늘어나니 편하게 시작해 보세요!";
+      }
+      const note = document.getElementById("ngg-upgrade");
+      if (note) {
+        const when = guideMonthDay(me.github_upgrade_at);
+        note.textContent = when
+          ? when + "(가입 7일 후)부터 자동으로 적용돼요. 따로 신청하지 않으셔도 돼요."
+          : "7일이 지나면 따로 신청하지 않으셔도 자동으로 적용돼요.";
+      }
+      const el = document.getElementById("new-github-guide");
+      if (el) el.classList.add("open");
+    }
+
     loadMyChar();
     renderCarousel();
     renderList({ reset: true });
     loadProfile();
     checkSkillUpdate();
+    checkNewGithubGuide();
   </script>
 </body>
 </html>

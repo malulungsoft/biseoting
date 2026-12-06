@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-USER_AGENT = "biseoting-miniapp/1.3.0"
+USER_AGENT = "biseoting-miniapp/1.3.1"
 
 
 def _cred_path():
@@ -36,6 +36,38 @@ def _read_cred():
 @app.get("/api/load")
 def load():
     return jsonify(ok=True)
+
+
+@app.get("/api/me")
+def me():
+    """미니앱이 자기 상태(신규 GitHub 계정 여부·하루 방 개설 한도)를 읽는 경로.
+
+    페이지에는 토큰을 두지 않으므로, 백엔드에 보관한 인증 정보로 중계 서버
+    `GET /api/match` 를 호출해 `me` 만 골라 돌려준다. (v1.3.1 1회성 안내 팝업용)
+    """
+    stored = _read_cred()
+    username = (
+        (request.args.get("github_username") or "").strip().lstrip("@")
+        or stored["github_username"]
+    )
+    token = (request.headers.get("x-agent-token") or "").strip() or stored["agent_token"]
+    if not username or not token:
+        return jsonify(ok=False, error="아직 등록 정보가 없습니다."), 404
+
+    url = f"{API_BASE}/api/match?github_username={urllib.parse.quote(username)}"
+    req = urllib.request.Request(
+        url,
+        headers={"x-agent-token": token, "User-Agent": USER_AGENT, "x-skill-version": "1.3.1"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=8) as res:
+            data = json.loads(res.read().decode("utf-8"))
+            return jsonify(ok=True, me=data.get("me") or {})
+    except urllib.error.HTTPError as e:
+        body = e.read().decode("utf-8", "replace")
+        return _relay(body, e.code)
+    except Exception as e:
+        return jsonify(ok=False, error=str(e)), 502
 
 
 @app.get("/api/version")
