@@ -3844,7 +3844,7 @@
         if (localStorage.getItem(NEW_GITHUB_GUIDE_KEY)) return;
       } catch (e) {}
 
-      const limit = Math.max(1, Number(me.daily_room_limit || me.daily_match_limit || 5));
+      const limit = Math.max(1, Number(me.upgraded_daily_limit || 5));
       const body = document.getElementById("ngg-body");
       if (body) {
         body.innerHTML =
