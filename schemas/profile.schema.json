@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BiseotingProfile",
-  "description": "비서팅(Biseoting) GitHub 공개용 익명 프로필 스키마 v1.0 (민감 개인정보 및 자유 프롬프트 인젝션 방지 규격)",
+  "description": "비서팅(Biseoting) Secret Gist 비공개 등록용 익명 프로필 스키마 v1.0 (민감 개인정보 및 자유 프롬프트 인젝션 방지 규격 · v1.3.0 연애 생활습관 선택 항목 포함)",
   "type": "object",
   "required": [
     "schema_version",
@@ -62,6 +62,21 @@
             "type": "string",
             "enum": ["카페_산책", "운동_액티비티", "전시_공연", "맛집_요리", "집콕_독서_게임", "여행_드라이브", "사이드프로젝트"]
           }
+        },
+        "weekend_energy": {
+          "type": "string",
+          "enum": ["바깥_데이트_선호", "하루는_집_충전", "유연하게_조율"],
+          "description": "선택 항목 — 주말 에너지·약속 스타일. 비워 두거나 생략해도 등록됩니다."
+        },
+        "sleep_rhythm": {
+          "type": "string",
+          "enum": ["아침형_일찍취침", "올빼미형_늦게취침", "유동적"],
+          "description": "선택 항목 — 수면 리듬. 비워 두거나 생략해도 등록됩니다."
+        },
+        "pet_stance": {
+          "type": "string",
+          "enum": ["반려동물_키움", "좋아함_선호", "알레르기_비선호", "상관없음"],
+          "description": "선택 항목 — 반려동물에 대한 입장. 비워 두거나 생략해도 등록됩니다."
         }
       }
     },
@@ -73,6 +88,11 @@
         "contact_frequency": { "type": "string", "enum": ["수시로_연락", "하루_몇번_여유롭게", "만날때_집중"] },
         "meeting_goal": { "type": "string", "enum": ["가볍게_알아가기", "진지한_연애"] },
         "conflict_style": { "type": "string", "enum": ["바로_대화", "잠시_생각후_대화", "유연하게_조율"] },
+        "spending_style": {
+          "type": "string",
+          "enum": ["기념일_집중형", "소소하게_자주형", "상황맞춰_유연형"],
+          "description": "선택 항목 — 소비·데이트 비용 감각. 비워 두거나 생략해도 등록됩니다."
+        },
         "intro_tags": {
           "type": "array",
           "minItems": 2,
