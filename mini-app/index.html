@@ -436,6 +436,65 @@
     .status-banner.accepted { background: var(--ok-soft); color: var(--ok); }
     .status-banner.passed { background: var(--surface-2); color: var(--muted); }
 
+    /* ── 당일 성사 1건 완료: 새 수락 잠금 (웜 오프화이트 · 로즈) ───────── */
+    .btn-locked,
+    .btn-locked:hover,
+    .btn-locked:active {
+      background: linear-gradient(180deg, #FBF4EE 0%, #F6E9E1 100%);
+      border: 1px solid #EBDCD0;
+      color: #9C7466;
+      box-shadow: none;
+      cursor: default;
+      opacity: 1;
+    }
+    .daily-limit-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 9px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #FAF5EE;
+      border: 1px solid #EEE1D4;
+      color: #8C6153;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+      text-align: center;
+      word-break: keep-all;
+    }
+    .daily-limit-note .dl-heart { flex: none; font-size: 11px; line-height: 1; }
+    .daily-limit-note .dl-text { min-width: 0; }
+    @media (prefers-color-scheme: dark) {
+      .btn-locked,
+      .btn-locked:hover,
+      .btn-locked:active {
+        background: rgba(225, 29, 72, 0.10);
+        border-color: rgba(225, 29, 72, 0.24);
+        color: #D9B3A8;
+      }
+      .daily-limit-note {
+        background: rgba(197, 155, 95, 0.14);
+        border-color: rgba(197, 155, 95, 0.28);
+        color: #E7CDB8;
+      }
+      /* FOUNDING 카드는 다크 모드에서도 크림색이라 안내 색을 카드 톤에 맞춘다. */
+      .card.is-founding .btn-locked,
+      .card.is-founding .btn-locked:hover,
+      .card.is-founding .btn-locked:active {
+        background: #F3E6D2;
+        border-color: #E3CBA4;
+        color: #8A6A45;
+      }
+      .card.is-founding .daily-limit-note {
+        background: #F6EAD2;
+        border-color: #E8D6B4;
+        color: #5C4A2E;
+      }
+    }
+
     .pipe-item {
       width: 100%;
       text-align: left;
@@ -2905,6 +2964,97 @@
 
     function decisionKey(id) { return "biseoting_decision_" + id; }
 
+    /* ── 당일(KST) 성사 1건 한도 — 새 수락 잠금 판정 ───────────────────────
+       서버의 3-2-1 규칙(성사 1)과 같은 기준을 화면에도 반영한다. 오늘 KST
+       날짜에 성사된 방이 하나라도 있으면 아직 결정하지 않은 후보의
+       '만나볼래요'를 잠그고 '패스하기'만 남긴다.
+       고정 플래그가 아니라 호출할 때마다 오늘 KST 날짜를 새로 계산하므로,
+       자정이 지나면(탭 복귀·포커스·1분 타이머) 버튼이 저절로 되살아난다. */
+    const KST_TZ = "Asia/Seoul";
+
+    function kstPartsOf(input) {
+      const d = input instanceof Date ? input : new Date(input);
+      if (!d || isNaN(d.getTime())) return null;
+      try {
+        const bag = {};
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: KST_TZ,
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(d).forEach(function (p) {
+          if (p.type === "year" || p.type === "month" || p.type === "day") bag[p.type] = p.value;
+        });
+        const y = parseInt(bag.year, 10);
+        const m = parseInt(bag.month, 10);
+        const day = parseInt(bag.day, 10);
+        if (!y || !m || !day) return null;
+        return { y: y, m: m, d: day };
+      } catch (e) {
+        // Intl 시간대를 쓸 수 없는 환경에서는 KST = UTC+9 로 계산한다.
+        const k = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+        return { y: k.getUTCFullYear(), m: k.getUTCMonth() + 1, d: k.getUTCDate() };
+      }
+    }
+
+    function todayKstParts() { return kstPartsOf(new Date()); }
+
+    function kstDateKey(p) {
+      if (!p) return "";
+      return p.y + "-" + (p.m < 10 ? "0" : "") + p.m + "-" + (p.d < 10 ? "0" : "") + p.d;
+    }
+
+    /* 성사 시각 추정: 서버가 주는 matched_at 우선, 없으면 최근 활동/생성/date 순. */
+    function matchedTimestampOf(c) {
+      if (!c) return null;
+      const keys = ["matched_at", "matchedAt", "last_message_at", "lastMessageAt", "created_at", "createdAt", "date"];
+      for (let i = 0; i < keys.length; i++) {
+        const raw = c[keys[i]];
+        if (raw === undefined || raw === null || raw === "") continue;
+        const t = Date.parse(String(raw));
+        if (!isNaN(t)) return t;
+      }
+      return null;
+    }
+
+    /* "12월 7일"처럼 연도가 없는 한국어 날짜 문자열은 월/일만 읽는다. */
+    function koreanMonthDayOf(c) {
+      if (!c) return null;
+      const keys = ["matched_at", "matchedAt", "last_message_at", "created_at", "date", "statusLabel"];
+      for (let i = 0; i < keys.length; i++) {
+        const raw = c[keys[i]];
+        if (typeof raw !== "string" || !raw) continue;
+        if (raw.indexOf("오늘") >= 0) return { m: null, d: null, today: true };
+        const m = raw.match(/(\d{1,2})\s*월\s*(\d{1,2})\s*일/);
+        if (m) return { m: parseInt(m[1], 10), d: parseInt(m[2], 10), today: false };
+      }
+      return null;
+    }
+
+    /* 성사 방의 성사 날짜(KST). 연도를 모르면 y: null 로 두고 월/일만 비교한다. */
+    function matchedKstDateOf(c) {
+      const t = matchedTimestampOf(c);
+      if (t !== null) return kstPartsOf(new Date(t));
+      const md = koreanMonthDayOf(c);
+      if (!md) return null;
+      if (md.today) return todayKstParts();
+      if (!md.m || !md.d) return null;
+      return { y: null, m: md.m, d: md.d };
+    }
+
+    /* 오늘(KST) 성사된 방이 1건 이상인가 — 성사 판정은 보관함과 같은 기준. */
+    function hasTodayMatched() {
+      const today = todayKstParts();
+      if (!today) return false;
+      return CANDIDATES.some(function (c) {
+        if (!isArchivedCandidate(c)) return false;
+        const p = matchedKstDateOf(c);
+        if (!p) return false;
+        if (p.y !== null && p.y !== today.y) return false;
+        return p.m === today.m && p.d === today.d;
+      });
+    }
+
     function renderActionBlock(targetEl, c, onUpdate) {
       // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 피클 ID 안내
       if (isArchivedCandidate(c)) {
@@ -2930,6 +3080,19 @@
       } else {
         const passPrompt = encodeURIComponent("비서팅 후보(" + c.handle + ")는 패스할게요. 다음 후보를 찾아주세요.");
         const accPrompt = encodeURIComponent("비서팅 후보(" + c.handle + ")를 만나볼게요! 수락 처리해 주세요.");
+        // 오늘(KST) 성사 1건이 이미 있으면 새 수락은 막고, 패스는 언제든 허용한다.
+        if (hasTodayMatched()) {
+          targetEl.innerHTML = `
+          <div class="actions">
+            <a href="prompt:${passPrompt}" class="btn btn-ghost" style="text-decoration:none; text-align:center;" onclick="setDecision('${c.id}', 'passed')">패스하기</a>
+            <button type="button" class="btn btn-primary btn-locked" disabled aria-disabled="true" title="오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요">내일 수락 가능</button>
+          </div>
+          <div class="daily-limit-note" role="note">
+            <span class="dl-heart" aria-hidden="true">💖</span>
+            <span class="dl-text">오늘 성사 1건 완료 · 새 수락은 내일부터 가능해요</span>
+          </div>`;
+          return;
+        }
         targetEl.innerHTML = `
           <div class="actions">
             <a href="prompt:${passPrompt}" class="btn btn-ghost" style="text-decoration:none; text-align:center;" onclick="setDecision('${c.id}', 'passed')">패스하기</a>
@@ -4046,6 +4209,28 @@
       const el = document.getElementById("new-github-guide");
       if (el) el.classList.add("open");
     }
+
+    /* ── 당일 성사 한도 재계산: 탭 복귀·포커스·1분 타이머 ─────────────────
+       앱을 열어둔 채 KST 자정을 넘겨도 다음 날이 되면 '만나볼래요'가
+       자동으로 되살아나도록, 오늘 날짜/한도 서명이 바뀔 때만 다시 그린다. */
+    let dailyLimitSig = kstDateKey(todayKstParts()) + "|" + (hasTodayMatched() ? "1" : "0");
+
+    function refreshDailyLimit(force) {
+      const sig = kstDateKey(todayKstParts()) + "|" + (hasTodayMatched() ? "1" : "0");
+      if (!force && sig === dailyLimitSig) return;
+      dailyLimitSig = sig;
+      SORTED_CANDIDATES = buildSortedCandidates();
+      renderCarousel();
+      renderList({ keepRendered: true });
+      if (activeDetailId) openDetail(activeDetailId);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (!document.hidden) refreshDailyLimit(false);
+    });
+    window.addEventListener("focus", function () { refreshDailyLimit(false); });
+    window.addEventListener("pageshow", function () { refreshDailyLimit(false); });
+    window.setInterval(function () { refreshDailyLimit(false); }, 60 * 1000);
 
     loadMyChar();
     renderCarousel();
