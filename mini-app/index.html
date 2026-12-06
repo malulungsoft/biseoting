@@ -1563,6 +1563,52 @@
       cursor: pointer;
     }
     .pc-note { margin: 8px 2px 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+
+    /* ── v1.3.3 ⑭ 성사된 인연 보관함 ───────────────────────────── */
+    .archive-card {
+      margin-top: 14px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(180deg, #FFFDF8, var(--surface));
+      padding: 16px 16px 6px;
+    }
+    .archive-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .archive-head h2 { margin: 0; font-size: 15px; font-weight: 800; letter-spacing: -0.2px; }
+    .archive-head span { font-size: 11.5px; color: var(--muted); }
+    .archive-sub { margin: 5px 0 8px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
+    .archive-item { border-top: 1px solid var(--border); padding: 11px 2px; }
+    .archive-item:first-child { border-top: 0; }
+    .archive-row {
+      display: flex; align-items: center; gap: 10px; width: 100%;
+      background: none; border: 0; padding: 0; font-family: inherit;
+      text-align: left; color: var(--text); cursor: pointer;
+    }
+    .archive-av {
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
+      display: grid; place-items: center; font-size: 12px; font-weight: 800; color: #fff;
+    }
+    .archive-main { flex: 1; min-width: 0; display: block; }
+    .archive-handle {
+      display: block; font-size: 13.5px; font-weight: 800; letter-spacing: -0.2px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .archive-meta {
+      display: block; margin-top: 2px; font-size: 11px; color: var(--muted);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .archive-score { flex: 0 0 auto; text-align: right; }
+    .archive-score b { font-size: 15px; color: var(--accent-text); }
+    .archive-score em { display: block; font-style: normal; font-size: 9.5px; color: var(--muted); }
+    .archive-body { display: none; margin: 9px 0 2px 44px; }
+    .archive-item.open .archive-body { display: block; }
+    .archive-body ul { margin: 0 0 8px; padding: 0; list-style: none; }
+    .archive-body li { font-size: 11.5px; line-height: 1.6; color: var(--text); margin-bottom: 4px; }
+    .archive-more {
+      border: 1px solid var(--border); background: transparent; color: var(--text);
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 7px 12px;
+      border-radius: 9px; cursor: pointer;
+    }
+    .archive-empty { padding: 4px 2px 12px; font-size: 11.5px; line-height: 1.6; color: var(--muted); }
   </style>
 </head>
 <body>
@@ -1619,8 +1665,8 @@
     </section>
       <div id="empty-report" class="card" style="display:none; text-align:center; padding:36px 20px;">
         <div style="font-size:36px; margin-bottom:10px;">💘</div>
-        <div class="handle" style="margin-bottom:6px;">아직 도착한 추천 리포트가 없어요</div>
-        <div class="sub-meta" style="max-width:340px; margin:0 auto;">
+        <div class="handle" id="empty-report-title" style="margin-bottom:6px;">아직 도착한 추천 리포트가 없어요</div>
+        <div class="sub-meta" id="empty-report-sub" style="max-width:340px; margin:0 auto;">
           내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!
         </div>
       </div>
@@ -1674,6 +1720,17 @@
           onclick="goToCandidateList()"
         >전체 후보 더보기 (총 0명)</button>
       </div>
+
+      <!-- 💘 v1.3.3 성사된 인연 보관함 — 종료(보관)된 성사 방을 영구 보관 -->
+      <section class="archive-card" id="archive-card" aria-label="성사된 인연 보관함" style="display:none;">
+        <div class="archive-head">
+          <h2>💘 성사된 인연 보관함</h2>
+          <span id="archive-count"></span>
+        </div>
+        <p class="archive-sub">성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.</p>
+        <div id="archive-list"></div>
+        <div class="archive-empty" id="archive-empty" style="display:none;">아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.</div>
+      </section>
     </section>
 
     <!-- 2. 비서 사전 대화 진행 현황 (리스트 -> 탭 시 상세 모달) -->
@@ -2097,6 +2154,29 @@
         ],
         chat: [
           { who: "mine", label: "내 비서", text: "안녕하세요! 비서팅을 통해 인사드립니다. 차분하고 진지한 만남을 선호하신다고 해서 먼저 말 걸어봅니다 :)" }
+        ]
+      },
+      {
+        id: "dahye",
+        member_tier: "founding",
+        status: "matched",
+        agent_color: "mint",
+        agent_consonant: "ㄷ",
+        date: "2026-12-05T07:20:00+09:00",
+        handle: "@sunday_bake_dahye",
+        meta1: "여성 · 92년생(만 34세) · 165cm · 52kg",
+        meta2: "서울 강남권 · 브랜드 마케팅 · 6턴 검증 완료",
+        score: "91%",
+        statusLabel: "성사",
+        statusHighlight: true,
+        tags: ["#비흡연", "#주말_베이킹", "#전시_산책", "#진지한_연애"],
+        summary: [
+          "✅ <strong>연락 리듬 일치</strong> — 퇴근 후 저녁에 길게 한 번 이야기하는 결이 서로 편하다고 해요.",
+          "🎉 <strong>양쪽 수락 완료</strong> — 서로 수락해 피클 ID(@sunday_bake_dahye)를 교환한 성사 방이에요."
+        ],
+        chat: [
+          { who: "mine", label: "내 비서", text: "주말엔 보통 어떻게 쉬시는 편인가요? 저희 분은 집에서 요리나 베이킹하며 쉬는 걸 좋아하세요." },
+          { who: "theirs", label: "상대 비서", text: "저희 분도 주말엔 베이킹이나 전시 보러 가는 걸 좋아해요. 대화 결이 잘 맞아서 추천 리포트를 올리겠습니다!" }
         ]
       }
     ];
@@ -2826,6 +2906,14 @@
     function decisionKey(id) { return "biseoting_decision_" + id; }
 
     function renderActionBlock(targetEl, c, onUpdate) {
+      // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 피클 ID 안내
+      if (isArchivedCandidate(c)) {
+        targetEl.innerHTML = `
+          <div class="status-banner accepted">
+            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${c.handle}</strong> 로 이어가 보세요.</span>
+          </div>`;
+        return;
+      }
       const val = localStorage.getItem(decisionKey(c.id));
       if (val === "accepted") {
         targetEl.innerHTML = `
@@ -2860,9 +2948,11 @@
 
     // 원본 CANDIDATES는 그대로 두고, 화면 표시용 정렬본만 만든다.
     // 순서: 미결정 → 수락 → 패스, 같은 그룹 안에서는 date 최신순(없으면 원본 앞쪽 인덱스).
+    // v1.3.3 — 성사(matched)된 방은 '진행 중인 탐색'에서 빼고 보관함(renderArchive)으로 보낸다.
     function buildSortedCandidates() {
       const groupRank = { "": 0, accepted: 1, passed: 2 };
       return CANDIDATES
+        .filter((c) => !isArchivedCandidate(c))
         .map((c, i) => {
           const g = groupRank[decisionOf(c.id)];
           return { c: c, i: i, t: candidateTime(c), g: g === undefined ? 0 : g };
@@ -2909,11 +2999,25 @@
 
     function renderCarousel() {
       renderLounges();
+      renderArchive();
       const emptyEl = document.getElementById("empty-report");
       const contentEl = document.getElementById("report-content");
       const moreBtn = document.getElementById("btn-more-candidates");
       const total = SORTED_CANDIDATES.length;
+      const archivedCount = archivedCandidates().length;
+      const emptyTitle = document.getElementById("empty-report-title");
+      const emptySub = document.getElementById("empty-report-sub");
       if (!total) {
+        if (emptyTitle) {
+          emptyTitle.textContent = archivedCount
+            ? "지금은 진행 중인 탐색이 없어요"
+            : "아직 도착한 추천 리포트가 없어요";
+        }
+        if (emptySub) {
+          emptySub.textContent = archivedCount
+            ? "성사된 인연은 아래 보관함에 모아 두었어요. 새 후보가 들어오면 다시 알려드릴게요!"
+            : "내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!";
+        }
         emptyEl.style.display = "block";
         contentEl.style.display = "none";
         if (moreBtn) moreBtn.style.display = "none";
@@ -2989,6 +3093,7 @@
     }, { passive: true });
 
     function statusOf(c) {
+      if (isArchivedCandidate(c)) return { label: "성사 완료", highlight: true };
       const d = decisionOf(c.id);
       if (d === "accepted") return { label: "수락함", highlight: true };
       if (d === "passed") return { label: "패스함", highlight: false };
@@ -3128,6 +3233,86 @@
     }
 
     let activeDetailId = null;
+    let openArchiveIds = {};
+
+    /* ── v1.3.3 💘 성사된 인연 보관함 ─────────────────────────────
+       성사(status: "matched")된 방은 탐색·라운지 슬롯에서 빠지고(새 탐색을
+       방해하지 않게) 이 보관함에 영구 보관된다. 서버 status를 우선 판정해
+       사용자가 예전에 누른 '수락' 로컬 상태 때문에 다시 탐색에 뜨지 않게 한다. */
+    function isArchivedCandidate(c) {
+      if (!c) return false;
+      if (String(c.status || "").trim() === "matched") return true;
+      return String(c.statusLabel || "").indexOf("성사") >= 0;
+    }
+
+    function archivedCandidates() {
+      const rows = CANDIDATES.map(function (c, i) {
+        return { c: c, i: i, t: candidateTime(c) };
+      }).filter(function (row) { return isArchivedCandidate(row.c); });
+      rows.sort(function (a, b) {
+        if (a.t !== b.t) return (b.t === null ? -Infinity : b.t) - (a.t === null ? -Infinity : a.t);
+        return a.i - b.i;
+      });
+      return rows.map(function (row) { return row.c; });
+    }
+
+    function archiveDateLabel(c) {
+      const t = candidateTime(c);
+      if (t === null) return "성사 시점 미기록";
+      const d = new Date(t);
+      if (isNaN(d.getTime())) return "성사 시점 미기록";
+      const now = new Date();
+      const yyyy = d.getFullYear() !== now.getFullYear() ? d.getFullYear() + "년 " : "";
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mm = String(d.getMinutes()).padStart(2, "0");
+      return yyyy + (d.getMonth() + 1) + "월 " + d.getDate() + "일 " + hh + ":" + mm + " 성사";
+    }
+
+    function archiveItemHtml(c) {
+      const color = partnerColorFor(c);
+      const meta = PICKLE_COLOR_META[color] || { dot: "#C9BBA6" };
+      const score = scoreNum(c);
+      const summary = (c.summary || []).slice(0, 2).map(function (s) { return `<li>${s}</li>`; }).join("");
+      const open = openArchiveIds[c.id] ? " open" : "";
+      return `
+        <div class="archive-item${open}" data-archive-id="${c.id}">
+          <button type="button" class="archive-row" onclick="toggleArchive('${c.id}')" aria-expanded="${open ? "true" : "false"}">
+            <span class="archive-av" style="background:${meta.dot}">${consonantFor(c)}</span>
+            <span class="archive-main">
+              <span class="archive-handle">${c.handle}</span>
+              <span class="archive-meta">${archiveDateLabel(c)} · ${c.meta2 || ""}</span>
+            </span>
+            <span class="archive-score"><b>${score !== null ? score : "-"}</b><em>케미</em></span>
+          </button>
+          <div class="archive-body">
+            <ul>${summary || "<li>사전 대화 요약이 저장되지 않았어요.</li>"}</ul>
+            <button type="button" class="archive-more" onclick="openDetail('${c.id}')">사전 대화 전체 보기 ›</button>
+          </div>
+        </div>`;
+    }
+
+    function renderArchive() {
+      const card = document.getElementById("archive-card");
+      if (!card) return;
+      const items = archivedCandidates();
+      card.style.display = items.length ? "block" : "none";
+      const countEl = document.getElementById("archive-count");
+      if (countEl) countEl.textContent = items.length ? items.length + "건 보관 중" : "";
+      const listEl = document.getElementById("archive-list");
+      if (listEl) listEl.innerHTML = items.map(archiveItemHtml).join("");
+      const emptyEl = document.getElementById("archive-empty");
+      if (emptyEl) emptyEl.style.display = items.length ? "none" : "block";
+    }
+
+    function toggleArchive(id) {
+      openArchiveIds[id] = !openArchiveIds[id];
+      const item = document.querySelector('.archive-item[data-archive-id="' + id + '"]');
+      if (!item) return;
+      item.classList.toggle("open", !!openArchiveIds[id]);
+      const row = item.querySelector(".archive-row");
+      if (row) row.setAttribute("aria-expanded", openArchiveIds[id] ? "true" : "false");
+    }
+
     function openDetail(id) {
       const c = CANDIDATES.find(x => x.id === id);
       if (!c) return;
@@ -3775,7 +3960,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.3.2";
+    const APP_SKILL_VERSION = "1.3.3";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
