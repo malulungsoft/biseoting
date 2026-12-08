@@ -4063,15 +4063,20 @@
       }
       const done = function () { showToast("피클 ID(" + val + ")를 복사했어요!"); };
       const fail = function () { showToast("복사가 막혀 있어요. " + val + " 를 길게 눌러 복사해 주세요."); };
+      // iPhone WebView는 navigator.clipboard 호출을 거부하므로,
+      // 탭(사용자 제스처) 안에서 바로 도는 동기 폴백을 먼저 시도하고
+      // 그게 막혔을 때만 클립보드 API를 쓴다(비동기 실패 시 제스처가 이미 끝나 있다).
+      if (copyTextFallback(val)) {
+        done();
+        return;
+      }
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(val).then(done, function () {
-            if (copyTextFallback(val)) done(); else fail();
-          });
+          navigator.clipboard.writeText(val).then(done, fail);
           return;
         }
       } catch (e) {}
-      if (copyTextFallback(val)) done(); else fail();
+      fail();
     }
 
     function activateTab(name) {
