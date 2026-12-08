@@ -9,7 +9,7 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-USER_AGENT = "biseoting-miniapp/1.4.0"
+USER_AGENT = "biseoting-miniapp/1.4.1"
 
 
 def _cred_path():
@@ -57,7 +57,7 @@ def me():
     url = f"{API_BASE}/api/match?github_username={urllib.parse.quote(username)}"
     req = urllib.request.Request(
         url,
-        headers={"x-agent-token": token, "User-Agent": USER_AGENT, "x-skill-version": "1.4.0"},
+        headers={"x-agent-token": token, "User-Agent": USER_AGENT, "x-skill-version": "1.4.1"},
     )
     try:
         with urllib.request.urlopen(req, timeout=8) as res:
