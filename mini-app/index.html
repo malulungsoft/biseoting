@@ -2713,7 +2713,7 @@
           <div id="latest-ver-notes" style="font-size:12px; color:var(--muted); margin-top:3px;">업데이트하면 매칭 대화·알림 품질이 개선돼요.</div>
         </div>
         <a id="skill-update-btn"
-           href="prompt:https://github.com/malulungsoft/biseoting 읽고 내 비서팅 스킬과 미니앱을 최신 버전으로 업데이트해줘. 기존 매칭과 내 프로필 데이터는 그대로 유지해줘!"
+           href="prompt:비서팅 스킬과 미니앱을 최신 버전으로 업데이트해줘. 기존 매칭과 내 프로필 데이터는 그대로 유지해줘!"
            class="btn btn-primary"
            style="text-decoration:none; padding:9px 14px; font-size:13px; white-space:nowrap;">최신 스킬 업데이트</a>
       </div>
@@ -5185,8 +5185,8 @@
             if (data.update_notes) {
               document.getElementById("latest-ver-notes").textContent = data.update_notes;
             }
-            const promptText = `https://github.com/malulungsoft/biseoting 읽고 내 비서팅 스킬과 미니앱을 최신 버전(v${data.latest_skill_version})으로 업데이트해줘. 기존 매칭과 내 프로필 데이터는 그대로 유지해줘!`;
-            document.getElementById("skill-update-btn").href = "prompt:" + promptText;
+            // href 는 파일에 정적으로 적힌 짧은 prompt: 문구만 미니앱에서 동작한다.
+            // (스크립트로 href 를 덮어쓰면 iOS 앱에서 버튼이 반응하지 않으므로 건드리지 않는다.)
             document.getElementById("skill-update-banner").style.display = "block";
             return;
           }
