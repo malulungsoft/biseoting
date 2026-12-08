@@ -2730,6 +2730,71 @@
       .archive-time { color: var(--muted); }
       .toast { background: rgba(20, 16, 13, 0.95); border-color: rgba(197, 160, 89, 0.3); }
     }
+
+    /* ── v1.4.2 결정 한 건씩 전달 — 대기 스트립 · 시트 안내 ───────────────── */
+    .relay-strip {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 0 12px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: rgba(255, 253, 249, 0.45);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--muted);
+    }
+    .relay-strip-text { min-width: 0; word-break: keep-all; }
+    .relay-strip-btn {
+      flex: none;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--gold-deep);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.16s ease;
+    }
+    .relay-strip-btn:active { background: var(--accent-soft); }
+    .relay-pending {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: var(--surface-2);
+      font-size: 12.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--muted);
+      word-break: keep-all;
+    }
+    .relay-hint {
+      margin-top: 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--muted);
+      text-align: center;
+      word-break: keep-all;
+    }
+    .relay-hint.delivered { color: var(--ok); }
+    @media (max-width: 560px) {
+      .relay-strip { flex-wrap: wrap; }
+      .relay-strip-text { flex: 1 1 100%; }
+      .relay-strip-btn { margin-left: auto; }
+    }
+    @media (prefers-color-scheme: dark) {
+      .relay-strip { background: rgba(52, 43, 36, 0.45); }
+      .relay-strip-btn { color: #E3C795; }
+      .relay-pending { background: rgba(48, 40, 33, 0.55); }
+    }
   </style>
 </head>
 <body>
@@ -2861,6 +2926,10 @@
       <div class="card" id="candidate-list-top">
         <div class="handle" style="margin-bottom:4px;">탐색 및 대화 현황</div>
         <div class="sub-meta" style="margin-bottom:10px;">최신·미결정 후보가 먼저 보여요. 카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요</div>
+        <div class="relay-strip" id="relay-strip" style="display:none;">
+          <span class="relay-strip-text" id="relay-strip-text"></span>
+          <button type="button" class="relay-strip-btn" onclick="relayNextDecision()">이어서 전달</button>
+        </div>
         <div class="list-head">
           <span class="list-count" id="list-count"></span>
         </div>
@@ -3180,9 +3249,11 @@
         <button type="button" class="modal-close" onclick="closeDecisionRelay()">✕</button>
       </div>
       <div class="sub-meta" id="relay-desc"></div>
-      <a class="btn btn-primary relay-link" id="relay-accept" href="prompt:비서팅에서 내가 고른 후보 수락 결정을 반영해줘." style="display:none;">비서에게 수락 결정 전달</a>
-      <a class="btn btn-ghost relay-link" id="relay-pass" href="prompt:비서팅에서 내가 고른 후보 패스 결정을 반영해줘." style="display:none;">비서에게 패스 결정 전달</a>
-      <button type="button" class="btn btn-outline relay-later" onclick="closeDecisionRelay()">나중에 할게요</button>
+      <div class="relay-pending" id="relay-pending" style="display:none;"></div>
+      <div class="relay-hint" id="relay-hint">✕ 로 닫으면 전달하지 않고 취소됩니다.</div>
+      <a class="btn btn-primary relay-link" id="relay-accept" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 수락 결정을 반영해줘." style="display:none;">비서에게 수락 결정 전달</a>
+      <a class="btn btn-ghost relay-link" id="relay-pass" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 패스 결정을 반영해줘." style="display:none;">비서에게 패스 결정 전달</a>
+      <button type="button" class="btn btn-outline relay-later" id="relay-later" onclick="closeDecisionRelay()">취소할게요</button>
     </div>
   </div>
 
@@ -4093,15 +4164,85 @@
       btn.addEventListener("click", () => activateTab(btn.dataset.tab));
     });
 
-    function decisionKey(id) { return "biseoting_decision_" + id; }
+    const DECISION_PREFIX = "biseoting_decision_";
+    function decisionKey(id) { return DECISION_PREFIX + id; }
 
     /* 최근에 고른 결정 — 비서가 miniapp state get 으로 읽어 어느 후보였는지 안다.
-       (prompt: 링크는 파일에 고정으로 적힌 것만 동작하므로 후보별 문구를 링크에 넣지 않는다.) */
+       (prompt: 링크는 파일에 고정으로 적힌 것만 동작하므로 후보별 문구를 링크에 넣지 않는다.)
+       biseoting_decision_<id> 값은 {"decision":"accepted|passed","at":"ISO"} JSON 이고,
+       v1.4.1 이전에 저장된 맨 문자열("accepted"/"passed")도 그대로 읽는다. */
     const KEY_DECISION_RECENT = "biseoting_decision_recent";
+
+    function parseDecisionValue(raw) {
+      if (!raw) return null;
+      const s = String(raw);
+      if (s.charAt(0) === "{") {
+        try {
+          const o = JSON.parse(s);
+          if (o && (o.decision === "accepted" || o.decision === "passed")) {
+            return { decision: o.decision, at: typeof o.at === "string" ? o.at : null };
+          }
+        } catch (e) {}
+        return null;
+      }
+      if (s === "accepted" || s === "passed") return { decision: s, at: null };
+      return null;
+    }
+
+    function candidateById(id) {
+      return CANDIDATES.filter(function (x) { return x.id === id; })[0] || null;
+    }
+
+    function decisionRecordOf(id) {
+      try { return parseDecisionValue(localStorage.getItem(decisionKey(id))); }
+      catch (e) { return null; }
+    }
+
+    function decisionOf(id) {
+      const rec = decisionRecordOf(id);
+      return rec ? rec.decision : "";
+    }
 
     function recentDecisionRaw() {
       try { return JSON.parse(localStorage.getItem(KEY_DECISION_RECENT) || "null"); }
       catch (e) { return null; }
+    }
+
+    /* 전달 대기 목록 = biseoting_decision_<id> 키 집합 (별도 배열 키를 두지 않는다).
+       오래된 결정이 앞에 오도록 at 기준으로 정렬하고, at 이 없는 옛 값은 먼저 보낸다. */
+    function pendingDecisions() {
+      const out = [];
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i);
+          if (!k || k.indexOf(DECISION_PREFIX) !== 0 || k === KEY_DECISION_RECENT) continue;
+          const id = k.slice(DECISION_PREFIX.length);
+          if (!id) continue;
+          const rec = parseDecisionValue(localStorage.getItem(k));
+          if (!rec) continue;
+          const c = candidateById(id);
+          out.push({ id: id, decision: rec.decision, at: rec.at, handle: c ? c.handle : "", order: i });
+        }
+      } catch (e) {}
+      out.sort(function (a, b) {
+        const ta = a.at ? Date.parse(a.at) : NaN;
+        const tb = b.at ? Date.parse(b.at) : NaN;
+        if (!isNaN(ta) && !isNaN(tb) && ta !== tb) return ta - tb;
+        if (isNaN(ta) && !isNaN(tb)) return -1;
+        if (!isNaN(ta) && isNaN(tb)) return 1;
+        return a.order - b.order;
+      });
+      return out;
+    }
+
+    function writeRecentDecision(rec) {
+      if (!rec) { localStorage.removeItem(KEY_DECISION_RECENT); return; }
+      localStorage.setItem(KEY_DECISION_RECENT, JSON.stringify({
+        id: rec.id,
+        handle: rec.handle || "",
+        decision: rec.decision,
+        at: rec.at || new Date().toISOString()
+      }));
     }
 
     function saveRecentDecision(id, val) {
@@ -4111,15 +4252,57 @@
           if (prev && prev.id === id) localStorage.removeItem(KEY_DECISION_RECENT);
           return;
         }
-        const c = CANDIDATES.filter(function (x) { return x.id === id; })[0];
-        localStorage.setItem(KEY_DECISION_RECENT, JSON.stringify({
-          id: id,
-          handle: c ? c.handle : "",
-          decision: val,
-          at: new Date().toISOString()
-        }));
+        const c = candidateById(id);
+        writeRecentDecision({ id: id, handle: c ? c.handle : "", decision: val, at: new Date().toISOString() });
       } catch (e) {}
     }
+
+    /* 자가 복구 — 비서가 처리하며 recent 를 지웠을 때(또는 recent 가 대기 목록에 없는
+       id 일 때) 남은 대기 결정 중 가장 오래된 것으로 recent 를 다시 채워, 다음 결정이
+       이어서 전달되게 한다. 비서는 이 recent 하나만 보고 한 건씩 처리한다. */
+    function recoverRecentDecision() {
+      try {
+        const pending = pendingDecisions();
+        if (!pending.length) {
+          if (localStorage.getItem(KEY_DECISION_RECENT)) localStorage.removeItem(KEY_DECISION_RECENT);
+          return null;
+        }
+        const recent = recentDecisionRaw();
+        const keep = recent ? pending.filter(function (p) {
+          return p.id === recent.id && p.decision === recent.decision;
+        })[0] : null;
+        if (keep) return keep;
+        writeRecentDecision(pending[0]);
+        return pending[0];
+      } catch (e) { return null; }
+    }
+
+    /* 전달 대기 스트립 — 후보 리스트 상단에 얇게 띄운다(0건이면 숨김). */
+    function refreshRelaySurfaces() {
+      const strip = document.getElementById("relay-strip");
+      if (!strip) return;
+      const pending = pendingDecisions();
+      if (!pending.length) {
+        strip.style.display = "none";
+        return;
+      }
+      const text = document.getElementById("relay-strip-text");
+      if (text) text.textContent = "전달하지 않은 결정 " + pending.length + "건";
+      strip.style.display = "flex";
+    }
+
+    // 가장 오래된 대기 결정의 전달 시트를 연다 (고정 prompt: 링크는 시트 안의 것만 쓴다).
+    function relayNextDecision() {
+      const pending = pendingDecisions();
+      if (!pending.length) { showToast("전달할 결정이 없어요."); return; }
+      openDecisionRelay(pending[0].id, pending[0].decision);
+    }
+
+    /* ── 시트 닫기 = 결정 취소 (v1.4.2) ────────────────────────────────
+       ✕·바탕 탭·'취소할게요'로 시트를 닫으면 아직 전달하지 않은 결정은
+       취소된다(카드 버튼 원복). 전달 링크를 누른 순간엔 시트가 먼저 내려가고
+       (relayDecisionDelivered), 취소 대상이 남지 않으므로 X를 누를 틈이 없다. */
+    let RELAY_STATE = { id: null, decision: "" };
 
     /* ── 당일(KST) 성사 1건 한도 — 새 수락 잠금 판정 ───────────────────────
        서버의 3-2-1 규칙(성사 1)과 같은 기준을 화면에도 반영한다. 오늘 KST
@@ -4224,7 +4407,7 @@
           </div>`;
         return;
       }
-      const val = localStorage.getItem(decisionKey(c.id));
+      const val = decisionOf(c.id);
       if (val === "accepted") {
         targetEl.innerHTML = `
           <div class="status-banner accepted">
@@ -4268,8 +4451,6 @@
       }
     }
 
-    function decisionOf(id) { return localStorage.getItem(decisionKey(id)) || ""; }
-
     function candidateTime(c) {
       if (!c || !c.date) return null;
       const t = Date.parse(c.date);
@@ -4308,7 +4489,8 @@
     function setDecision(id, val) {
       const anchor = captureListAnchor();
       if (!val) localStorage.removeItem(decisionKey(id));
-      else localStorage.setItem(decisionKey(id), val);
+      else localStorage.setItem(decisionKey(id), JSON.stringify({ decision: val, at: new Date().toISOString() }));
+      // 새 결정은 기존 recent 를 새 값으로 맞춘다.
       saveRecentDecision(id, val);
       SORTED_CANDIDATES = buildSortedCandidates();
       renderCarousel();
@@ -4331,13 +4513,36 @@
     function openDecisionRelay(id, val) {
       const box = document.getElementById("decision-relay");
       if (!box) return;
-      const c = CANDIDATES.filter(function (x) { return x.id === id; })[0];
+      RELAY_STATE = { id: id, decision: val };
+      const c = candidateById(id);
       const who = c ? c.handle : "고른 후보";
       const desc = document.getElementById("relay-desc");
       if (desc) {
         desc.textContent = val === "accepted"
           ? who + " 님에게 '만나볼래요'를 저장했어요. 아래 버튼을 누르면 비서가 서버에 수락을 반영해요."
           : who + " 님은 '패스하기'로 저장했어요. 아래 버튼을 누르면 비서가 다음 후보를 이어서 찾아봐요.";
+      }
+      // 이 시트가 보여주는 결정 하나를 recent 로 맞춰 둔다 — 고정 prompt: 링크를 눌렀을 때
+      // 비서가 읽는 값이 화면에 보이는 그 결정과 어긋나지 않게 한다.
+      try {
+        const rec = decisionRecordOf(id);
+        if (rec && rec.decision === val) {
+          writeRecentDecision({ id: id, handle: c ? c.handle : "", decision: val, at: rec.at });
+        } else {
+          saveRecentDecision(id, val);
+        }
+      } catch (e) {}
+      // 한 번에 한 건만 전달한다 — 이 결정 말고 남아 있는 대기 건수만 알려 준다.
+      const rest = pendingDecisions().filter(function (p) { return p.id !== id; }).length;
+      const pendingEl = document.getElementById("relay-pending");
+      if (pendingEl) {
+        if (rest > 0) {
+          pendingEl.textContent = "전달 대기 중인 결정 " + rest + "건 · 전달하면 다음 결정을 이어서 안내해요.";
+          pendingEl.style.display = "block";
+        } else {
+          pendingEl.textContent = "";
+          pendingEl.style.display = "none";
+        }
       }
       const acc = document.getElementById("relay-accept");
       const pass = document.getElementById("relay-pass");
@@ -4346,9 +4551,29 @@
       box.classList.add("open");
     }
 
+    /* 전달 링크를 누른 즉시 시트를 내린다 — 결정은 그대로 두고(비서가 처리),
+       시트를 닫을 틈이 남지 않게 해 "닫으면 취소"와 섞이지 않게 한다. */
+    function relayDecisionDelivered() {
+      const box = document.getElementById("decision-relay");
+      if (box) box.classList.remove("open");
+      const st = RELAY_STATE;
+      RELAY_STATE = { id: null, decision: "" };
+      if (!st.id || !st.decision) return;
+      if (decisionOf(st.id) !== st.decision) return;
+      showToast("전달했어요. 비서가 확인하면 카드에 반영돼요.");
+      refreshRelaySurfaces();
+    }
+
+    /* ✕·바탕 탭 닫기 = 결정 취소 — 카드 버튼을 원래대로 되돌린다. */
     function closeDecisionRelay() {
       const box = document.getElementById("decision-relay");
       if (box) box.classList.remove("open");
+      const st = RELAY_STATE;
+      RELAY_STATE = { id: null, decision: "" };
+      if (!st.id || !st.decision) return;
+      if (decisionOf(st.id) !== st.decision) return;
+      setDecision(st.id, "");
+      showToast("결정을 취소했어요.");
     }
 
     function moveSlide(delta) {
@@ -4489,6 +4714,7 @@
       const listEl = document.getElementById("agent-list");
       const footer = document.getElementById("list-footer");
       const total = SORTED_CANDIDATES.length;
+      refreshRelaySurfaces();
       listGeneration += 1;
       listLoading = false;
       if (!total) {
@@ -5347,7 +5573,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.4.1";
+    const APP_SKILL_VERSION = "1.4.2";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -5457,6 +5683,7 @@
     window.setInterval(function () { refreshDailyLimit(false); }, 60 * 1000);
 
     loadMyChar();
+    recoverRecentDecision();
     renderCarousel();
     renderList({ reset: true });
     loadProfile();
