@@ -2530,6 +2530,27 @@
       border-radius: 10px;
     }
 
+    /* ── 성사된 인연 · 피클 ID 원터치 복사 (v1.4.1) ─────────────── */
+    .archive-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .copy-id-btn {
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      background: linear-gradient(165deg, rgba(255, 253, 248, 0.92), rgba(246, 236, 219, 0.7));
+      color: var(--gold-deep);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex: none;
+      white-space: nowrap;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 6px 14px -12px rgba(74, 52, 32, 0.5);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+    .copy-id-btn:active { transform: translateY(1px) scale(0.985); }
+
     /* ── 토스트 ───────────────────────────────────────────────── */
     .toast {
       background: rgba(36, 28, 23, 0.94);
@@ -2633,6 +2654,12 @@
         box-shadow: 0 14px 26px -16px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 0 0 1px rgba(197, 160, 89, 0.28);
       }
       .btn-ghost { color: #F2E9DE; border-color: rgba(197, 160, 89, 0.24); }
+      .copy-id-btn {
+        background: linear-gradient(165deg, rgba(197, 160, 89, 0.18), rgba(62, 52, 44, 0.5));
+        border-color: rgba(197, 160, 89, 0.34);
+        color: #E4CB9B;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      }
       .btn-outline { background: rgba(44, 36, 30, 0.4); color: #DCC08A; border-color: rgba(197, 160, 89, 0.26); }
       .btn-locked, .btn-locked:hover, .btn-locked:active {
         background: linear-gradient(180deg, rgba(78, 62, 52, 0.75), rgba(64, 50, 42, 0.8));
@@ -3993,6 +4020,54 @@
       setTimeout(() => el.classList.remove("show"), 2200);
     }
 
+    /* ── 성사된 인연 · 피클 ID 원터치 복사 ───────────────────────────
+       성사 후 공개된 상대 피클 ID를 손으로 드래그하지 않고 한 번에 복사한다.
+       미니앱 WebView(iOS)에는 navigator.clipboard가 없거나 막혀 있어
+       textarea + execCommand('copy')로 한 번 더 시도한다. */
+    function pickleIdOf(c) {
+      if (!c) return "";
+      return String(c.pickle_id || c.handle || "").trim();
+    }
+
+    function copyTextFallback(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-1000px";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, text.length);
+        const ok = document.execCommand("copy");
+        ta.remove();
+        return !!ok;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function copyPickleId(idOrText) {
+      const hit = CANDIDATES.filter(function (x) { return x.id === idOrText; })[0];
+      const val = hit ? pickleIdOf(hit) : String(idOrText || "").trim();
+      if (!val) {
+        showToast("아직 복사할 피클 ID가 없어요.");
+        return;
+      }
+      const done = function () { showToast("피클 ID(" + val + ")를 복사했어요!"); };
+      const fail = function () { showToast("복사가 막혀 있어요. " + val + " 를 길게 눌러 복사해 주세요."); };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done, function () {
+            if (copyTextFallback(val)) done(); else fail();
+          });
+          return;
+        }
+      } catch (e) {}
+      if (copyTextFallback(val)) done(); else fail();
+    }
+
     function activateTab(name) {
       document.querySelectorAll(".tab-btn").forEach(b => {
         b.classList.toggle("active", b.dataset.tab === name);
@@ -4131,7 +4206,10 @@
       if (isArchivedCandidate(c)) {
         targetEl.innerHTML = `
           <div class="status-banner accepted">
-            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${c.handle}</strong> 로 이어가 보세요.</span>
+            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${pickleIdOf(c)}</strong> 로 이어가 보세요.</span>
+            <span class="banner-btns">
+              <button type="button" class="copy-id-btn" onclick="copyPickleId('${c.id}')" aria-label="상대 피클 ID 복사">📋 복사</button>
+            </span>
           </div>`;
         return;
       }
@@ -4560,7 +4638,10 @@
           </button>
           <div class="archive-body">
             <ul>${summary || "<li>사전 대화 요약이 저장되지 않았어요.</li>"}</ul>
-            <button type="button" class="archive-more" onclick="openDetail('${c.id}')">사전 대화 전체 보기 ›</button>
+            <div class="archive-actions">
+              <button type="button" class="archive-more" onclick="openDetail('${c.id}')">사전 대화 전체 보기 ›</button>
+              <button type="button" class="copy-id-btn" onclick="copyPickleId('${c.id}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>
+            </div>
           </div>
         </div>`;
     }
