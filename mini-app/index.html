@@ -2775,16 +2775,6 @@
       color: var(--muted);
       word-break: keep-all;
     }
-    .relay-hint {
-      margin-top: 10px;
-      font-size: 11.5px;
-      font-weight: 600;
-      line-height: 1.45;
-      color: var(--muted);
-      text-align: center;
-      word-break: keep-all;
-    }
-    .relay-hint.delivered { color: var(--ok); }
     @media (max-width: 560px) {
       .relay-strip { flex-wrap: wrap; }
       .relay-strip-text { flex: 1 1 100%; }
@@ -3250,10 +3240,9 @@
       </div>
       <div class="sub-meta" id="relay-desc"></div>
       <div class="relay-pending" id="relay-pending" style="display:none;"></div>
-      <div class="relay-hint" id="relay-hint">✕ 로 닫으면 전달하지 않고 취소됩니다.</div>
       <a class="btn btn-primary relay-link" id="relay-accept" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 수락 결정을 반영해줘." style="display:none;">비서에게 수락 결정 전달</a>
       <a class="btn btn-ghost relay-link" id="relay-pass" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 패스 결정을 반영해줘." style="display:none;">비서에게 패스 결정 전달</a>
-      <button type="button" class="btn btn-outline relay-later" id="relay-later" onclick="closeDecisionRelay()">취소할게요</button>
+      <button type="button" class="btn btn-outline relay-later" id="relay-later" onclick="closeDecisionRelay()">나중에 할게요</button>
     </div>
   </div>
 
@@ -4302,8 +4291,6 @@
        ✕·바탕 탭·'취소할게요'로 시트를 닫으면 아직 전달하지 않은 결정은
        취소된다(카드 버튼 원복). 전달 링크를 누른 순간엔 시트가 먼저 내려가고
        (relayDecisionDelivered), 취소 대상이 남지 않으므로 X를 누를 틈이 없다. */
-    let RELAY_STATE = { id: null, decision: "" };
-
     /* ── 당일(KST) 성사 1건 한도 — 새 수락 잠금 판정 ───────────────────────
        서버의 3-2-1 규칙(성사 1)과 같은 기준을 화면에도 반영한다. 오늘 KST
        날짜에 성사된 방이 하나라도 있으면 아직 결정하지 않은 후보의
@@ -4513,9 +4500,7 @@
     function openDecisionRelay(id, val) {
       const box = document.getElementById("decision-relay");
       if (!box) return;
-      RELAY_STATE = { id: id, decision: val };
-      const c = candidateById(id);
-      const who = c ? c.handle : "고른 후보";
+      const c = candidateById(id);      const who = c ? c.handle : "고른 후보";
       const desc = document.getElementById("relay-desc");
       if (desc) {
         desc.textContent = val === "accepted"
@@ -4551,29 +4536,18 @@
       box.classList.add("open");
     }
 
-    /* 전달 링크를 누른 즉시 시트를 내린다 — 결정은 그대로 두고(비서가 처리),
-       시트를 닫을 틈이 남지 않게 해 "닫으면 취소"와 섞이지 않게 한다. */
+    /* 전달 링크를 누른 즉시 시트만 내린다 — 결정은 그대로 저장된 채 남고,
+       비서가 biseoting_decision_recent 를 읽어 처리한다. */
     function relayDecisionDelivered() {
       const box = document.getElementById("decision-relay");
       if (box) box.classList.remove("open");
-      const st = RELAY_STATE;
-      RELAY_STATE = { id: null, decision: "" };
-      if (!st.id || !st.decision) return;
-      if (decisionOf(st.id) !== st.decision) return;
       showToast("전달했어요. 비서가 확인하면 카드에 반영돼요.");
-      refreshRelaySurfaces();
     }
 
-    /* ✕·바탕 탭 닫기 = 결정 취소 — 카드 버튼을 원래대로 되돌린다. */
+    /* 시트 닫기 — 시트만 내린다. 저장한 결정은 지우지 않는다(나중에 전달할 수 있다). */
     function closeDecisionRelay() {
       const box = document.getElementById("decision-relay");
       if (box) box.classList.remove("open");
-      const st = RELAY_STATE;
-      RELAY_STATE = { id: null, decision: "" };
-      if (!st.id || !st.decision) return;
-      if (decisionOf(st.id) !== st.decision) return;
-      setDecision(st.id, "");
-      showToast("결정을 취소했어요.");
     }
 
     function moveSlide(delta) {
