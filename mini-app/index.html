@@ -2550,6 +2550,12 @@
       transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
     .copy-id-btn:active { transform: translateY(1px) scale(0.985); }
+    /* 좁은 폰 폭에서는 ID 안내 문장과 복사 버튼을 위아래로 나눠 서로 밀지 않게 한다 */
+    @media (max-width: 560px) {
+      .status-banner.matched-banner { flex-direction: column; align-items: flex-start; gap: 9px; }
+      .status-banner.matched-banner > span:first-child { word-break: keep-all; }
+      .status-banner.matched-banner .banner-btns { align-self: flex-end; }
+    }
 
     /* ── 토스트 ───────────────────────────────────────────────── */
     .toast {
@@ -4205,7 +4211,7 @@
       // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 피클 ID 안내
       if (isArchivedCandidate(c)) {
         targetEl.innerHTML = `
-          <div class="status-banner accepted">
+          <div class="status-banner accepted matched-banner">
             <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${pickleIdOf(c)}</strong> 로 이어가 보세요.</span>
             <span class="banner-btns">
               <button type="button" class="copy-id-btn" onclick="copyPickleId('${c.id}')" aria-label="상대 피클 ID 복사">📋 복사</button>
