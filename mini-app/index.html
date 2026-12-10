@@ -3620,7 +3620,7 @@
     /* ── 라운지 렌더 ──────────────────────────────────────────── */
     function loungeSeatHtml(seat, color, anim, isRoom, candId, consonant) {
       const cls = "seat" + (isRoom ? " is-room" : "");
-      const tap = isRoom ? ' data-cand="' + candId + '"' : "";
+      const tap = isRoom ? ' data-cand="' + escAttr(safeId(candId)) + '"' : "";
       const badge = consonant
         ? '<span class="cbadge" style="border-color:' + PICKLE_COLOR_META[color].dot + ';color:' + PICKLE_COLOR_META[color].ink + '">' + consonant + "</span>"
         : "";
@@ -3896,7 +3896,7 @@
                   ? "내 피클이 추천을 올리고 수락 대기"
                   : "성향 대화" + (r.turns ? " " + r.turns + "턴째" : " 중");
               return (
-                '<li><button type="button" class="lf-room" data-cand="' + r.id + '" onclick="jumpToRoom(\'' + r.id + '\')">' +
+                '<li><button type="button" class="lf-room" data-cand="' + escAttr(safeId(r.id)) + '" onclick="jumpToRoom(\'' + safeId(r.id) + '\')">' +
                 '<i class="dot" style="background:' + PICKLE_COLOR_META[r.partnerColor].dot + '"></i>' +
                 '<span class="tx"><b>방 #' + r.no + "</b> · " + detail + "</span>" +
                 (r.score ? '<span class="sc">' + r.score + "점</span>" : "") +
@@ -4383,13 +4383,14 @@
     }
 
     function renderActionBlock(targetEl, c, onUpdate) {
+      const cid = safeId(c.id);
       // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 피클 ID 안내
       if (isArchivedCandidate(c)) {
         targetEl.innerHTML = `
           <div class="status-banner accepted matched-banner">
-            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${pickleIdOf(c)}</strong> 로 이어가 보세요.</span>
+            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${esc(pickleIdOf(c))}</strong> 로 이어가 보세요.</span>
             <span class="banner-btns">
-              <button type="button" class="copy-id-btn" onclick="copyPickleId('${c.id}')" aria-label="상대 피클 ID 복사">📋 복사</button>
+              <button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 복사</button>
             </span>
           </div>`;
         return;
@@ -4400,8 +4401,8 @@
           <div class="status-banner accepted">
             <span>🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.</span>
             <span class="banner-btns">
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${c.id}', 'accepted')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${c.id}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'accepted')">비서에게 전달</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
             </span>
           </div>`;
       } else if (val === "passed") {
@@ -4409,8 +4410,8 @@
           <div class="status-banner passed">
             <span>패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.</span>
             <span class="banner-btns">
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${c.id}', 'passed')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${c.id}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'passed')">비서에게 전달</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
             </span>
           </div>`;
       } else {
@@ -4421,7 +4422,7 @@
         if (hasTodayMatched()) {
           targetEl.innerHTML = `
           <div class="actions">
-            <button type="button" class="btn btn-ghost" onclick="setDecision('${c.id}', 'passed')">패스하기</button>
+            <button type="button" class="btn btn-ghost" onclick="setDecision('${cid}', 'passed')">패스하기</button>
             <button type="button" class="btn btn-primary btn-locked" disabled aria-disabled="true" title="오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요">내일 수락 가능</button>
           </div>
           <div class="daily-limit-note" role="note">
@@ -4432,8 +4433,8 @@
         }
         targetEl.innerHTML = `
           <div class="actions">
-            <button type="button" class="btn btn-ghost" onclick="setDecision('${c.id}', 'passed')">패스하기</button>
-            <button type="button" class="btn btn-primary" onclick="setDecision('${c.id}', 'accepted')">만나볼래요</button>
+            <button type="button" class="btn btn-ghost" onclick="setDecision('${cid}', 'passed')">패스하기</button>
+            <button type="button" class="btn btn-primary" onclick="setDecision('${cid}', 'accepted')">만나볼래요</button>
           </div>`;
       }
     }
@@ -4615,11 +4616,10 @@
       document.getElementById("rep-meta1").textContent = c.meta1;
       document.getElementById("rep-meta2").textContent = c.meta2;
       document.getElementById("rep-score").textContent = c.score;
-      document.getElementById("rep-tags").innerHTML = c.tags.map(t => `<span class="tag">${t}</span>`).join("");
-      document.getElementById("rep-summary").innerHTML = c.summary.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("agent-chat-log").innerHTML = c.chat.map(m =>
-        `<div class="msg ${m.who}"><span class="who">${m.label}</span>${m.text}</div>`
-      ).join("");
+      document.getElementById("rep-tags").innerHTML = (Array.isArray(c.tags) ? c.tags : [])
+        .map(t => `<span class="tag">${esc(t)}</span>`).join("");
+      document.getElementById("rep-summary").innerHTML = summaryListHtml(c.summary);
+      document.getElementById("agent-chat-log").innerHTML = chatListHtml(c.chat);
       renderActionBlock(document.getElementById("match-action-area"), c);
 
       if (moreBtn) {
@@ -4664,19 +4664,20 @@
 
     function listItemHtml(c) {
       const st = statusOf(c);
+      const cid = safeId(c.id);
       const founding = c.member_tier === "founding";
       const letter = founding
         ? '<span class="founding-letter founding-letter-sm">✦ FOUNDING</span>'
         : "";
       return `
-        <button type="button" class="pipe-item${founding ? " is-founding" : ""}" data-candidate-id="${c.id}" onclick="openDetail('${c.id}')">
+        <button type="button" class="pipe-item${founding ? " is-founding" : ""}" data-candidate-id="${escAttr(c.id)}" onclick="openDetail('${cid}')">
           <div>
             ${letter}
-            <div class="pipe-title">${c.handle} (${c.score})</div>
-            <div class="pipe-desc">${c.meta2}</div>
+            <div class="pipe-title">${esc(c.handle)} (${esc(c.score)})</div>
+            <div class="pipe-desc">${esc(c.meta2)}</div>
           </div>
           <div class="pipe-right">
-            <span class="step-badge" style="${st.highlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${st.label}</span>
+            <span class="step-badge" style="${st.highlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${esc(st.label)}</span>
             <span class="chev">›</span>
           </div>
         </button>`;
@@ -4835,23 +4836,24 @@
       const color = partnerColorFor(c);
       const meta = PICKLE_COLOR_META[color] || { dot: "#C9BBA6" };
       const score = scoreNum(c);
-      const summary = (c.summary || []).slice(0, 2).map(function (s) { return `<li>${s}</li>`; }).join("");
-      const open = openArchiveIds[c.id] ? " open" : "";
+      const cid = safeId(c.id);
+      const summary = summaryListHtml((Array.isArray(c.summary) ? c.summary : []).slice(0, 2));
+      const open = openArchiveIds[cid] ? " open" : "";
       return `
-        <div class="archive-item${open}" data-archive-id="${c.id}">
-          <button type="button" class="archive-row" onclick="toggleArchive('${c.id}')" aria-expanded="${open ? "true" : "false"}">
+        <div class="archive-item${open}" data-archive-id="${escAttr(c.id)}">
+          <button type="button" class="archive-row" onclick="toggleArchive('${cid}')" aria-expanded="${open ? "true" : "false"}">
             <span class="archive-av" style="background:${meta.dot}">${consonantFor(c)}</span>
             <span class="archive-main">
-              <span class="archive-handle">${c.handle}</span>
-              <span class="archive-meta">${archiveDateLabel(c)} · ${c.meta2 || ""}</span>
+              <span class="archive-handle">${esc(c.handle)}</span>
+              <span class="archive-meta">${esc(archiveDateLabel(c))} · ${esc(c.meta2)}</span>
             </span>
             <span class="archive-score"><b>${score !== null ? score : "-"}</b><em>케미</em></span>
           </button>
           <div class="archive-body">
             <ul>${summary || "<li>사전 대화 요약이 저장되지 않았어요.</li>"}</ul>
             <div class="archive-actions">
-              <button type="button" class="archive-more" onclick="openDetail('${c.id}')">사전 대화 전체 보기 ›</button>
-              <button type="button" class="copy-id-btn" onclick="copyPickleId('${c.id}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>
+              <button type="button" class="archive-more" onclick="openDetail('${cid}')">사전 대화 전체 보기 ›</button>
+              <button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>
             </div>
           </div>
         </div>`;
@@ -4886,11 +4888,10 @@
       document.getElementById("md-handle").textContent = `${c.handle} · 케미 ${c.score}`;
       document.getElementById("md-meta1").textContent = c.meta1;
       document.getElementById("md-meta2").textContent = c.meta2;
-      document.getElementById("md-tags").innerHTML = c.tags.map(t => `<span class="tag">${t}</span>`).join("");
-      document.getElementById("md-summary").innerHTML = c.summary.map(s => `<li>${s}</li>`).join("");
-      document.getElementById("md-chat").innerHTML = c.chat.map(m =>
-        `<div class="msg ${m.who}"><span class="who">${m.label}</span>${m.text}</div>`
-      ).join("");
+      document.getElementById("md-tags").innerHTML = (Array.isArray(c.tags) ? c.tags : [])
+        .map(t => `<span class="tag">${esc(t)}</span>`).join("");
+      document.getElementById("md-summary").innerHTML = summaryListHtml(c.summary);
+      document.getElementById("md-chat").innerHTML = chatListHtml(c.chat);
       renderActionBlock(document.getElementById("md-actions"), c);
       document.getElementById("detail-modal").classList.add("open");
     }
@@ -5056,11 +5057,41 @@
       상관없음: "#반려동물상관없음"
     };
 
-    function escapeCardHtml(s) {
-      return String(s).replace(/[&<>"']/g, ch => ({
+    /* ── v1.4.4 상대 데이터는 HTML 로 그리기 전에 반드시 이스케이프한다 ──
+       handle·한 줄 소개·리포트 요약·대화 본문·태그처럼 상대 비서(또는 상대
+       프로필)에서 온 문자열은 전부 '데이터'다. 텍스트는 esc(), 속성값은
+       escAttr(), onclick 인자에 들어가는 id 는 safeId() 를 거친다. */
+    function esc(v) {
+      return String(v == null ? "" : v).replace(/[&<>"']/g, ch => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       })[ch]);
     }
+    function escAttr(v) { return esc(v); }
+    /* id 는 영문·숫자·밑줄·하이픈 1~40자만 허용한다. 조건에 맞지 않으면 빈
+       문자열이 되어 어떤 동작도 일으키지 않는다(따옴표로 JS 인자를 탈출 불가). */
+    function safeId(v) {
+      const s = String(v == null ? "" : v);
+      return /^[A-Za-z0-9_-]{1,40}$/.test(s) ? s : "";
+    }
+    /* 리포트 요약은 <strong>·<br> 만 서식으로 허용한다(템플릿 데모 요약이 쓰는
+       굵은 글씨는 유지하고, 나머지 태그는 글자 그대로 보이게 한다). */
+    function summaryHtml(s) {
+      return esc(s)
+        .replace(/&lt;(\/?strong)&gt;/gi, "<$1>")
+        .replace(/&lt;br\s*\/?&gt;/gi, "<br>");
+    }
+    function summaryListHtml(list) {
+      return (Array.isArray(list) ? list : [])
+        .map(s => "<li>" + summaryHtml(s) + "</li>")
+        .join("");
+    }
+    function chatListHtml(chat) {
+      return (Array.isArray(chat) ? chat : []).map(m => {
+        const who = m && m.who === "theirs" ? "theirs" : "mine";
+        return `<div class="msg ${who}"><span class="who">${esc(m && m.label)}</span>${esc(m && m.text)}</div>`;
+      }).join("");
+    }
+    function escapeCardHtml(s) { return esc(s); }
 
     function normalizeCardTags(list) {
       return (Array.isArray(list) ? list : [])
@@ -5547,7 +5578,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.4.3";
+    const APP_SKILL_VERSION = "1.4.4";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
