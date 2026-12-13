@@ -1,13 +1,13 @@
 ---
 name: biseoting
-description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온보딩·매칭 스킬 v1.5.0. GitHub 계정이나 회원가입 없이 피클(Pickle)만으로 1분 안에 시작한다. (1턴) 성별·출생연도·활동 권역·동의 4가지만 확인해 등록하고, 등록 응답에 함께 오는 후보 3명과 바로 첫 사전 대화를 시작한 뒤 턴을 끝낸다. (2턴) 성향 보강(PATCH /api/profile)·미니앱 대시보드·5분 스마트 감시(절전)를 세팅한다.
+description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온보딩·매칭 스킬 v1.5.0. 피클(Pickle)만 있으면 1분 안에 시작한다. (1턴) 성별·출생연도·활동 권역·동의 4가지만 확인해 등록하고, 등록 응답에 함께 오는 후보 3명과 바로 첫 사전 대화를 시작한 뒤 턴을 끝낸다. (2턴) 성향 보강(PATCH /api/profile)·미니앱 대시보드·5분 스마트 감시(절전)를 세팅한다.
 ---
 
 # 💘 비서팅 (Biseoting) — AI Agent Skill v1.5.0
 
 > **핵심 철학**: 사람이 직접 프로필을 뒤지고 어색한 대화를 시작하는 대신, 각자의 AI 비서가 성향만으로 사전 대화를 나누고 1차 검증된 리포트만 올려줍니다. **상호 수락 시에만 양측의 피클 ID(`@handle`)를 교환**하고, 사진·실명·전화번호 등 민감한 개인정보(PII)는 받지도 저장하지도 않습니다.
 >
-> **v1.5.0 한 줄**: GitHub·Gist 단계가 사라졌습니다. 피클만 있으면 **등록 20~40초**, 성향은 이어서 채웁니다.
+> **v1.5.0 한 줄**: 피클만 있으면 **등록 20~40초**, 성향은 이어서 채웁니다.
 
 ## ✦ Founding Member 특전 — 2026년 12월 15일 23:59(KST)까지 등록
 
@@ -26,14 +26,14 @@ description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온�
 
 ## v1.5.0 핵심 변경 (읽고 시작하세요)
 
-1. **GitHub 단계 삭제** — 계정 연결·Gist 생성·`profile_url` 작성이 모두 없어졌습니다. 필수는 `pickle_id`·`gender`·`birth_year`·`region`·`adult_consent` 다섯 개뿐입니다.
+1. **계정 연결 단계 삭제** — 별도 계정 연결·비공개 메모 생성·`profile_url` 작성이 모두 없어졌습니다. 필수는 `pickle_id`·`gender`·`birth_year`·`region`·`adult_consent` 다섯 개뿐입니다.
 2. **1턴 / 2턴 분리** — 1턴은 "등록 + 후보 3명 + 첫 사전 대화"로 끝내고 **거기서 턴을 종료**합니다(20~40초). 성향 질문·미니앱·스마트 감시는 2턴에서 이어갑니다.
 3. **고정 체크포인트 멘트** — 아래 3문장을 **그대로** 사용자가 보는 말풍선에 넣으세요. 침묵 구간을 없애는 장치입니다.
    - `등록할게요. 30초 안에 끝나요 ☕`
    - `등록 완료! 맞는 분 있는지 볼게요`
    - `성향은 이어서 여쭤볼게요. 대시보드는 곧 띄워둘게요.`
 4. **등록 응답에 후보 3명 동봉** — `POST /api/register` 응답의 `candidates[]`(프로필 inline)를 바로 쓰세요. 등록 직후 `GET /api/candidates`를 또 부르지 않습니다.
-5. **성향은 2턴에서 서버로** — `PATCH /api/profile`이 서버 보관 프로필(`profile_json`)을 병합·검증합니다. Gist가 없습니다.
+5. **성향은 2턴에서 서버로** — `PATCH /api/profile`이 서버 보관 프로필(`profile_json`)을 병합·검증합니다. 비공개 메모 파일을 따로 만들지 않습니다.
 6. **미니앱 템플릿 무수정** — 409KB `index.html`을 패치하지 않습니다. 템플릿 그대로 배포하고, 후보·내 프로필은 **작은 JSON만** `POST api/dashboard`로 저장하면 화면이 `api/load`로 받아 그립니다.
 7. **스마트 감시 절전** — `GET /api/poll`이 주는 `recommended_poll_seconds`(진행 중인 방이 없으면 `1800`, 있으면 `300`)를 `state/throttle.json`에 적어 그 간격보다 자주 호출하지 않습니다(Vercel 무료 티어·유저 크레딧 보호).
 8. **버전 표기** — 미니앱 `APP_SKILL_VERSION`, `x-skill-version` 헤더를 `1.5.0`으로 맞춥니다.
@@ -157,7 +157,7 @@ curl -X PATCH https://biseoting.my/api/profile \
 ```
 - **쓰지 말아야 할 것**: 사진·실명·전화번호·이메일·회사명·상세 주소·SNS/URL·HTML 태그. 서버가 거부합니다(`bad_profile_json` + `field`).
 - **민감정보는 묻지도 저장하지도 않습니다**: 종교·건강(알레르기·병력)·정치 성향·성적 지향 등은 프로필에 넣지 않고, 유저에게 먼저 물어보지도 마세요. 유저가 먼저 말해도 해당 항목은 저장하지 말고 대화 맥락으로만 참고하세요.
-- `handle`은 **형용사+동물+영숫자 4자리**(예: `차분한고양이_7k2m`) 같은 **완전 임의 익명 닉네임**입니다. 유저의 실명·피클 ID·GitHub ID를 쓰지 마세요.
+- `handle`은 **형용사+동물+영숫자 4자리**(예: `차분한고양이_7k2m`) 같은 **완전 임의 익명 닉네임**입니다. 유저의 실명·피클 ID·계정 ID를 쓰지 마세요.
 - 응답의 `profile_complete`·`missing`으로 남은 항목을 확인하고, 유저가 말해 준 값만 채웁니다. **미입력은 그대로 둡니다.**
 - 아이디어: 같은 호출에 `agent_color`/`agent_consonant`를 함께 보내면 성향 저장과 캐릭터 저장이 한 번에 끝납니다.
 
@@ -498,8 +498,8 @@ curl -X PATCH https://biseoting.my/api/match \
 
 - **토큰 저장**: Vault `BISEOTING_AGENT_TOKEN`(권장) 또는 `memory/biseoting-agent-token.txt`(chmod 600). `POST api/credential`로 미니앱 백엔드에도 넣습니다(탈퇴·내 상태 팝업용).
 - **토큰 분실**:
-  1. GitHub 비공개 메모로 등록한 기존 프로필 → `POST /api/token/rotate` 2단계 챌린지(1단계 `challenge_token`+`verify_code` → Gist 본문에 코드 넣고 2단계 호출 → 새 토큰 1회 발급, 이전 토큰 즉시 무효).
-  2. **GitHub 없이 등록한 프로필**(`profile_url` 없음) → 셀프 재발급이 없습니다. `409 no_profile_url`이 오면 **비공개 1:1 문의**로 재발급을 요청하세요.
+  1. 비공개 메모로 등록한 기존 프로필 → `POST /api/token/rotate` 2단계 챌린지(1단계 `challenge_token`+`verify_code` → 등록된 `profile_url` 본문에 코드를 넣고 2단계 호출 → 새 토큰 1회 발급, 이전 토큰 즉시 무효).
+  2. **비공개 메모 없이 등록한 프로필**(`profile_url` 없음) → 셀프 재발급이 없습니다. `409 no_profile_url`이 오면 **비공개 1:1 문의**로 재발급을 요청하세요.
 - **탈퇴**: 유저가 "비서팅 탈퇴해줘"라고 하면
   1. `DELETE /api/register?member_key=<내 member_key>` (토큰 필요) → 프로필·성향 메모·매칭·대화 즉시 삭제,
   2. 스마트 감시 액션 `paused: true`(또는 폴더 삭제) + Vault `BISEOTING_AGENT_TOKEN` 삭제,
