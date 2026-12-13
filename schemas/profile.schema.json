@@ -1,27 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BiseotingProfile",
-  "description": "비서팅(Biseoting) Secret Gist 비공개 등록용 익명 프로필 스키마 v1.0 (민감 개인정보 및 자유 프롬프트 인젝션 방지 규격 · v1.3.0 연애 생활습관 선택 항목 포함)",
+  "description": "비서팅(Biseoting) 익명 프로필 스키마 v1.1.0 — 비서팅 중계 서버에 최소 보관되는 성향 프로필(사진·실명·연락처 없음, 종교·건강 등 민감정보 없음). v1.5.0부터 GitHub Gist 대신 서버(POST /api/register·PATCH /api/profile)가 이 본문을 검증·보관한다. 프로필은 1턴 등록 뒤 2턴에서 부분(PATCH)으로 채울 수 있으므로 섹션은 모두 선택이며, 각 섹션 안의 필수 항목만 강제한다.",
   "type": "object",
   "required": [
-    "schema_version",
-    "handle",
-    "basic",
-    "lifestyle",
-    "dating_values",
-    "preferences",
-    "security"
+    "schema_version"
   ],
   "additionalProperties": false,
   "properties": {
     "schema_version": {
       "type": "string",
-      "const": "1.0.0"
+      "pattern": "^1\\.[0-9]+\\.[0-9]+$",
+      "description": "v1.1.0. 서버는 1.x.x 형식을 모두 받아들인다(기존 1.0.0 프로필 호환)."
     },
     "handle": {
       "type": "string",
-      "pattern": "^[a-zA-Z0-9_-]{3,24}$",
-      "description": "비서팅 내 익명 닉네임 (실명 사용 금지)"
+      "pattern": "^[가-힣a-zA-Z0-9_-]{2,24}$",
+      "description": "비서팅 내 익명 닉네임 (형용사+동물+숫자, 예: 차분한고양이_7k2m). 실명·피클 ID·GitHub ID 사용 금지"
     },
     "basic": {
       "type": "object",
@@ -29,9 +24,14 @@
       "additionalProperties": false,
       "properties": {
         "gender": { "type": "string", "enum": ["M", "F"] },
-        "birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 },
+        "birth_year": { "type": "integer", "minimum": 1940, "maximum": 2007, "description": "만 19세 이상. 경계 연도(올해 만 19세)는 서버가 등록 시 생년월일로 확인한다." },
         "height_cm": { "type": "integer", "minimum": 130, "maximum": 220 },
-        "weight_kg": { "type": ["integer", "null"], "minimum": 30, "maximum": 180, "description": "선택 항목 — 생략하거나 null 이면 프로필 카드에 '비공개'로 표시" },
+        "weight_kg": {
+          "type": ["integer", "null"],
+          "minimum": 30,
+          "maximum": 180,
+          "description": "선택 항목 — 생략하거나 null 이면 후보 카드에 '비공개'로 표시"
+        },
         "region": {
           "type": "string",
           "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
@@ -48,12 +48,12 @@
     },
     "lifestyle": {
       "type": "object",
-      "required": ["smoking", "drinking", "religion", "weekend_style"],
+      "required": ["smoking", "drinking", "weekend_style"],
       "additionalProperties": false,
       "properties": {
         "smoking": { "type": "string", "enum": ["비흡연", "전자담배", "흡연"] },
         "drinking": { "type": "string", "enum": ["비음주", "가끔(월1~2회)", "주1~2회", "주3회이상"] },
-        "religion": { "type": "string", "enum": ["무교", "기독교", "천주교", "불교", "기타"] },
+
         "weekend_style": {
           "type": "array",
           "minItems": 1,
@@ -66,17 +66,17 @@
         "weekend_energy": {
           "type": "string",
           "enum": ["바깥_데이트_선호", "하루는_집_충전", "유연하게_조율"],
-          "description": "선택 항목 — 주말 에너지·약속 스타일. 비워 두거나 생략해도 등록됩니다."
+          "description": "선택 항목 — 주말 에너지·약속 스타일. 비워 두거나 생략해도 된다."
         },
         "sleep_rhythm": {
           "type": "string",
           "enum": ["아침형_일찍취침", "올빼미형_늦게취침", "유동적"],
-          "description": "선택 항목 — 수면 리듬. 비워 두거나 생략해도 등록됩니다."
+          "description": "선택 항목 — 수면 리듬."
         },
         "pet_stance": {
           "type": "string",
-          "enum": ["반려동물_키움", "좋아함_선호", "알레르기_비선호", "상관없음"],
-          "description": "선택 항목 — 반려동물에 대한 입장. 비워 두거나 생략해도 등록됩니다."
+          "enum": ["반려동물_키움", "좋아함_선호", "반려동물_비선호", "상관없음"],
+          "description": "선택 항목 — 반려동물에 대한 선호. 알레르기 등 건강정보는 받지 않습니다."
         }
       }
     },
@@ -91,7 +91,7 @@
         "spending_style": {
           "type": "string",
           "enum": ["기념일_집중형", "소소하게_자주형", "상황맞춰_유연형"],
-          "description": "선택 항목 — 소비·데이트 비용 감각. 비워 두거나 생략해도 등록됩니다."
+          "description": "선택 항목 — 소비·데이트 비용 감각."
         },
         "intro_tags": {
           "type": "array",
@@ -102,7 +102,7 @@
         "one_line_bio": {
           "type": "string",
           "maxLength": 80,
-          "description": "제어문자·URL·HTML·명령조 금지, 80자 이내 한 줄 소개"
+          "description": "제어문자·URL·HTML·연락처·명령조 금지, 80자 이내 한 줄 소개"
         }
       }
     },
@@ -115,43 +115,48 @@
         "age_range": {
           "type": "object",
           "required": ["min_birth_year", "max_birth_year"],
+          "additionalProperties": false,
           "properties": {
-            "min_birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 },
-            "max_birth_year": { "type": "integer", "minimum": 1970, "maximum": 2006 }
+            "min_birth_year": { "type": "integer", "minimum": 1940, "maximum": 2006 },
+            "max_birth_year": { "type": "integer", "minimum": 1940, "maximum": 2006 }
           }
         },
         "preferred_regions": {
           "type": "array",
-          "items": { "type": "string" }
+          "maxItems": 5,
+          "items": {
+            "type": "string",
+            "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
+          }
         },
         "dealbreakers": {
           "type": "array",
           "maxItems": 5,
           "items": {
             "type": "string",
-            "enum": ["흡연_불가", "과음_불가", "종교_일치_필요", "장거리_불가", "연락두절_불가"]
+            "enum": ["흡연_불가", "과음_불가", "장거리_불가", "연락두절_불가"]
           }
         }
       }
     },
     "security": {
       "type": "object",
-      "required": ["verification_tier", "pii_stored_in_github", "contact_exchange_mode"],
+      "description": "선택 섹션 — 저장 위치·교환 방식 표시용. 서버가 강제하지 않는다.",
       "additionalProperties": false,
       "properties": {
         "verification_tier": {
           "type": "string",
-          "enum": ["github_only", "phone_verified", "work_or_peer_verified"]
+          "enum": ["none", "github", "github_only", "phone_verified", "work_or_peer_verified"]
         },
         "relay_agent_id": {
           "type": "string",
           "pattern": "^agt_[a-zA-Z0-9]{12,32}$",
-          "description": "중계 서버가 발급하거나 등록 시 부여되는 선택적 에이전트 식별자 (등록 전에는 생략 가능, 실제 연락처·피클 ID 비포함)"
+          "description": "중계 서버가 등록 응답으로 발급하는 선택적 에이전트 식별자 (등록 전에는 생략 가능)"
         },
-        "pii_stored_in_github": {
+        "pii_stored": {
           "type": "boolean",
           "const": false,
-          "description": "사진·실명·전화번호·피클 ID는 GitHub에 저장하지 않음"
+          "description": "사진·실명·전화번호·피클 ID는 중계 서버에 저장하지 않음 (v1.5.0 이름. 예전 pii_stored_in_github 도 서버가 받아들임)"
         },
         "contact_exchange_mode": {
           "type": "string",

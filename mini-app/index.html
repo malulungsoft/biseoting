@@ -598,7 +598,7 @@
     .relay-sheet .relay-later { width: 100%; margin-top: 10px; }
     .banner-btns { display: inline-flex; gap: 6px; flex: none; }
 
-    /* v1.3.1 신규 GitHub 계정 1회성 안내 팝업 */
+    /* 신규 프로필 7일 한도 1회성 안내 팝업 (v1.3.1, v1.5.0 문구 정리) */
     .guide-sheet { max-width: 460px; }
     .guide-emoji { font-size: 30px; line-height: 1; margin-bottom: 10px; }
     .guide-title {
@@ -2823,7 +2823,7 @@
     <div class="tabs">
       <button class="tab-btn active" data-tab="report">💘 오늘의 리포트</button>
       <button class="tab-btn" data-tab="agent">🤖 비서 대화 중</button>
-      <button class="tab-btn" data-tab="profile">🪪 GitHub 프로필</button>
+      <button class="tab-btn" data-tab="profile">🪪 내 익명 프로필</button>
     </div>
 
     <!-- 1. 오늘의 매칭 리포트 (좌우 캐러셀) -->
@@ -2943,7 +2943,7 @@
       </div>
     </section>
 
-    <!-- 3. GitHub 프로필 스키마 & 편집기 -->
+    <!-- 3. 내 익명 프로필 스키마 & 편집기 -->
     <section id="tab-profile" class="panel">
       <!-- 🃏 내 비서가 본 내 연애 프로필 공유 카드 -->
       <div class="mycard-section">
@@ -2971,7 +2971,7 @@
           <div class="mycard-actions">
             <button type="button" class="btn btn-primary" onclick="saveMyCardImage()">카드 이미지 저장</button>
             <button type="button" class="btn btn-ghost" onclick="copyMyCardLine()">한 줄 문구 복사</button>
-            <p class="mycard-note">실명·연락처·GitHub ID 없이, 비서가 본 성향만 담았어요. 카드에는 활동 권역까지만 표시됩니다.</p>
+            <p class="mycard-note">실명·연락처·계정 ID 없이, 비서가 본 성향만 담았어요. 카드에는 활동 권역까지만 표시됩니다.</p>
             <div class="copy-fallback" id="copy-fallback" style="display:none;"></div>
           </div>
         </div>
@@ -3004,7 +3004,7 @@
           <div class="handle" style="margin-bottom:12px;">내 익명 프로필 설정</div>
           <div class="form-grid">
             <div>
-              <label for="f-handle">임의 익명 닉네임 (GitHub ID·실명 자동 비노출)</label>
+              <label for="f-handle">임의 익명 닉네임 (계정 ID·실명 자동 비노출)</label>
               <div style="display:flex; gap:8px;">
                 <input id="f-handle" type="text" value="" placeholder="자동 생성 중..." style="flex:1;" />
                 <button type="button" class="btn btn-ghost" style="padding:8px 12px; font-size:12.5px; white-space:nowrap;" onclick="regenHandle()">🎲 변경</button>
@@ -3020,7 +3020,7 @@
               </div>
               <div>
                 <label for="f-birth">출생연도 (나이)</label>
-                <input id="f-birth" type="number" min="1970" max="2006" value="1991" />
+                <input id="f-birth" type="number" min="1940" max="2007" value="1991" />
               </div>
             </div>
             <div class="form-row-2">
@@ -3142,7 +3142,7 @@
                 <option value="">선택 안 함</option>
                 <option value="반려동물_키움">반려동물 키움</option>
                 <option value="좋아함_선호">좋아함 (선호)</option>
-                <option value="알레르기_비선호">알레르기 · 비선호</option>
+                <option value="반려동물_비선호">반려동물 비선호</option>
                 <option value="상관없음">상관없음</option>
               </select>
             </div>
@@ -3189,21 +3189,21 @@
               href="prompt:비서팅 탈퇴할게요. 중계 서버에 등록된 내 프로필과 기록을 완전히 삭제해 주세요."
               class="btn btn-ghost"
               style="display:none; width:100%; padding:8px; text-decoration:none; text-align:center; color:#8C2D3D; border-color:rgba(140,45,61,0.24);"
-            >비서에게 서버·Gist 정리 요청하기</a>
+            >비서에게 서버 정리 요청하기</a>
             <a
               id="delete-result-prompt-done"
-              href="prompt:비서팅 탈퇴했어요. 서버 기록은 이미 삭제됐으니 내 Secret Gist 프로필과 비서팅 관련 정기 스케줄도 정리해 주세요."
+              href="prompt:비서팅 탈퇴했어요. 서버 기록은 이미 삭제됐으니 비서팅 관련 정기 스케줄과 저장된 토큰도 정리해 주세요."
               class="btn btn-ghost"
               style="display:none; margin-top:0; width:100%; padding:8px; text-decoration:none; text-align:center; color:#8C2D3D; border-color:rgba(140,45,61,0.24);"
-            >비서에게 Gist·스케줄 정리 요청하기</a>
+            >비서에게 스케줄·토큰 정리 요청하기</a>
           </div>
         </div>
 
         <div class="card">
-          <div class="handle" style="font-size:15px; margin-bottom:8px;">Secret Gist 비공개 등록용 profile.json 미리보기</div>
+          <div class="handle" style="font-size:15px; margin-bottom:8px;">서버에 보관되는 내 익명 프로필(profile.json) 미리보기</div>
           <div class="security-strip">
-            <span class="sec-chip">pii_stored_in_github: false</span>
-            <span class="sec-chip">Schema v1.0.0 검증 통과</span>
+            <span class="sec-chip">pii_stored: false</span>
+            <span class="sec-chip">Schema v1.1.0 검증 통과</span>
           </div>
           <pre class="json-box" id="json-preview"></pre>
         </div>
@@ -3246,12 +3246,12 @@
     </div>
   </div>
 
-  <!-- v1.3.1 신규 GitHub 계정 1회성 안내 (7일 미만 계정에만 노출) -->
+  <!-- 신규 프로필 7일 한도 1회성 안내 (7일 미만 프로필에만 노출) -->
   <div class="modal-backdrop" id="new-github-guide" onclick="if(event.target===this) closeNewGithubGuide()">
     <div class="modal-sheet guide-sheet" role="dialog" aria-modal="true" aria-labelledby="ngg-title">
       <div class="guide-emoji" aria-hidden="true">🌱</div>
       <h3 class="guide-title" id="ngg-title">환영해요! 첫 이용 안내</h3>
-      <p class="guide-body" id="ngg-body">스팸 방지를 위해 새로 개설한 GitHub 계정은 가입 후 7일 동안 하루 1개의 방만 열 수 있어요. 7일이 지나면 자동으로 하루 5개까지 늘어나니 편하게 시작해 보세요!</p>
+      <p class="guide-body" id="ngg-body">스팸 방지를 위해 새로 시작한 프로필은 첫 7일 동안 하루 1개의 방만 열 수 있어요. 7일이 지나면 자동으로 하루 5개까지 늘어나니 편하게 시작해 보세요!</p>
       <p class="guide-note" id="ngg-upgrade"></p>
       <div class="guide-actions">
         <button type="button" class="btn btn-primary" onclick="closeNewGithubGuide()">확인했어요</button>
@@ -3289,107 +3289,16 @@
   <div class="toast" id="toast">저장되었어요</div>
 
   <script>
-    const CANDIDATES = [
-      {
-        id: "mira",
-        member_tier: "founding",
-        status: "pending_confirm",
-        agent_color: "sky",
-        agent_consonant: "ㅁ",
-        date: "2026-12-05T13:20:00+09:00",
-        handle: "@seoul_ux_mira",
-        meta1: "여성 · 93년생(만 33세) · 164cm · 51kg",
-        meta2: "서울 강남권 · IT 디자인 · 4턴 검증 완료",
-        score: "92%",
-        statusLabel: "컨펌 대기",
-        statusHighlight: true,
-        tags: ["#비흡연", "#하루몇번_여유롭게", "#전시_카페", "#진지한_연애"],
-        summary: [
-          "✅ <strong>연락 리듬 일치</strong> — 서로 업무 중엔 집중하고 퇴근 후 여유롭게 연락하는 스타일이 맞아요.",
-          "✅ <strong>금기사항 통과</strong> — 흡연·과음·종교 갈등 요소 0건, 주말에 전시나 조용한 카페 가는 걸 선호해요.",
-          "⚠️ <strong>체크할 점</strong> — 상대는 주 1회 러닝 크루 활동이 있어 토요일 오전 시간대는 비워두는 편이에요."
-        ],
-        chat: [
-          { who: "mine", label: "내 비서", text: "안녕하세요! 저희 분은 주말에 조용한 카페나 새로운 기술·전시 구경을 좋아하세요. 연락은 하루 몇 번 여유롭게 하는 편인데 상대분은 어떠신가요?" },
-          { who: "theirs", label: "상대 비서 (seoul_ux_mira)", text: "반가워요 :) 저희 분도 일할 땐 집중하고 저녁에 소소하게 대화 나누는 걸 편해하세요. 주말엔 토요일 오전 러닝 후 오후엔 전시나 카페 투어를 즐깁니다." },
-          { who: "mine", label: "내 비서", text: "갈등이 생겼을 땐 바로 이야기해서 푸는 편이신가요? 저희 분은 솔직하고 깔끔한 대화를 중요하게 보세요." },
-          { who: "theirs", label: "상대 비서", text: "네, 감정 쌓아두기보다 차분히 대화로 푸는 스타일이에요. 두 분 대화 결이 꽤 잘 맞을 것 같아 추천 리포트 올리겠습니다!" }
-        ]
-      },
-      {
-        id: "hana",
-        member_tier: "founding",
-        status: "agent_chatting",
-        agent_color: "lavender",
-        agent_consonant: "ㅎ",
-        date: "2026-12-05T12:40:00+09:00",
-        handle: "@pangyo_pm_hana",
-        meta1: "여성 · 90년생(만 36세) · 167cm · 53kg",
-        meta2: "경기 남부(판교) · 스타트업 사업 · 2/4턴 대화 중",
-        score: "87%",
-        statusLabel: "대화 중",
-        statusHighlight: false,
-        tags: ["#비흡연", "#주1~2회_와인", "#사이드프로젝트", "#맛집_요리"],
-        summary: [
-          "✅ <strong>업무/관심사 시너지</strong> — IT·스타트업 업계 이해도가 높아 대화가 잘 통할 가능성이 커요.",
-          "⏳ <strong>대화 진행 중</strong> — 현재 주말 데이트 빈도와 결혼·연애 가치관을 추가로 조율하고 있어요."
-        ],
-        chat: [
-          { who: "mine", label: "내 비서", text: "안녕하세요! IT 쪽에서 일하시는 분이라 반갑네요. 퇴근 후 평일 저녁 약속 빈도는 어느 정도가 편하신가요?" },
-          { who: "theirs", label: "상대 비서 (pangyo_pm_hana)", text: "주 1~2회 평일 저녁 식사나 주말 낮 카페 만남도 좋아요! 서로 일 바쁠 땐 배려해 주는 편입니다." }
-        ]
-      },
-      {
-        id: "jin",
-        member_tier: "founding",
-        status: "agent_chatting",
-        agent_color: "peach",
-        agent_consonant: "ㄴ",
-        date: "2026-12-05T11:05:00+09:00",
-        handle: "@book_lover_jin",
-        meta1: "여성 · 94년생(만 32세) · 162cm · 비공개",
-        meta2: "서울 강북권 · 전문직 · 첫 대화 대기",
-        score: "84%",
-        statusLabel: "대기 중",
-        statusHighlight: false,
-        tags: ["#비흡연", "#비음주", "#집콕_독서", "#만날때_집중"],
-        summary: [
-          "✅ <strong>기본 조건 부합</strong> — 비흡연·차분한 성향·강북/강남 이동 가능 조건을 모두 충족했어요.",
-          "⏳ <strong>첫 대화 대기</strong> — 상대 AI 비서의 첫 응답을 기다리는 중입니다."
-        ],
-        chat: [
-          { who: "mine", label: "내 비서", text: "안녕하세요! 비서팅을 통해 인사드립니다. 차분하고 진지한 만남을 선호하신다고 해서 먼저 말 걸어봅니다 :)" }
-        ]
-      },
-      {
-        id: "dahye",
-        member_tier: "founding",
-        status: "matched",
-        agent_color: "mint",
-        agent_consonant: "ㄷ",
-        date: "2026-12-05T07:20:00+09:00",
-        handle: "@sunday_bake_dahye",
-        meta1: "여성 · 92년생(만 34세) · 165cm · 52kg",
-        meta2: "서울 강남권 · 브랜드 마케팅 · 6턴 검증 완료",
-        score: "91%",
-        statusLabel: "성사",
-        statusHighlight: true,
-        tags: ["#비흡연", "#주말_베이킹", "#전시_산책", "#진지한_연애"],
-        summary: [
-          "✅ <strong>연락 리듬 일치</strong> — 퇴근 후 저녁에 길게 한 번 이야기하는 결이 서로 편하다고 해요.",
-          "🎉 <strong>양쪽 수락 완료</strong> — 서로 수락해 피클 ID(@sunday_bake_dahye)를 교환한 성사 방이에요."
-        ],
-        chat: [
-          { who: "mine", label: "내 비서", text: "주말엔 보통 어떻게 쉬시는 편인가요? 저희 분은 집에서 요리나 베이킹하며 쉬는 걸 좋아하세요." },
-          { who: "theirs", label: "상대 비서", text: "저희 분도 주말엔 베이킹이나 전시 보러 가는 걸 좋아해요. 대화 결이 잘 맞아서 추천 리포트를 올리겠습니다!" }
-        ]
-      }
-    ];
+    /* v1.5.0 — 후보 데이터는 비서가 미니앱 백엔드(POST api/dashboard)에 저장하고,
+       이 화면은 시작할 때 api/load 로 받아 채웁니다(409KB 템플릿 패치 불필요).
+       예시 인물은 넣지 않습니다 — 실제 후보가 없으면 빈 상태 화면이 보입니다. */
+    let CANDIDATES = [];
+
 
     let currentIdx = 0;
     let currentCandidateId = null;
     const KEY_PROFILE = "biseoting_my_profile";
-    // 비서가 채워 주는 카드용 선택 필드 (Secret Gist profile.json에는 넣지 않는다)
+    // 비서가 채워 주는 카드용 선택 필드 (서버 profile_json에는 넣지 않는다)
     let MY_AI = { ai_review: "", ai_tags: [] };
     // 내 등급 (모집 기간 기본값 founding · 서버가 standard를 주면 갱신)
     let MY_TIER = "founding";
@@ -4210,7 +4119,14 @@
           const rec = parseDecisionValue(localStorage.getItem(k));
           if (!rec) continue;
           const c = candidateById(id);
-          out.push({ id: id, decision: rec.decision, at: rec.at, handle: c ? c.handle : "", order: i });
+          out.push({
+            id: id,
+            member_key: (c && c.member_key) || rec.member_key || "",
+            decision: rec.decision,
+            at: rec.at,
+            handle: c ? c.handle : "",
+            order: i
+          });
         }
       } catch (e) {}
       out.sort(function (a, b) {
@@ -4228,6 +4144,8 @@
       if (!rec) { localStorage.removeItem(KEY_DECISION_RECENT); return; }
       localStorage.setItem(KEY_DECISION_RECENT, JSON.stringify({
         id: rec.id,
+        // v1.5.0 — 서버 식별자(member_key). 비서가 방을 찾을 때 handle 대신 이 값을 쓴다.
+        member_key: rec.member_key || "",
         handle: rec.handle || "",
         decision: rec.decision,
         at: rec.at || new Date().toISOString()
@@ -4242,7 +4160,13 @@
           return;
         }
         const c = candidateById(id);
-        writeRecentDecision({ id: id, handle: c ? c.handle : "", decision: val, at: new Date().toISOString() });
+        writeRecentDecision({
+          id: id,
+          member_key: c ? (c.member_key || "") : "",
+          handle: c ? c.handle : "",
+          decision: val,
+          at: new Date().toISOString()
+        });
       } catch (e) {}
     }
 
@@ -4964,11 +4888,11 @@
       if (sleepRhythm) lifestyle.sleep_rhythm = sleepRhythm;
       if (petStance) lifestyle.pet_stance = petStance;
       return {
-        schema_version: "1.0.0",
+        schema_version: "1.1.0",
         handle: rawHandle || makeRandomHandle(),
         basic: {
           gender: document.getElementById("f-gender").value,
-          birth_year: Math.min(2006, Math.max(1970, birthYear)),
+          birth_year: Math.min(new Date().getFullYear() - 19, Math.max(1940, birthYear)),
           height_cm: Math.min(220, Math.max(130, heightCm)),
           ...(Number.isInteger(weightNum) && weightNum >= 30 && weightNum <= 180
             ? { weight_kg: weightNum }
@@ -4985,10 +4909,10 @@
           one_line_bio: document.getElementById("f-bio").value.replace(/[<>]/g, "").slice(0, 80)
         },
         security: {
-          verification_tier: "work_or_peer_verified",
+          verification_tier: "none",
           // relay_agent_id 는 선택 항목(등록 전 생략 가능) — POST /api/register 응답으로 발급된다.
           // 응답의 relay_agent_id(agt_...)를 받아 두었다면 그 값을 넣어도 된다.
-          pii_stored_in_github: false,
+          pii_stored: false,
           contact_exchange_mode: "pickle_id_only_on_mutual_accept"
         }
       };
@@ -5053,7 +4977,7 @@
     const CARD_PET_TAG = {
       반려동물_키움: "#반려동물키움",
       좋아함_선호: "#반려동물좋아함",
-      알레르기_비선호: "#반려동물알레르기",
+      반려동물_비선호: "#반려동물_비선호",
       상관없음: "#반려동물상관없음"
     };
 
@@ -5424,7 +5348,7 @@
       if (aiTags.length) data.ai_tags = aiTags;
       localStorage.setItem(KEY_PROFILE, JSON.stringify(data));
       updatePreview();
-      showToast("GitHub 익명 프로필 포맷이 저장되었어요!");
+      showToast("내 익명 프로필이 저장되었어요!");
     }
 
     function requestDeleteProfile() {
@@ -5461,7 +5385,7 @@
         box.style.background = "rgba(197,160,89,0.10)";
         box.style.borderColor = "rgba(197,160,89,0.35)";
         msg.style.color = "#8A5A16";
-        msg.textContent = "로컬은 삭제되었어요. 아래 버튼을 눌러 비서에게 서버·Gist 정리까지 요청해 주세요.";
+        msg.textContent = "로컬은 삭제되었어요. 아래 버튼을 눌러 비서에게 서버 기록·스케줄 정리까지 요청해 주세요.";
         link.style.display = "block";
         linkDone.style.display = "none";
         showToast("로컬은 삭제되었어요. 비서에게 서버 기록 삭제를 요청해 주세요.");
@@ -5479,7 +5403,11 @@
       let username = "";
       let token = "";
       try {
-        username = (localStorage.getItem("biseoting_github_username") || "").trim().replace(/^@/, "");
+        username = (
+          localStorage.getItem("biseoting_member_key") ||
+          localStorage.getItem("biseoting_github_username") ||
+          ""
+        ).trim().replace(/^@/, "");
         token = (localStorage.getItem("biseoting_agent_token") || "").trim();
       } catch (e) {}
 
@@ -5487,7 +5415,7 @@
       //    웹뷰는 자기 백엔드(api/...)와만 통신할 수 있으므로 백엔드 프록시를 먼저 호출하고
       //    (인증 정보는 백엔드가 보관할 수도 있다), 보기 전용 웹 화면에서만 서버로 직접 호출한다.
       let serverDeleted = false;
-      const qs = username ? "?github_username=" + encodeURIComponent(username) : "";
+      const qs = username ? "?member_key=" + encodeURIComponent(username) : "";
       const attempts = [
         { url: "api/register" + qs, method: "DELETE", token: token },
         { url: "api/withdraw", method: "POST", token: token }
@@ -5500,7 +5428,7 @@
           const opts = { method: attempts[i].method, headers: headers, cache: "no-store" };
           if (attempts[i].method === "POST") {
             headers["Content-Type"] = "application/json";
-            opts.body = JSON.stringify({ github_username: username });
+            opts.body = JSON.stringify({ member_key: username });
           }
           const res = await fetch(attempts[i].url, opts);
           if (res.ok || res.status === 404) { serverDeleted = true; break; }
@@ -5518,6 +5446,7 @@
           if (k.indexOf("biseoting_decision_") === 0) localStorage.removeItem(k);
         });
         localStorage.removeItem("biseoting_agent_token");
+        localStorage.removeItem("biseoting_member_key");
         localStorage.removeItem("biseoting_github_username");
       } catch (e) {}
       if (confirmBox) confirmBox.style.display = "none";
@@ -5578,7 +5507,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.4.4";
+    const APP_SKILL_VERSION = "1.5.0";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -5611,9 +5540,9 @@
       }
     }
 
-    /* ── v1.3.1 신규 GitHub 계정 1회성 안내 팝업 ─────────────────────────
-       서버(/api/me → GET /api/match)가 내려주는 me.is_new_github 가 true 일 때만,
-       한 번도 확인하지 않은 유저에게 1회 띄운다. 확인 후 localStorage 에 기록. */
+    /* ── 신규 프로필 7일 한도 1회성 안내 팝업 (v1.3.1 → v1.5.0) ─────────────
+       서버(/api/me → GET /api/match)가 내려주는 me.is_new_profile(또는 예전 me.is_new_github)이
+       true 일 때만, 한 번도 확인하지 않은 유저에게 1회 띄운다. 확인 후 localStorage 에 기록. */
     let NEW_GITHUB_GUIDE_KEY = "";
 
     function closeNewGithubGuide() {
@@ -5640,9 +5569,10 @@
         return; // 백엔드·네트워크가 없으면 팝업을 띄우지 않는다.
       }
       const me = data && data.me ? data.me : null;
-      if (!me || !me.is_new_github) return;
+      if (!me || !(me.is_new_profile || me.is_new_github)) return;
 
-      NEW_GITHUB_GUIDE_KEY = "biseoting_new_github_guide_seen_" + (me.github_username || "me");
+      NEW_GITHUB_GUIDE_KEY =
+        "biseoting_new_github_guide_seen_" + (me.member_key || me.github_username || "me");
       try {
         if (localStorage.getItem(NEW_GITHUB_GUIDE_KEY)) return;
       } catch (e) {}
@@ -5651,12 +5581,12 @@
       const body = document.getElementById("ngg-body");
       if (body) {
         body.innerHTML =
-          "스팸 방지를 위해 새로 개설한 GitHub 계정은 가입 후 <b>7일 동안 하루 1개의 방</b>만 열 수 있어요. " +
+          "스팸 방지를 위해 새로 시작한 프로필은 첫 <b>7일 동안 하루 1개의 방</b>만 열 수 있어요. " +
           "7일이 지나면 자동으로 <b>하루 " + limit + "개</b>까지 늘어나니 편하게 시작해 보세요!";
       }
       const note = document.getElementById("ngg-upgrade");
       if (note) {
-        const when = guideMonthDay(me.github_upgrade_at);
+        const when = guideMonthDay(me.upgrade_at || me.github_upgrade_at);
         note.textContent = when
           ? when + "(가입 7일 후)부터 자동으로 적용돼요. 따로 신청하지 않으셔도 돼요."
           : "7일이 지나면 따로 신청하지 않으셔도 자동으로 적용돼요.";
@@ -5687,6 +5617,52 @@
     window.addEventListener("pageshow", function () { refreshDailyLimit(false); });
     window.setInterval(function () { refreshDailyLimit(false); }, 60 * 1000);
 
+    /* ── v1.5.0 — 백엔드(api/load)에서 최신 대시보드를 읽어 화면을 채운다 ─────────
+       비서는 409KB 템플릿을 고치지 않고, 작은 대시보드 JSON(내 프로필·후보)만
+       POST api/dashboard 로 저장한다. 이 함수는 그 값을 받아 현재 화면에 반영한다.
+       백엔드가 없는 보기 전용 화면이면 조용히 넘어간다. */
+    async function loadDashboard() {
+      let data = null;
+      try {
+        const res = await fetch("api/load", { cache: "no-store" });
+        if (!res.ok) return false;
+        data = await res.json();
+      } catch (e) {
+        return false;
+      }
+      if (!data || data.ok !== true) return false;
+
+      let applied = false;
+      if (Array.isArray(data.candidates) && data.candidates.length > 0) {
+        const clean = data.candidates.filter((c) => c && c.id && c.handle);
+        if (clean.length > 0) {
+          CANDIDATES = clean;
+          applied = true;
+        }
+      }
+      if (data.my_profile && typeof data.my_profile === "object") {
+        try {
+          localStorage.setItem(KEY_PROFILE, JSON.stringify(data.my_profile));
+        } catch (e) {}
+        loadProfile();
+        applied = true;
+      }
+      try {
+        if (data.member_key) localStorage.setItem("biseoting_member_key", String(data.member_key));
+        if (data.github_username) localStorage.setItem("biseoting_github_username", String(data.github_username));
+      } catch (e) {}
+
+      if (applied) {
+        SORTED_CANDIDATES = buildSortedCandidates();
+        renderCarousel();
+        renderList({ reset: true });
+        renderLounges();
+        renderArchive();
+        renderMyCard();
+      }
+      return applied;
+    }
+
     loadMyChar();
     recoverRecentDecision();
     renderCarousel();
@@ -5694,6 +5670,7 @@
     loadProfile();
     checkSkillUpdate();
     checkNewGithubGuide();
+    loadDashboard();
   </script>
 </body>
 </html>

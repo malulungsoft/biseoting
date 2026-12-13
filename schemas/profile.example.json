@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.0.0",
-  "handle": "ax_builder_seoul",
+  "schema_version": "1.1.0",
+  "handle": "차분한고양이_7k2m",
   "basic": {
     "gender": "M",
-    "birth_year": 1991,
+    "birth_year": 1980,
     "height_cm": 176,
     "weight_kg": 72,
     "region": "서울_강남권",
@@ -13,29 +13,32 @@
   "lifestyle": {
     "smoking": "비흡연",
     "drinking": "가끔(월1~2회)",
-    "religion": "무교",
-    "weekend_style": ["카페_산책", "전시_공연", "사이드프로젝트"]
+    "weekend_style": ["카페_산책", "전시_공연", "사이드프로젝트"],
+    "weekend_energy": "하루는_집_충전",
+    "sleep_rhythm": "올빼미형_늦게취침",
+    "pet_stance": "반려동물_키움"
   },
   "dating_values": {
     "contact_frequency": "하루_몇번_여유롭게",
     "meeting_goal": "진지한_연애",
     "conflict_style": "바로_대화",
-    "intro_tags": ["AI얼리어답터", "유머코드중시", "솔직한대화", "깔끔한스타일"],
+    "spending_style": "소소하게_자주형",
+    "intro_tags": ["#AI얼리어답터", "#유머코드중시", "#솔직한대화", "#깔끔한스타일"],
     "one_line_bio": "새로운 기술 뜯어보는 걸 좋아하고, 주말엔 조용한 카페에서 수다 떠는 시간을 즐깁니다."
   },
   "preferences": {
     "target_gender": "F",
     "age_range": {
-      "min_birth_year": 1989,
-      "max_birth_year": 1997
+      "min_birth_year": 1985,
+      "max_birth_year": 1995
     },
     "preferred_regions": ["서울_강남권", "서울_강북권", "경기_남부"],
     "dealbreakers": ["흡연_불가", "연락두절_불가"]
   },
   "security": {
-    "verification_tier": "work_or_peer_verified",
+    "verification_tier": "none",
     "relay_agent_id": "agt_8f3k92mQpL7xR1vN",
-    "pii_stored_in_github": false,
+    "pii_stored": false,
     "contact_exchange_mode": "pickle_id_only_on_mutual_accept"
   }
 }
