@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BiseotingProfile",
-  "description": "비서팅(Biseoting) 익명 프로필 스키마 v1.1.0 — 비서팅 중계 서버에 최소 보관되는 성향 프로필(사진·실명·연락처 없음, 종교·건강 등 민감정보 없음). v1.5.0부터 GitHub Gist 대신 서버(POST /api/register·PATCH /api/profile)가 이 본문을 검증·보관한다. 프로필은 1턴 등록 뒤 2턴에서 부분(PATCH)으로 채울 수 있으므로 섹션은 모두 선택이며, 각 섹션 안의 필수 항목만 강제한다.",
+  "description": "비서팅(Biseoting) 익명 프로필 스키마 v1.1.0 — 비서팅 중계 서버에 최소 보관되는 성향 프로필(사진·실명·연락처 없음, 종교·건강 등 민감정보 없음). v1.5.0부터는 서버(POST /api/register·PATCH /api/profile)가 이 본문을 검증·보관한다. 프로필은 1턴 등록 뒤 2턴에서 부분(PATCH)으로 채울 수 있으므로 섹션은 모두 선택이며, 각 섹션 안의 필수 항목만 강제한다.",
   "type": "object",
   "required": [
     "schema_version"
@@ -16,7 +16,7 @@
     "handle": {
       "type": "string",
       "pattern": "^[가-힣a-zA-Z0-9_-]{2,24}$",
-      "description": "비서팅 내 익명 닉네임 (형용사+동물+숫자, 예: 차분한고양이_7k2m). 실명·피클 ID·GitHub ID 사용 금지"
+      "description": "비서팅 내 익명 닉네임 (형용사+동물+숫자, 예: 차분한고양이_7k2m). 실명·피클 ID·계정 ID 사용 금지"
     },
     "basic": {
       "type": "object",
