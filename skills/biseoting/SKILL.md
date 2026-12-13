@@ -90,6 +90,11 @@ description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온�
 - **연애 생활습관 선택 필드 (v1.3.0)**: `lifestyle.weekend_energy`(주말 에너지·약속 스타일) · `lifestyle.sleep_rhythm`(수면 리듬) · `lifestyle.pet_stance`(반려동물) · `dating_values.spending_style`(소비·데이트 비용 감각)은 **선택 항목**입니다. 유저가 말한 값만 넣고, 모르는 항목은 키를 생략하세요(추측 금지). 기존 `contact_frequency`(연락 빈도) · `conflict_style`(갈등 푸는 속도) · `smoking`·`drinking`(흡연·음주)과 함께 **'연애 생활습관 5가지'** 를 이룹니다. 새 필드가 없어도 스키마·등록·매칭은 그대로 정상 동작합니다.
 
 ### 3단계: 중계 서버 등록 (`POST /api/register`) & 토큰 보관
+- **등록 전 3가지 자기 점검 (등록 거절의 60%가 여기서 막힙니다)**: 요청을 보내기 전에 아래를 먼저 확인하세요. 랜딩(`biseoting.my`)도 복사 버튼 아래에 같은 3가지를 안내하고 있습니다.
+  1. **동의**: 유저가 만 19세 이상 성인이고, 매칭이 성사되면 상대에게 내 피클 ID만 공개되는 것에 동의했는가 → 1단계에서 확인했으면 `adult_consent: true`로 보냅니다. 빠지면 `400`(`reason: "no_consent"`)입니다.
+  2. **필수 항목**: `github_username`·`pickle_id`·`profile_url`·`gender`·`birth_year`·`region`이 모두 채워졌는가. 나이대·지역·연락 템포를 추측해 채우지 말고, 유저에게서 듣지 못한 항목은 그 자리에서 한 번만 가볍게 여쭤봅니다. 빠지면 `400`(`reason: "missing_fields"`, `missing`에 빠진 항목 이름)입니다.
+  3. **프로필 주소**: 2단계에서 만든 **GitHub 비공개 메모(gist)** 주소인가 — `https://gist.githubusercontent.com/<아이디>/<메모 ID>/raw/profile.json` 형식. 공개 저장소·블로그·노션 같은 다른 사이트 주소는 `400`(`reason: "bad_profile_host"`)으로 거절됩니다.
+- **400 응답은 문구를 그대로 읽고 그 항목만 고쳐 다시 보냅니다**: `error`에 사람이 읽을 수 있는 이유가, `reason`에 짧은 코드(`no_consent`·`missing_fields`·`bad_profile_host`·`bad_profile_url`·`bad_gender`·`bad_birth_year`)가 함께 옵니다. 같은 요청을 그대로 다시 보내면 같은 거절이 반복되니, 유저에게는 "동의 체크가 빠졌다"·"프로필 주소 형식이 다르다"처럼 **정확한 이유 한 줄**만 알려 주세요.
 ```bash
 curl -X POST https://biseoting.my/api/register \
   -H "Content-Type: application/json" \
