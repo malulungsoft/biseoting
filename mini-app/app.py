@@ -1,4 +1,4 @@
-"""비서팅 미니앱 백엔드 v1.5.0
+"""비서팅 미니앱 백엔드 v1.6.0
 
 역할
   1) 탈퇴 — 미니앱의 '내 프로필 삭제' 버튼이 중계 서버의 프로필·매칭·대화를 즉시 지우도록 프록시한다.
@@ -7,6 +7,8 @@
   3) 대시보드 — 비서가 작은 JSON(내 프로필·후보 카드)만 저장하면, 화면(index.html)이 시작할 때
      api/load 로 받아 그린다. → 비서가 409KB 템플릿을 고칠 필요가 없다(등록·갱신이 빨라진다).
   4) 버전 — 중계 서버 /api/health 의 최신 스킬 버전을 전달한다.
+  5) 초대(v1.6.0) — 내 초대 코드·보상 현황·사후 코드 등록·재발급을 중계 서버로 프록시한다.
+     (토큰은 이 백엔드에만 있고 화면·응답에는 절대 싣지 않는다.)
 
 보안
   - 토큰은 이 백엔드의 DATA_DIR(기본: ./ .data)에만 저장하고 응답에 절대 싣지 않는다.
@@ -25,8 +27,8 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-APP_SKILL_VERSION = "1.5.0"
-USER_AGENT = "biseoting-miniapp/1.5.0"
+APP_SKILL_VERSION = "1.6.0"
+USER_AGENT = "biseoting-miniapp/1.6.0"
 
 # 미니앱 카드가 가질 수 있는 상태 (그 외 값은 dashboard 저장에서 걸러 낸다)
 ALLOWED_STATUSES = {"agent_chatting", "pending_confirm", "matched", "passed", ""}
@@ -233,6 +235,58 @@ def version():
             return jsonify(data)
     except Exception:
         return jsonify(ok=False, app_skill_version=APP_SKILL_VERSION)
+
+
+# ── v1.6.0 초대 — 중계 서버 프록시 (토큰은 백엔드에서만 쓴다) ───────────────
+def _invite_request(path, method="GET", body=None):
+    """저장된 인증 정보로 중계 서버의 초대 API를 호출한다. 응답 본문·상태 코드를 그대로 전달한다."""
+    cred = _read_cred()
+    token = cred.get("agent_token") or ""
+    kind, value = _identifier_of(cred)
+    if not token or not value:
+        return jsonify(ok=False, error="아직 등록 정보가 없습니다."), 404
+
+    query = f"?{kind}={urllib.parse.quote(value)}"
+    payload = None
+    headers = {
+        "User-Agent": USER_AGENT,
+        "x-skill-version": APP_SKILL_VERSION,
+        "x-agent-token": token,
+        "Accept": "application/json",
+    }
+    if body is not None:
+        payload = json.dumps(body, ensure_ascii=False).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+
+    req = urllib.request.Request(f"{API_BASE}{path}{query}", data=payload, method=method, headers=headers)
+    try:
+        with urllib.request.urlopen(req, timeout=10) as res:
+            return _relay(res.read().decode("utf-8", "replace"), res.status)
+    except urllib.error.HTTPError as e:
+        return _relay(e.read().decode("utf-8", "replace"), e.code)
+    except Exception as e:
+        return jsonify(ok=False, error=str(e)), 502
+
+
+@app.get("/api/invite")
+def invite_status():
+    """내 초대 코드·보상 현황(일 단위)·이번 달 인정 인원."""
+    return _invite_request("/api/invite")
+
+
+@app.post("/api/invite/claim")
+def invite_claim():
+    """가입 24시간 안에 초대 코드를 사후 등록한다(1회)."""
+    body = request.get_json(silent=True) or {}
+    if not isinstance(body, dict) or not str(body.get("invite_code") or "").strip():
+        return jsonify(ok=False, error="invite_code 가 필요합니다."), 400
+    return _invite_request("/api/invite/claim", "POST", {"invite_code": str(body.get("invite_code")).strip()})
+
+
+@app.post("/api/invite/rotate")
+def invite_rotate():
+    """초대 코드 재발급 — 이전 코드는 바로 무효된다."""
+    return _invite_request("/api/invite/rotate", "POST", {})
 
 
 @app.post("/api/credential")

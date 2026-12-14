@@ -2780,6 +2780,40 @@
       .relay-strip-text { flex: 1 1 100%; }
       .relay-strip-btn { margin-left: auto; }
     }
+    /* ── 🎁 초대 (v1.6.0) — 싱글 친구와 함께 시작해요 ───────────────── */
+    .invite-card { padding: 16px 16px 14px; }
+    .invite-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .invite-head h3 { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .invite-state {
+      font-size: 11px; font-weight: 700; color: var(--muted);
+      border: 1px solid var(--border-soft); border-radius: 999px; padding: 4px 9px; white-space: nowrap;
+    }
+    .invite-state.on { color: #8C2D3D; border-color: rgba(140, 45, 61, 0.28); background: rgba(140, 45, 61, 0.06); }
+    .invite-desc { font-size: 12.5px; line-height: 1.6; color: var(--muted); margin: 0 0 12px; word-break: keep-all; }
+    .invite-desc b { color: #4a3f34; }
+    .invite-code-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .invite-code-row code {
+      flex: 1 1 120px; min-width: 120px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px; font-weight: 800; letter-spacing: 0.08em;
+      padding: 11px 12px; border-radius: 12px;
+      background: var(--surface-2); border: 1px dashed var(--border-soft); text-align: center;
+    }
+    .invite-code-row .btn { padding: 9px 12px; font-size: 12.5px; white-space: nowrap; }
+    .invite-stats { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .invite-stats span {
+      font-size: 11.5px; font-weight: 700; color: var(--muted);
+      background: var(--surface-2); border: 1px solid var(--border-soft);
+      border-radius: 999px; padding: 5px 10px;
+    }
+    .invite-claim { margin-top: 12px; }
+    .invite-claim label { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }
+    .invite-claim input {
+      flex: 1; padding: 10px 12px; border-radius: 10px; font-size: 13px;
+      border: 1px solid var(--border-soft); background: var(--surface-2); color: inherit;
+      text-transform: uppercase;
+    }
+    .invite-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
     @media (prefers-color-scheme: dark) {
       .relay-strip { background: rgba(52, 43, 36, 0.45); }
       .relay-strip-btn { color: #E3C795; }
@@ -2975,6 +3009,39 @@
             <div class="copy-fallback" id="copy-fallback" style="display:none;"></div>
           </div>
         </div>
+      </div>
+
+      <!-- 🎁 초대 — 싱글 친구와 함께 시작해요 (v1.6.0) -->
+      <div class="card invite-card" id="invite-card">
+        <div class="invite-head">
+          <h3>🎁 싱글 친구와 함께 시작해요</h3>
+          <span class="invite-state" id="invite-state">확인 중…</span>
+        </div>
+        <p class="invite-desc">
+          내 초대 코드로 시작한 지인이 <b>여성이면서 프로필을 완성</b>하면, 두 분 모두 <b>7일 동안</b>
+          「만나볼래요」 수락 <b>3명</b>·매칭 성사 <b>2명</b>으로 늘어나요. (지금은 2명·1명)
+        </p>
+        <div class="invite-code-row">
+          <code id="invite-code">— — —</code>
+          <button type="button" class="btn btn-primary" onclick="copyInviteCode()">코드 복사</button>
+          <button type="button" class="btn btn-ghost" onclick="rotateInviteCode()">재발급</button>
+        </div>
+        <div class="invite-stats">
+          <span id="invite-reward">초대 보상 없음</span>
+          <span id="invite-monthly">이번 달 0/5명</span>
+        </div>
+        <div class="invite-claim" id="invite-claim" style="display:none;">
+          <label for="invite-claim-input">초대 코드 입력 (가입 24시간 이내 1회)</label>
+          <div style="display:flex; gap:8px;">
+            <input id="invite-claim-input" type="text" placeholder="BST-XXXX" autocomplete="off" />
+            <button type="button" class="btn btn-primary" style="white-space:nowrap;" onclick="claimInviteCode()">등록</button>
+          </div>
+        </div>
+        <p class="invite-note">
+          초대한 분 기준 매달(달력 기준) 최대 5명까지 인정되고, 초대받은 지인이 여성이면서 프로필을
+          완성하면 두 분 모두 7일씩 늘어나요. 초대자·초대받은 분 서로의 프로필과 매칭 여부는
+          공개되지 않습니다. 코드를 재발급하면 이전 코드는 바로 쓸 수 없어요.
+        </p>
       </div>
 
       <!-- 🥒 내 피클 캐릭터 (컬러 6종 · 자음) -->
@@ -5507,7 +5574,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.5.0";
+    const APP_SKILL_VERSION = "1.6.0";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -5670,6 +5737,133 @@
       return applied;
     }
 
+    /* ── v1.6.0 — 🎁 초대(내 코드·보상 현황·사후 코드 등록) ─────────────────
+       백엔드(app.py)가 중계 서버로 프록시한다: GET api/invite, POST api/invite/claim,
+       POST api/invite/rotate. 토큰은 백엔드에만 있고 화면에는 나오지 않는다.
+       백엔드가 없는 보기 전용 화면이면 카드를 숨긴다. */
+    let INVITE_DATA = null;
+
+    function inviteSetState(text, on) {
+      const el = document.getElementById("invite-state");
+      if (!el) return;
+      el.textContent = text;
+      el.classList.toggle("on", Boolean(on));
+    }
+
+    function renderInvite(data) {
+      if (!data || data.ok !== true) return false;
+      INVITE_DATA = data;
+      const codeEl = document.getElementById("invite-code");
+      if (codeEl) codeEl.textContent = data.invite_code || "— — —";
+
+      const reward = data.reward || {};
+      const rewardEl = document.getElementById("invite-reward");
+      if (rewardEl) {
+        rewardEl.textContent = reward.active
+          ? "초대 보상 적용 중 (남은 기간 " + (reward.remaining_days || 0) + "일)"
+          : "초대 보상 없음 (수락 2명·성사 1명)";
+      }
+      const monthly = data.monthly || {};
+      const monthEl = document.getElementById("invite-monthly");
+      if (monthEl) {
+        const used = Number(monthly.used || 0);
+        const cap = Number(monthly.cap || 5);
+        monthEl.textContent =
+          "이번 달 " + used + "/" + cap + "명" + (data.pending ? " · 완성 대기 " + data.pending + "명" : "");
+      }
+      inviteSetState(data.invite_code ? "공유 가능" : "받을 수 없음", Boolean(data.invite_code));
+
+      const claim = document.getElementById("invite-claim");
+      if (claim) claim.style.display = data.can_claim && !data.invited ? "block" : "none";
+      return true;
+    }
+
+    async function loadInvite() {
+      try {
+        const res = await fetch("api/invite", { cache: "no-store" });
+        if (!res.ok) throw new Error("no backend");
+        const data = await res.json();
+        if (!renderInvite(data)) throw new Error(data && data.error ? data.error : "unavailable");
+      } catch (e) {
+        // 백엔드·등록 정보가 없으면 카드를 숨긴다(비서에게 물어보면 된다).
+        const card = document.getElementById("invite-card");
+        if (card) card.style.display = "none";
+      }
+    }
+
+    function inviteCopyText() {
+      const code = INVITE_DATA && INVITE_DATA.invite_code;
+      if (!code) return "";
+      return (
+        "비서팅에서 같이 시작해요 🥒\n" +
+        "https://biseoting.my/?ref=" + code + "\n" +
+        "(초대코드: " + code + ")"
+      );
+    }
+
+    async function copyInviteCode() {
+      const text = inviteCopyText();
+      if (!text) {
+        showToast("초대 코드를 아직 받지 못했어요. 잠시 후 다시 시도해 주세요.");
+        return;
+      }
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("초대 문구를 복사했어요! 친구에게 붙여넣어 주세요 🎁");
+      } catch (e) {
+        const fb = document.getElementById("copy-fallback");
+        if (fb) {
+          fb.style.display = "block";
+          fb.textContent = text;
+        }
+        showToast("복사가 안 되면 아래 문구를 길게 눌러 복사해 주세요.");
+      }
+    }
+
+    async function rotateInviteCode() {
+      if (!confirm("초대 코드를 새로 발급할까요? 이전 코드는 바로 쓸 수 없게 됩니다.")) return;
+      try {
+        const res = await fetch("api/invite/rotate", { method: "POST" });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.invite_code) {
+          showToast((data && data.error) || "코드를 새로 발급하지 못했어요.");
+          return;
+        }
+        renderInvite(data);
+        showToast("새 초대 코드를 발급했어요: " + data.invite_code);
+      } catch (e) {
+        showToast("지금은 발급할 수 없어요. 잠시 후 다시 시도해 주세요.");
+      }
+    }
+
+    async function claimInviteCode() {
+      const input = document.getElementById("invite-claim-input");
+      const raw = input ? String(input.value || "").trim() : "";
+      if (!raw) {
+        showToast("초대 코드를 입력해 주세요.");
+        return;
+      }
+      try {
+        const res = await fetch("api/invite/claim", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ invite_code: raw })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (data && data.rewarded) {
+          showToast("초대 코드를 등록했어요! 두 분 모두 7일 혜택이 열렸습니다 🎁");
+        } else if (data && data.applied) {
+          showToast("초대 코드를 등록했어요. 지인이 프로필을 완성하면 혜택이 열립니다.");
+        } else {
+          showToast((data && (data.message || data.error)) || "코드를 등록하지 못했어요.");
+        }
+        if (input) input.value = "";
+        loadInvite();
+      } catch (e) {
+        showToast("지금은 등록할 수 없어요. 잠시 후 다시 시도해 주세요.");
+      }
+    }
+
     loadMyChar();
     recoverRecentDecision();
     renderCarousel();
@@ -5678,6 +5872,7 @@
     checkSkillUpdate();
     checkNewGithubGuide();
     loadDashboard();
+    loadInvite();
   </script>
 </body>
 </html>
