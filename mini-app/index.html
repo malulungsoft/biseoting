@@ -2814,6 +2814,36 @@
       text-transform: uppercase;
     }
     .invite-note { margin: 10px 0 0; font-size: 10.5px; line-height: 1.55; color: var(--muted); word-break: keep-all; }
+    /* ── 📩 내 문의 (v1.7.1) — 나만 보는 1:1 문의·답변 ───────────────── */
+    .my-inq-card { padding: 16px; }
+    .my-inq-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .my-inq-head h3 { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; margin: 0; }
+    .my-inq-refresh {
+      border: 1px solid var(--border-soft); background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 11.5px; font-weight: 700; padding: 6px 10px; border-radius: 999px; cursor: pointer;
+    }
+    .my-inq-desc { font-size: 11.5px; line-height: 1.55; color: var(--muted); margin: 0 0 10px; word-break: keep-all; }
+    .my-inq-list { display: grid; gap: 10px; }
+    .my-inq { border: 1px solid var(--border-soft); border-radius: 13px; padding: 12px; background: var(--surface-2); }
+    .my-inq-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .my-inq-cat { font-size: 11px; font-weight: 800; color: #8C2D3D; }
+    .my-inq-st {
+      font-size: 10.5px; font-weight: 800; padding: 2px 8px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border-soft); color: var(--muted); white-space: nowrap;
+    }
+    .my-inq-st.done { background: rgba(22, 122, 86, 0.1); border-color: rgba(22, 122, 86, 0.25); color: #166A4C; }
+    .my-inq-msg { margin: 8px 0 0; font-size: 12.5px; line-height: 1.6; color: inherit; white-space: pre-wrap; word-break: break-word; }
+    .my-inq-date { margin-top: 5px; font-size: 10.5px; color: var(--muted); }
+    .my-inq-reply { margin-top: 10px; padding: 10px 11px; border-radius: 11px; background: rgba(22, 122, 86, 0.08); border: 1px solid rgba(22, 122, 86, 0.2); }
+    .my-inq-reply-label { font-size: 10.5px; font-weight: 800; color: #166A4C; margin-bottom: 5px; }
+    .my-inq-reply-text { font-size: 12.5px; line-height: 1.62; white-space: pre-wrap; word-break: break-word; }
+    .my-inq-wait { margin-top: 9px; font-size: 11px; line-height: 1.5; color: var(--muted); }
+    .my-inq-empty { font-size: 12px; line-height: 1.6; color: var(--muted); padding: 10px 0 2px; }
+    @media (prefers-color-scheme: dark) {
+      .my-inq-cat { color: #F0A6B6; }
+      .my-inq-st.done { color: #8FD8BC; }
+      .my-inq-reply-label { color: #8FD8BC; }
+    }
     @media (prefers-color-scheme: dark) {
       .relay-strip { background: rgba(52, 43, 36, 0.45); }
       .relay-strip-btn { color: #E3C795; }
@@ -3042,6 +3072,16 @@
           완성하면 두 분 모두 7일씩 늘어나요. 초대자·초대받은 분 서로의 프로필과 매칭 여부는
           공개되지 않습니다. 코드를 재발급하면 이전 코드는 바로 쓸 수 없어요.
         </p>
+      </div>
+
+      <!-- 📩 내 문의 (v1.7.1) — 나만 보는 1:1 문의·답변 -->
+      <div class="card my-inq-card" id="my-inq-card" style="display:none;">
+        <div class="my-inq-head">
+          <h3>📩 내 문의</h3>
+          <button type="button" class="my-inq-refresh" onclick="loadMyInquiries()">새로고침</button>
+        </div>
+        <p class="my-inq-desc">내가 남긴 1:1 문의와 비서팅의 답변이에요. 내 계정으로 인증된 문의만 보여요.</p>
+        <div class="my-inq-list" id="my-inq-list"></div>
       </div>
 
       <!-- 🥒 내 피클 캐릭터 (컬러 6종 · 자음) -->
@@ -5864,6 +5904,65 @@
       }
     }
 
+    /* ── v1.7.1 — 📩 내 문의(답변 확인) ─────────────────────────────────
+       백엔드(app.py)가 저장된 토큰으로 중계 서버 GET /api/inquiries 를 프록시한다.
+       응답에는 내 문의만 들어오고 토큰·연락처는 화면에 오지 않는다. */
+    function inqDateText(iso) {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.getFullYear() + "." + (d.getMonth() + 1) + "." + d.getDate();
+    }
+
+    function myInqStatusLabel(r) {
+      if (r && r.reply && String(r.reply).trim()) return "답변 완료";
+      if (!r) return "답변 대기";
+      if (r.status === "closed") return "종료";
+      if (r.status === "resolved" || r.status === "answered") return "처리 완료";
+      return "답변 대기";
+    }
+
+    function renderMyInquiries(data) {
+      const card = document.getElementById("my-inq-card");
+      const box = document.getElementById("my-inq-list");
+      if (!card || !box) return;
+      const rows = Array.isArray(data && data.inquiries) ? data.inquiries : [];
+      card.style.display = "block";
+      if (!rows.length) {
+        box.innerHTML = '<div class="my-inq-empty">아직 접수한 문의가 없어요. 도움이 필요하면 비서에게 “비서팅에 문의 남겨줘”라고 말해 주세요.</div>';
+        return;
+      }
+      box.innerHTML = rows.map(function (r) {
+        const hasReply = !!(r.reply && String(r.reply).trim());
+        const label = myInqStatusLabel(r);
+        return '<article class="my-inq">' +
+          '<div class="my-inq-top">' +
+            '<span class="my-inq-cat">' + esc(r.category || "일반 문의") + '</span>' +
+            '<span class="my-inq-st' + (hasReply ? " done" : "") + '">' + esc(label) + '</span>' +
+          '</div>' +
+          '<p class="my-inq-msg">' + esc(r.message || "") + '</p>' +
+          '<div class="my-inq-date">' + esc(inqDateText(r.created_at)) + '</div>' +
+          (hasReply
+            ? '<div class="my-inq-reply"><div class="my-inq-reply-label">비서팅 답변' +
+                (r.replied_at ? " · " + esc(inqDateText(r.replied_at)) : "") + '</div>' +
+                '<div class="my-inq-reply-text">' + esc(r.reply) + '</div></div>'
+            : '<div class="my-inq-wait">아직 답변이 등록되지 않았어요. 답변이 등록되면 여기에 표시됩니다.</div>') +
+          '</article>';
+      }).join("");
+    }
+
+    async function loadMyInquiries() {
+      try {
+        const res = await fetch("api/inquiries", { cache: "no-store" });
+        if (!res.ok) throw new Error("no backend");
+        const data = await res.json();
+        if (!data || data.ok !== true) throw new Error("unavailable");
+        renderMyInquiries(data);
+      } catch (e) {
+        const card = document.getElementById("my-inq-card");
+        if (card) card.style.display = "none";
+      }
+    }
+
     loadMyChar();
     recoverRecentDecision();
     renderCarousel();
@@ -5873,6 +5972,7 @@
     checkNewGithubGuide();
     loadDashboard();
     loadInvite();
+    loadMyInquiries();
   </script>
 </body>
 </html>

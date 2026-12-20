@@ -289,6 +289,47 @@ def invite_rotate():
     return _invite_request("/api/invite/rotate", "POST", {})
 
 
+# ── v1.7.1 내 문의 — 중계 서버의 소유자 전용 조회 API 프록시 ─────────────
+_INQUIRY_PUBLIC_FIELDS = (
+    "id",
+    "created_at",
+    "category",
+    "status",
+    "message",
+    "reply",
+    "replied_at",
+)
+
+
+@app.get("/api/inquiries")
+def my_inquiries():
+    """내 x-agent-token 으로 확인된 문의·답변만 돌려준다.
+
+    쿼리 파라미터는 중계 서버로 넘기지 않는다(다른 사람 문의를 고를 수 없게).
+    응답에는 화면에 필요한 필드만 담고 github_username·contact·토큰은 싣지 않는다.
+    """
+    cred = _read_cred()
+    token = cred.get("agent_token") or ""
+    if not token:
+        return jsonify(ok=False, error="아직 등록 정보가 없습니다."), 404
+    try:
+        data = _relay_get("/api/inquiries", token, timeout=10)
+    except urllib.error.HTTPError as e:
+        return _relay(e.read().decode("utf-8", "replace"), e.code)
+    except Exception as e:
+        return jsonify(ok=False, error=str(e)), 502
+
+    rows = data.get("inquiries") if isinstance(data, dict) else None
+    if not isinstance(rows, list):
+        return jsonify(ok=False, error="문의 응답 형식이 올바르지 않습니다."), 502
+    inquiries = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        inquiries.append({key: row.get(key) for key in _INQUIRY_PUBLIC_FIELDS})
+    return jsonify(ok=True, inquiries=inquiries)
+
+
 @app.post("/api/credential")
 def save_credential():
     """비서가 등록 직후 1회 호출해 탈퇴·내 상태용 인증 정보를 백엔드에만 보관한다.
