@@ -1,4 +1,4 @@
-"""비서팅 미니앱 백엔드 v1.6.0
+"""비서팅 미니앱 백엔드 v1.6.1
 
 역할
   1) 탈퇴 — 미니앱의 '내 프로필 삭제' 버튼이 중계 서버의 프로필·매칭·대화를 즉시 지우도록 프록시한다.
@@ -27,8 +27,8 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-APP_SKILL_VERSION = "1.6.0"
-USER_AGENT = "biseoting-miniapp/1.6.0"
+APP_SKILL_VERSION = "1.6.1"
+USER_AGENT = "biseoting-miniapp/1.6.1"
 
 # 미니앱 카드가 가질 수 있는 상태 (그 외 값은 dashboard 저장에서 걸러 낸다)
 ALLOWED_STATUSES = {"agent_chatting", "pending_confirm", "matched", "passed", ""}

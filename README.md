@@ -97,7 +97,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 - **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
 - 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `member_key`·토큰·실명/연락처는 절대 적지 마세요.
 
-최신 스킬 버전: **v1.6.0** — **싱글 친구 초대 프로모션 · 토큰은 받자마자 저장 · 상대가 먼저 수락한 방 우선 알림.**
+최신 스킬 버전: **v1.6.1** — **1:1 문의 답변은 내 것만 확인(`GET /api/inquiries`) · `accept` 는 `true`/`false` 로만 받습니다.**
 
 ## 🎁 싱글 친구와 함께 시작해요 (v1.6.0)
 
