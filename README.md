@@ -42,7 +42,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 | `skills/biseoting/SKILL.md` | AI 비서가 따라 하는 온보딩·매칭 절차 |
 | `schemas/profile.schema.json` | 익명 프로필 JSON 스키마 (화이트리스트) |
 | `schemas/profile.example.json` | 프로필 작성 예시 |
-| `mini-app/index.html` | 피클 앱 안에서 열리는 개인 대시보드 (5성급 호텔 픽셀 라운지 · 앞단 커버 화면 · 「비서툰」 선반 포함) — **템플릿 수정 없이** `api/load`로 데이터를 받음 |
+| `mini-app/index.html` | 피클 앱 안에서 열리는 개인 대시보드 (5성급 호텔 픽셀 라운지 · 「비서툰」 선반 포함) — **템플릿 수정 없이** `api/load`로 데이터를 받음 |
 | `mini-app/app.py` | 미니앱 백엔드 (탈퇴 프록시 · 대시보드 저장 `api/dashboard` · 내 상태 `api/me`) |
 
 ## ✦ Founding Member 한정 모집 — 2026년 12월 15일 23:59(KST)까지
@@ -97,7 +97,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 - **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
 - 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `member_key`·토큰·실명/연락처는 절대 적지 마세요.
 
-최신 스킬 버전: **v1.6.2** — 미니앱 '오늘의 리포트' 탭 아래와 커버 화면에 **「비서툰」 선반**(`https://toon.biseoting.my` · 로맨스 웹툰 3작품)이 생겼습니다. 미니앱 템플릿(`mini-app/index.html`·`app.py`)을 그대로 다시 배포하면 반영됩니다.
+최신 스킬 버전: **v1.6.2** — 미니앱 '오늘의 리포트' 탭 아래에 **「비서툰」 선반**(`https://toon.biseoting.my` · 로맨스 웹툰 3작품)이 생겼습니다. 미니앱 템플릿(`mini-app/index.html`·`app.py`)을 그대로 다시 배포하면 반영됩니다.
 
 ## 🎁 싱글 친구와 함께 시작해요 (v1.6.0)
 
