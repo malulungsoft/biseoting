@@ -3118,6 +3118,7 @@
                 <div class="handle" id="rep-handle"></div>
                 <div class="sub-meta" id="rep-meta1"></div>
                 <div class="sub-meta" id="rep-meta2"></div>
+                <div class="sub-meta" id="rep-platform" style="display:none;"></div>
               </div>
               <div class="score-ring">
                 <strong id="rep-score"></strong>
@@ -3370,12 +3371,82 @@
             </div>
             <div class="form-row-2">
               <div>
-                <label for="f-region">활동 권역</label>
+                <label for="f-region">활동 지역 (나라·도시)</label>
                 <select id="f-region">
-                  <option value="서울_강남권">서울 강남권</option>
-                  <option value="서울_강북권">서울 강북권</option>
-                  <option value="경기_남부">경기 남부</option>
-                  <option value="경기_북부">경기 북부</option>
+                  <optgroup label="한국 — 수도권">
+                    <option value="kr-seoul-gangnam">서울 강남권</option>
+                    <option value="kr-seoul-gangbuk">서울 강북권</option>
+                    <option value="kr-seoul">서울 (구분 없이)</option>
+                    <option value="kr-gyeonggi-south">경기 남부</option>
+                    <option value="kr-gyeonggi-north">경기 북부</option>
+                    <option value="kr-gyeonggi">경기 (구분 없이)</option>
+                    <option value="kr-incheon">인천</option>
+                    <option value="kr-suwon">수원</option>
+                    <option value="kr-seongnam">성남</option>
+                    <option value="kr-goyang">고양</option>
+                    <option value="kr-yongin">용인</option>
+                  </optgroup>
+                  <optgroup label="한국 — 그 밖">
+                    <option value="kr-busan">부산</option>
+                    <option value="kr-daegu">대구</option>
+                    <option value="kr-daejeon">대전</option>
+                    <option value="kr-gwangju">광주</option>
+                    <option value="kr-ulsan">울산</option>
+                    <option value="kr-jeju">제주</option>
+                    <option value="kr-other">한국 그 밖</option>
+                  </optgroup>
+                  <optgroup label="일본">
+                    <option value="jp-tokyo">도쿄</option>
+                    <option value="jp-osaka">오사카</option>
+                    <option value="jp-yokohama">요코하마</option>
+                    <option value="jp-nagoya">나고야</option>
+                    <option value="jp-kyoto">교토</option>
+                    <option value="jp-fukuoka">후쿠오카</option>
+                    <option value="jp-sapporo">삿포로</option>
+                    <option value="jp-kobe">고베</option>
+                  </optgroup>
+                  <optgroup label="아시아">
+                    <option value="cn-beijing">베이징</option>
+                    <option value="cn-shanghai">상하이</option>
+                    <option value="cn-shenzhen">선전</option>
+                    <option value="tw-taipei">타이베이</option>
+                    <option value="hk-hong-kong">홍콩</option>
+                    <option value="sg-singapore">싱가포르</option>
+                    <option value="th-bangkok">방콕</option>
+                    <option value="vn-ho-chi-minh">호찌민</option>
+                    <option value="my-kuala-lumpur">쿠알라룸푸르</option>
+                    <option value="ph-manila">마닐라</option>
+                    <option value="id-jakarta">자카르타</option>
+                    <option value="in-mumbai">뭄바이</option>
+                    <option value="ae-dubai">두바이</option>
+                    <option value="il-tel-aviv">텔아비브</option>
+                  </optgroup>
+                  <optgroup label="북미">
+                    <option value="us-new-york">뉴욕</option>
+                    <option value="us-los-angeles">로스앤젤레스</option>
+                    <option value="us-san-francisco">샌프란시스코</option>
+                    <option value="us-seattle">시애틀</option>
+                    <option value="us-chicago">시카고</option>
+                    <option value="us-boston">보스턴</option>
+                    <option value="us-austin">오스틴</option>
+                    <option value="us-washington">워싱턴 D.C.</option>
+                    <option value="ca-toronto">토론토</option>
+                    <option value="ca-vancouver">밴쿠버</option>
+                  </optgroup>
+                  <optgroup label="유럽">
+                    <option value="gb-london">런던</option>
+                    <option value="fr-paris">파리</option>
+                    <option value="de-berlin">베를린</option>
+                    <option value="de-munich">뮌헨</option>
+                    <option value="es-madrid">마드리드</option>
+                    <option value="es-barcelona">바르셀로나</option>
+                    <option value="nl-amsterdam">암스테르담</option>
+                    <option value="it-milan">밀라노</option>
+                  </optgroup>
+                  <optgroup label="오세아니아">
+                    <option value="au-sydney">시드니</option>
+                    <option value="au-melbourne">멜버른</option>
+                  </optgroup>
                 </select>
               </div>
               <div>
@@ -3555,6 +3626,7 @@
       </div>
       <div class="sub-meta" id="md-meta1"></div>
       <div class="sub-meta" id="md-meta2"></div>
+      <div class="sub-meta" id="md-platform" style="display:none;"></div>
       <div class="tags" id="md-tags"></div>
       <div class="section-label">비서 검증 요약</div>
       <ul class="report-list" id="md-summary"></ul>
@@ -3575,7 +3647,13 @@
       </div>
       <div class="sub-meta" id="relay-desc"></div>
       <div class="relay-pending" id="relay-pending" style="display:none;"></div>
-      <a class="btn btn-primary relay-link" id="relay-accept" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 수락 결정을 반영해줘." style="display:none;">비서에게 수락 결정 전달</a>
+      <div id="relay-email-box" style="display:none; margin:10px 0 4px;">
+        <div style="font-size:13px; font-weight:700; margin-bottom:6px;">성사되면 상대에게 보여질 이메일</div>
+        <div style="font-size:12px; color:#7a6a5a; line-height:1.5; margin-bottom:6px;">상대가 다른 AI 비서를 쓰고 있어요. 성사되면 이메일이 서로에게만 보여요. 지금은 아무에게도 보이지 않고, 양쪽이 다 수락했을 때만 서로에게 보여요. 내 AI 비서가 확인하고 답장할 수 있는 주소로 적어 주세요.</div>
+        <input id="relay-email-input" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com" style="width:100%; padding:10px 12px; border-radius:12px; border:1px solid #ddd; font-size:14px;" />
+        <div id="relay-email-err" style="color:#b91c1c; font-size:12px; margin-top:4px;"></div>
+      </div>
+      <a class="btn btn-primary relay-link" id="relay-accept" onclick="relayAcceptDelivered()" href="prompt:비서팅에서 내가 고른 후보 수락 결정을 반영해줘." style="display:none;">비서에게 수락 결정 전달</a>
       <a class="btn btn-ghost relay-link" id="relay-pass" onclick="relayDecisionDelivered()" href="prompt:비서팅에서 내가 고른 후보 패스 결정을 반영해줘." style="display:none;">비서에게 패스 결정 전달</a>
       <button type="button" class="btn btn-outline relay-later" id="relay-later" onclick="closeDecisionRelay()">나중에 할게요</button>
     </div>
@@ -4462,12 +4540,16 @@
         try {
           const o = JSON.parse(s);
           if (o && (o.decision === "accepted" || o.decision === "passed")) {
-            return { decision: o.decision, at: typeof o.at === "string" ? o.at : null };
+            return {
+              decision: o.decision,
+              at: typeof o.at === "string" ? o.at : null,
+              contact_email: typeof o.contact_email === "string" ? o.contact_email : null
+            };
           }
         } catch (e) {}
         return null;
       }
-      if (s === "accepted" || s === "passed") return { decision: s, at: null };
+      if (s === "accepted" || s === "passed") return { decision: s, at: null, contact_email: null };
       return null;
     }
 
@@ -4532,7 +4614,9 @@
         member_key: rec.member_key || "",
         handle: rec.handle || "",
         decision: rec.decision,
-        at: rec.at || new Date().toISOString()
+        at: rec.at || new Date().toISOString(),
+        // v1.7.0 — 상대가 다른 AI 비서일 때 수락 단계에서 받은 이메일(성사 시에만 서로 공개)
+        ...(rec.contact_email ? { contact_email: rec.contact_email } : {})
       }));
     }
 
@@ -4843,7 +4927,7 @@
       try {
         const rec = decisionRecordOf(id);
         if (rec && rec.decision === val) {
-          writeRecentDecision({ id: id, handle: c ? c.handle : "", decision: val, at: rec.at });
+          writeRecentDecision({ id: id, handle: c ? c.handle : "", decision: val, at: rec.at, contact_email: rec.contact_email });
         } else {
           saveRecentDecision(id, val);
         }
@@ -4864,7 +4948,56 @@
       const pass = document.getElementById("relay-pass");
       if (acc) acc.style.display = val === "accepted" ? "block" : "none";
       if (pass) pass.style.display = val === "passed" ? "block" : "none";
+      // v1.7.0 — 상대가 다른 AI 비서일 때만 수락 시 이메일 한 칸을 띄운다(피클↔피클은 기존 피클 ID 교환)
+      const emailBox = document.getElementById("relay-email-box");
+      if (emailBox) {
+        const needEmail = val === "accepted" && c && platformOfCandidate(c) !== "pickle";
+        emailBox.style.display = needEmail ? "block" : "none";
+        const errEl = document.getElementById("relay-email-err");
+        if (errEl) errEl.textContent = "";
+        if (needEmail) {
+          const input = document.getElementById("relay-email-input");
+          if (input && !input.value) {
+            try { input.value = localStorage.getItem("biseoting_contact_email") || ""; } catch (e) {}
+          }
+        }
+      }
       box.classList.add("open");
+    }
+
+    /* v1.7.0 — 수락 전달 링크: 상대가 다른 AI 비서면 이메일을 먼저 확인·저장한 뒤 전달한다.
+       이메일은 성사(양쪽 수락) 때만 서버가 서로에게 공개한다. */
+    function relayAcceptDelivered() {
+      const recent = recentDecisionRaw();
+      const id = recent && recent.id ? recent.id : "";
+      const c = id ? candidateById(id) : null;
+      const box = document.getElementById("relay-email-box");
+      const needEmail = box && box.style.display !== "none";
+      let emailVal = null;
+      if (needEmail) {
+        const input = document.getElementById("relay-email-input");
+        const errEl = document.getElementById("relay-email-err");
+        const v = String((input && input.value) || "").trim();
+        const ok = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/.test(v) && v.length <= 254;
+        if (!ok) {
+          if (errEl) errEl.textContent = "이메일 주소를 다시 확인해 주세요. 예: name@example.com";
+          if (input) { try { input.focus(); } catch (e) {} }
+          return;
+        }
+        emailVal = v;
+        try { localStorage.setItem("biseoting_contact_email", emailVal); } catch (e) {}
+        if (id) {
+          const rec = decisionRecordOf(id);
+          const at = (rec && rec.at) || new Date().toISOString();
+          try {
+            localStorage.setItem(decisionKey(id), JSON.stringify({ decision: "accepted", at: at, contact_email: emailVal }));
+          } catch (e) {}
+          writeRecentDecision({ id: id, member_key: c ? (c.member_key || "") : "", handle: c ? c.handle : "", decision: "accepted", at: at, contact_email: emailVal });
+        } else if (recent) {
+          writeRecentDecision({ ...recent, contact_email: emailVal });
+        }
+      }
+      relayDecisionDelivered();
     }
 
     /* 전달 링크를 누른 즉시 시트만 내린다 — 결정은 그대로 저장된 채 남고,
@@ -4984,6 +5117,7 @@
       if (repCard) repCard.classList.toggle("is-founding", founding);
       document.getElementById("rep-meta1").textContent = c.meta1 || "";
       document.getElementById("rep-meta2").textContent = c.meta2 || "";
+      applyPlatformBadge("rep-platform", c);
       document.getElementById("rep-score").textContent = scoreTextOf(c);
       document.getElementById("rep-tags").innerHTML = (Array.isArray(c.tags) ? c.tags : [])
         .map(t => `<span class="tag">${esc(t)}</span>`).join("");
@@ -5048,6 +5182,7 @@
             ${letter}
             <div class="pipe-title">${esc(c.handle)} (${esc(scoreLineOf(c))})</div>
             <div class="pipe-desc">${esc(c.meta2)}</div>
+            ${platformBadgeText(c) ? `<div class="pipe-desc" style="color:#8a6d3b;font-weight:600;">${esc(platformBadgeText(c))}</div>` : ""}
           </div>
           <div class="pipe-right">
             <span class="step-badge" style="${st.highlight ? "background:var(--accent-soft); color:var(--accent-text);" : ""}">${esc(st.label)}</span>
@@ -5264,6 +5399,7 @@
         : `${c.handle || "후보"} · ${statusLabelOf(c)}`;
       document.getElementById("md-meta1").textContent = c.meta1 || "";
       document.getElementById("md-meta2").textContent = c.meta2 || "";
+      applyPlatformBadge("md-platform", c);
       document.getElementById("md-tags").innerHTML = (Array.isArray(c.tags) ? c.tags : [])
         .map(t => `<span class="tag">${esc(t)}</span>`).join("");
       document.getElementById("md-summary").innerHTML = summaryListHtmlFor(c);
@@ -5370,18 +5506,73 @@
       };
     }
 
+    // ─── v1.7.0 — 상대 AI 비서 표시(피클 상대는 표시 없음, 외부 상대는 쉬운 말 배지) ───
+    const PLATFORM_LABELS = { pickle: "피클", keyring: "키링", muse: "뮤즈", claude_duet: "클로드 Duet", instinct: "인스팅트", grok: "그록 봇" };
+    function platformOfCandidate(c) {
+      const p = c && c.platform ? String(c.platform).trim().toLowerCase() : "pickle";
+      return p || "pickle";
+    }
+    function platformBadgeText(c) {
+      const p = platformOfCandidate(c);
+      if (p === "pickle") return "";
+      const label = (c && c.platform_label) ? String(c.platform_label) : (PLATFORM_LABELS[p] || p);
+      return "다른 AI 비서를 쓰는 분 · " + label;
+    }
+    function applyPlatformBadge(elId, c) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const text = platformBadgeText(c);
+      el.textContent = text;
+      el.style.display = text ? "block" : "none";
+      el.style.color = "#8a6d3b";
+      el.style.fontWeight = "600";
+    }
+
     // ─── 🃏 내 비서가 본 내 연애 프로필 카드 ─────────────────────
     const CARD_REGION_LABEL = {
-      서울_강남권: "서울 강남권",
-      서울_강북권: "서울 강북권",
-      경기_남부: "경기 남부",
-      경기_북부: "경기 북부",
-      인천: "인천",
-      부산: "부산",
-      대구: "대구",
-      대전: "대전",
-      광주: "광주",
-      기타: "기타 지역"
+      "kr-seoul-gangnam": "서울 강남권",
+      "kr-seoul-gangbuk": "서울 강북권",
+      "kr-gyeonggi-south": "경기 남부",
+      "kr-gyeonggi-north": "경기 북부",
+      "kr-seoul": "서울",
+      "kr-gyeonggi": "경기",
+      "kr-incheon": "인천",
+      "kr-busan": "부산",
+      "kr-daegu": "대구",
+      "kr-daejeon": "대전",
+      "kr-gwangju": "광주",
+      "kr-ulsan": "울산",
+      "kr-suwon": "수원",
+      "kr-seongnam": "성남",
+      "kr-goyang": "고양",
+      "kr-yongin": "용인",
+      "kr-jeju": "제주",
+      "kr-other": "한국 그 밖",
+      "jp-tokyo": "도쿄", "jp-osaka": "오사카", "jp-kyoto": "교토", "jp-fukuoka": "후쿠오카", "jp-sapporo": "삿포로",
+      "cn-beijing": "베이징", "cn-shanghai": "상하이", "tw-taipei": "타이베이", "hk-hong-kong": "홍콩",
+      "sg-singapore": "싱가포르", "th-bangkok": "방콕", "vn-ho-chi-minh": "호찌민", "ph-manila": "마닐라",
+      "us-new-york": "뉴욕", "us-los-angeles": "로스앤젤레스", "us-san-francisco": "샌프란시스코", "us-seattle": "시애틀",
+      "ca-toronto": "토론토", "ca-vancouver": "밴쿠버",
+      "gb-london": "런던", "fr-paris": "파리", "de-berlin": "베를린", "es-madrid": "마드리드", "au-sydney": "시드니", "au-melbourne": "멜버른",
+      // 구 한국 권역(하위 호환)
+      서울_강남권: "서울 강남권", 서울_강북권: "서울 강북권", 경기_남부: "경기 남부", 경기_북부: "경기 북부",
+      인천: "인천", 부산: "부산", 대구: "대구", 대전: "대전", 광주: "광주", 기타: "한국 그 밖"
+    };
+    function regionLabelOf(value) {
+      const v = String(value || "").trim();
+      if (!v) return "";
+      if (CARD_REGION_LABEL[v]) return CARD_REGION_LABEL[v];
+      const lower = v.toLowerCase();
+      if (CARD_REGION_LABEL[lower]) return CARD_REGION_LABEL[lower];
+      if (lower.indexOf("-") >= 0) {
+        const slug = lower.slice(lower.indexOf("-") + 1);
+        return slug.replace(/-/g, " ").replace(/\b[a-z]/g, (m) => m.toUpperCase());
+      }
+      return v;
+    }
+    const LEGACY_REGION_CODE = {
+      서울_강남권: "kr-seoul-gangnam", 서울_강북권: "kr-seoul-gangbuk", 경기_남부: "kr-gyeonggi-south", 경기_북부: "kr-gyeonggi-north",
+      인천: "kr-incheon", 부산: "kr-busan", 대구: "kr-daegu", 대전: "kr-daejeon", 광주: "kr-gwangju", 기타: "kr-other"
     };
     const CARD_HOBBY_PHRASE = {
       카페_산책: "카페 산책",
@@ -5595,7 +5786,7 @@
 
     function getCardContent() {
       const p = getFormProfile();
-      const region = CARD_REGION_LABEL[p.basic.region] || String(p.basic.region || "").replace(/_/g, " ");
+      const region = regionLabelOf(p.basic.region);
       const review = (MY_AI.ai_review || "").trim() || defaultAiReview(p);
       const savedTags = normalizeCardTags(MY_AI.ai_tags);
       const tags = savedTags.length ? savedTags : defaultAiTags(p);
@@ -6009,7 +6200,7 @@
             if (p.basic.birth_year) document.getElementById("f-birth").value = p.basic.birth_year;
             if (p.basic.height_cm) document.getElementById("f-height").value = p.basic.height_cm;
             if (p.basic.weight_kg) document.getElementById("f-weight").value = p.basic.weight_kg;
-            if (p.basic.region) document.getElementById("f-region").value = p.basic.region;
+            if (p.basic.region) document.getElementById("f-region").value = LEGACY_REGION_CODE[p.basic.region] || p.basic.region;
             if (p.basic.job_category) document.getElementById("f-job").value = p.basic.job_category;
           }
           if (p.lifestyle) {
@@ -6041,7 +6232,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.6.3";
+    const APP_SKILL_VERSION = "1.7.0";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);

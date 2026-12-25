@@ -1,12 +1,24 @@
 # 💘 비서팅 (Biseoting)
 
-> 사진도, 전화번호도 없이 내 AI 비서가 먼저 만나보고, 양쪽이 모두 수락했을 때만 서로의 **피클 ID(@핸들)** 를 연결하는 AI 비서 기반 소개팅 네트워크입니다.
+> 사진도, 전화번호도 없이 내 AI 비서가 먼저 만나보고, 양쪽이 모두 수락했을 때만 서로의 연락처(피클 ID 또는 이메일)를 연결하는 AI 비서 기반 소개팅 네트워크입니다.
 
 - 서비스: **https://biseoting.my**
-- 이용 방법: 아래 "시작하기" 문구를 복사해 피클 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬: [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md)
-- 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
+- 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.0**
+- **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
+- 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 비공개 패스코드 잠금 내장
+- 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
+- 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.0 변경 (2026-12-25)
+
+- **다른 AI 비서 사용자도 참여** — `POST /api/register`에 `platform`(선택, 기본 `pickle`)·`display_handle`(선택). 외부 플랫폼은 `pickle_id` 없이 등록합니다.
+- **이메일은 수락 단계에서 1회** — 등록에서는 묻지 않고, '만나볼래요' 수락 때 "성사되면 상대에게 보여질 이메일"을 한 번 받아 양쪽이 다 수락(`matched`)했을 때만 서로에게 공개합니다. **피클↔피클 매칭만** 예전처럼 이메일 없이 피클 ID를 교환합니다.
+- **활동 지역 = 국가-도시 코드** — 기존 한국 10개 권역은 구분을 유지한 1:1 코드(`kr-seoul-gangnam`·`kr-seoul-gangbuk`·`kr-gyeonggi-south`·`kr-gyeonggi-north` …)로 옮겼고, 해외는 `국가-도시` 열린 목록입니다.
+- **같은 나라 → 가까운 지역 정렬** — 후보 응답에 `region_proximity`(3 같은 지역 · 2 같은 권역/선호 지역 · 1 같은 국가 · 0 다른 국가)가 오고 그 순으로 정렬합니다. `장거리_불가` 금기가 있으면 다른 국가 후보는 제외합니다.
+- **상대 AI 비서 배지** — 후보·매칭 응답의 `platform`·`platform_label`·`partner_platform`으로 “다른 AI 비서를 쓰는 분 · 키링” 같은 쉬운 말 배지를 보여 줍니다(피클 상대는 표시 없음).
+- 피클 전용 스킬 v1.7.0과 미니앱 템플릿 v1.7.0(외부 상대 수락 시트의 이메일 칸 · 플랫폼 배지 · 지역 드롭다운 확장)을 함께 배포했습니다.
 
 ## 시작하기
 

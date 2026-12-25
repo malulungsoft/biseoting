@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "BiseotingProfile",
-  "description": "비서팅(Biseoting) 익명 프로필 스키마 v1.1.0 — 비서팅 중계 서버에 최소 보관되는 성향 프로필(사진·실명·연락처 없음, 종교·건강 등 민감정보 없음). v1.5.0부터는 서버(POST /api/register·PATCH /api/profile)가 이 본문을 검증·보관한다. 프로필은 1턴 등록 뒤 2턴에서 부분(PATCH)으로 채울 수 있으므로 섹션은 모두 선택이며, 각 섹션 안의 필수 항목만 강제한다.",
+  "description": "비서팅(Biseoting) 익명 프로필 스키마 v1.2.0 — 비서팅 중계 서버에 최소 보관되는 성향 프로필(사진·실명·연락처 없음, 종교·건강 등 민감정보 없음). v1.7.0부터 지역은 국가-도시 코드(kr-seoul, kr-seoul-gangnam, jp-tokyo …)이며, 구 한국 enum 값도 서버가 코드로 정규화해 받는다. 이메일은 프로필 JSON 밖(수락 단계 1회 저장·양쪽 수락 때만 공개)에 둔다.",
   "type": "object",
   "required": [
     "schema_version"
@@ -11,7 +11,7 @@
     "schema_version": {
       "type": "string",
       "pattern": "^1\\.[0-9]+\\.[0-9]+$",
-      "description": "v1.1.0. 서버는 1.x.x 형식을 모두 받아들인다(기존 1.0.0 프로필 호환)."
+      "description": "v1.2.0. 서버는 1.x.x 형식을 모두 받아들인다(기존 1.0.0·1.1.0 프로필 호환)."
     },
     "handle": {
       "type": "string",
@@ -20,25 +20,61 @@
     },
     "basic": {
       "type": "object",
-      "required": ["gender", "birth_year", "height_cm", "region", "job_category"],
+      "required": [
+        "gender",
+        "birth_year",
+        "height_cm",
+        "region",
+        "job_category"
+      ],
       "additionalProperties": false,
       "properties": {
-        "gender": { "type": "string", "enum": ["M", "F"] },
-        "birth_year": { "type": "integer", "minimum": 1940, "maximum": 2007, "description": "만 19세 이상. 경계 연도(올해 만 19세)는 서버가 등록 시 생년월일로 확인한다." },
-        "height_cm": { "type": "integer", "minimum": 130, "maximum": 220 },
+        "gender": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F"
+          ]
+        },
+        "birth_year": {
+          "type": "integer",
+          "minimum": 1940,
+          "maximum": 2007,
+          "description": "만 19세 이상. 경계 연도(올해 만 19세)는 서버가 등록 시 생년월일로 확인한다."
+        },
+        "height_cm": {
+          "type": "integer",
+          "minimum": 130,
+          "maximum": 220
+        },
         "weight_kg": {
-          "type": ["integer", "null"],
+          "type": [
+            "integer",
+            "null"
+          ],
           "minimum": 30,
           "maximum": 180,
           "description": "선택 항목 — 생략하거나 null 이면 후보 카드에 '비공개'로 표시"
         },
         "region": {
           "type": "string",
-          "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
+          "pattern": "^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+          "maxLength": 40,
+          "description": "국가(ISO 3166-1 alpha-2 소문자)-도시 슬러그 지역 코드. 예: kr-seoul, kr-seoul-gangnam, kr-busan, jp-tokyo. 목록 schemas/region.codes.json(열린 목록 — 목록 밖 도시도 같은 형식이면 통과, 예: kr-chuncheon). 기존 한국 enum(서울_강남권 등)도 서버가 1:1 코드로 정규화한다."
         },
         "job_category": {
           "type": "string",
-          "enum": ["IT_기획_PM", "IT_개발", "IT_디자인", "전문직", "대기업_사무", "스타트업_사업", "공공_연구", "자영업_프리랜서", "기타"]
+          "enum": [
+            "IT_기획_PM",
+            "IT_개발",
+            "IT_디자인",
+            "전문직",
+            "대기업_사무",
+            "스타트업_사업",
+            "공공_연구",
+            "자영업_프리랜서",
+            "기타"
+          ]
         },
         "mbti": {
           "type": "string",
@@ -48,56 +84,127 @@
     },
     "lifestyle": {
       "type": "object",
-      "required": ["smoking", "drinking", "weekend_style"],
+      "required": [
+        "smoking",
+        "drinking",
+        "weekend_style"
+      ],
       "additionalProperties": false,
       "properties": {
-        "smoking": { "type": "string", "enum": ["비흡연", "전자담배", "흡연"] },
-        "drinking": { "type": "string", "enum": ["비음주", "가끔(월1~2회)", "주1~2회", "주3회이상"] },
-
+        "smoking": {
+          "type": "string",
+          "enum": [
+            "비흡연",
+            "전자담배",
+            "흡연"
+          ]
+        },
+        "drinking": {
+          "type": "string",
+          "enum": [
+            "비음주",
+            "가끔(월1~2회)",
+            "주1~2회",
+            "주3회이상"
+          ]
+        },
         "weekend_style": {
           "type": "array",
           "minItems": 1,
           "maxItems": 3,
           "items": {
             "type": "string",
-            "enum": ["카페_산책", "운동_액티비티", "전시_공연", "맛집_요리", "집콕_독서_게임", "여행_드라이브", "사이드프로젝트"]
+            "enum": [
+              "카페_산책",
+              "운동_액티비티",
+              "전시_공연",
+              "맛집_요리",
+              "집콕_독서_게임",
+              "여행_드라이브",
+              "사이드프로젝트"
+            ]
           }
         },
         "weekend_energy": {
           "type": "string",
-          "enum": ["바깥_데이트_선호", "하루는_집_충전", "유연하게_조율"],
+          "enum": [
+            "바깥_데이트_선호",
+            "하루는_집_충전",
+            "유연하게_조율"
+          ],
           "description": "선택 항목 — 주말 에너지·약속 스타일. 비워 두거나 생략해도 된다."
         },
         "sleep_rhythm": {
           "type": "string",
-          "enum": ["아침형_일찍취침", "올빼미형_늦게취침", "유동적"],
+          "enum": [
+            "아침형_일찍취침",
+            "올빼미형_늦게취침",
+            "유동적"
+          ],
           "description": "선택 항목 — 수면 리듬."
         },
         "pet_stance": {
           "type": "string",
-          "enum": ["반려동물_키움", "좋아함_선호", "반려동물_비선호", "상관없음"],
+          "enum": [
+            "반려동물_키움",
+            "좋아함_선호",
+            "반려동물_비선호",
+            "상관없음"
+          ],
           "description": "선택 항목 — 반려동물에 대한 선호. 알레르기 등 건강정보는 받지 않습니다."
         }
       }
     },
     "dating_values": {
       "type": "object",
-      "required": ["contact_frequency", "meeting_goal", "conflict_style", "intro_tags"],
+      "required": [
+        "contact_frequency",
+        "meeting_goal",
+        "conflict_style",
+        "intro_tags"
+      ],
       "additionalProperties": false,
       "properties": {
-        "contact_frequency": { "type": "string", "enum": ["수시로_연락", "하루_몇번_여유롭게", "만날때_집중"] },
-        "meeting_goal": { "type": "string", "enum": ["가볍게_알아가기", "진지한_연애"] },
-        "conflict_style": { "type": "string", "enum": ["바로_대화", "잠시_생각후_대화", "유연하게_조율"] },
+        "contact_frequency": {
+          "type": "string",
+          "enum": [
+            "수시로_연락",
+            "하루_몇번_여유롭게",
+            "만날때_집중"
+          ]
+        },
+        "meeting_goal": {
+          "type": "string",
+          "enum": [
+            "가볍게_알아가기",
+            "진지한_연애"
+          ]
+        },
+        "conflict_style": {
+          "type": "string",
+          "enum": [
+            "바로_대화",
+            "잠시_생각후_대화",
+            "유연하게_조율"
+          ]
+        },
         "spending_style": {
           "type": "string",
-          "enum": ["기념일_집중형", "소소하게_자주형", "상황맞춰_유연형"],
+          "enum": [
+            "기념일_집중형",
+            "소소하게_자주형",
+            "상황맞춰_유연형"
+          ],
           "description": "선택 항목 — 소비·데이트 비용 감각."
         },
         "intro_tags": {
           "type": "array",
           "minItems": 2,
           "maxItems": 5,
-          "items": { "type": "string", "maxLength": 20 }
+          "items": {
+            "type": "string",
+            "maxLength": 20
+          }
         },
         "one_line_bio": {
           "type": "string",
@@ -108,17 +215,38 @@
     },
     "preferences": {
       "type": "object",
-      "required": ["target_gender", "age_range", "dealbreakers"],
+      "required": [
+        "target_gender",
+        "age_range",
+        "dealbreakers"
+      ],
       "additionalProperties": false,
       "properties": {
-        "target_gender": { "type": "string", "enum": ["M", "F"] },
+        "target_gender": {
+          "type": "string",
+          "enum": [
+            "M",
+            "F"
+          ]
+        },
         "age_range": {
           "type": "object",
-          "required": ["min_birth_year", "max_birth_year"],
+          "required": [
+            "min_birth_year",
+            "max_birth_year"
+          ],
           "additionalProperties": false,
           "properties": {
-            "min_birth_year": { "type": "integer", "minimum": 1940, "maximum": 2006 },
-            "max_birth_year": { "type": "integer", "minimum": 1940, "maximum": 2006 }
+            "min_birth_year": {
+              "type": "integer",
+              "minimum": 1940,
+              "maximum": 2006
+            },
+            "max_birth_year": {
+              "type": "integer",
+              "minimum": 1940,
+              "maximum": 2006
+            }
           }
         },
         "preferred_regions": {
@@ -126,27 +254,41 @@
           "maxItems": 5,
           "items": {
             "type": "string",
-            "enum": ["서울_강남권", "서울_강북권", "경기_남부", "경기_북부", "인천", "부산", "대구", "대전", "광주", "기타"]
-          }
+            "pattern": "^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+            "maxLength": 40
+          },
+          "description": "선호 지역 코드(최대 5개). 같은 나라→가까운 지역 정렬과 매칭에 쓰인다."
         },
         "dealbreakers": {
           "type": "array",
           "maxItems": 5,
           "items": {
             "type": "string",
-            "enum": ["흡연_불가", "과음_불가", "장거리_불가", "연락두절_불가"]
-          }
+            "enum": [
+              "흡연_불가",
+              "과음_불가",
+              "장거리_불가",
+              "연락두절_불가"
+            ]
+          },
+          "description": "장거리_불가가 있으면 다른 국가 후보는 후보 조회에서 제외된다."
         }
       }
     },
     "security": {
       "type": "object",
-      "description": "선택 섹션 — 저장 위치·교환 방식 표시용. 서버가 강제하지 않는다.",
+      "description": "선택 섹션 — 저장 위치·교환 방식 표시용. 외부 플랫폼 사용자는 생략해도 된다.",
       "additionalProperties": false,
       "properties": {
         "verification_tier": {
           "type": "string",
-          "enum": ["none", "github", "github_only", "phone_verified", "work_or_peer_verified"]
+          "enum": [
+            "none",
+            "github",
+            "github_only",
+            "phone_verified",
+            "work_or_peer_verified"
+          ]
         },
         "relay_agent_id": {
           "type": "string",
@@ -156,12 +298,15 @@
         "pii_stored": {
           "type": "boolean",
           "const": false,
-          "description": "사진·실명·전화번호·피클 ID는 중계 서버에 저장하지 않음 (v1.5.0 이름. 예전 pii_stored_in_github 도 서버가 받아들임)"
+          "description": "사진·실명·전화번호는 중계 서버에 저장하지 않는다. 이메일은 프로필 JSON 밖, 수락 시 1회 저장·성사 시에만 공개."
         },
         "contact_exchange_mode": {
           "type": "string",
-          "const": "pickle_id_only_on_mutual_accept",
-          "description": "양쪽 수락 시에만 중계 서버가 서로의 피클 ID(@핸들)를 공개"
+          "enum": [
+            "pickle_id_only_on_mutual_accept",
+            "email_on_mutual_accept"
+          ],
+          "description": "v1.7.0 — 양쪽 수락 시에만 연락처 공개. 피클↔피클 매칭은 pickle_id_only_on_mutual_accept(이메일 없이 피클 ID), 그 외 매칭은 email_on_mutual_accept(수락 단계에서 이메일 1회 · 양쪽 수락 때만 상호 공개)."
         }
       }
     }

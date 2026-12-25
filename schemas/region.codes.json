@@ -1,0 +1,880 @@
+{
+  "version": "1.1.0",
+  "status": "v1.7.0 반영 (2026-12-25) — 기존 10개 한국 권역을 1:1 코드로 보존",
+  "description": "비서팅 글로벌 지역 코드 목록 — 국가는 ISO 3166-1 alpha-2, 도시는 소문자 영문 슬러그. 합친 코드는 '국가소문자-도시' (예: kr-seoul-gangnam, jp-tokyo). 목록에 없는 도시도 같은 형식이면 서버가 받아들인다(예: kr-chuncheon, jp-naha). 화면에는 label_ko(예: 서울 강남권)를 보여 준다. 기존 한국 10개 권역(서울_강남권·서울_강북권·경기_남부·경기_북부·인천·부산·대구·대전·광주·기타)은 합치지 않고 1:1 코드로 옮겼다.",
+  "code_format": "^[a-z]{2}-[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "country_format": "^[A-Z]{2}$",
+  "city_format": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+  "max_code_length": 40,
+  "open_list_note": "목록은 추천·한글 라벨용이다. 새 도시를 쓰려면 country 소문자 + '-' + 도시 영문 슬러그로 코드를 만들어 보내면 서버가 형식만 검사해 받는다(서버 배포 불필요).",
+  "countries": [
+    {
+      "code": "KR",
+      "name_ko": "한국",
+      "name_en": "South Korea"
+    },
+    {
+      "code": "JP",
+      "name_ko": "일본",
+      "name_en": "Japan"
+    },
+    {
+      "code": "CN",
+      "name_ko": "중국",
+      "name_en": "China"
+    },
+    {
+      "code": "TW",
+      "name_ko": "대만",
+      "name_en": "Taiwan"
+    },
+    {
+      "code": "HK",
+      "name_ko": "홍콩",
+      "name_en": "Hong Kong"
+    },
+    {
+      "code": "SG",
+      "name_ko": "싱가포르",
+      "name_en": "Singapore"
+    },
+    {
+      "code": "TH",
+      "name_ko": "태국",
+      "name_en": "Thailand"
+    },
+    {
+      "code": "VN",
+      "name_ko": "베트남",
+      "name_en": "Vietnam"
+    },
+    {
+      "code": "MY",
+      "name_ko": "말레이시아",
+      "name_en": "Malaysia"
+    },
+    {
+      "code": "PH",
+      "name_ko": "필리핀",
+      "name_en": "Philippines"
+    },
+    {
+      "code": "ID",
+      "name_ko": "인도네시아",
+      "name_en": "Indonesia"
+    },
+    {
+      "code": "IN",
+      "name_ko": "인도",
+      "name_en": "India"
+    },
+    {
+      "code": "AE",
+      "name_ko": "아랍에미리트",
+      "name_en": "United Arab Emirates"
+    },
+    {
+      "code": "IL",
+      "name_ko": "이스라엘",
+      "name_en": "Israel"
+    },
+    {
+      "code": "US",
+      "name_ko": "미국",
+      "name_en": "United States"
+    },
+    {
+      "code": "CA",
+      "name_ko": "캐나다",
+      "name_en": "Canada"
+    },
+    {
+      "code": "GB",
+      "name_ko": "영국",
+      "name_en": "United Kingdom"
+    },
+    {
+      "code": "FR",
+      "name_ko": "프랑스",
+      "name_en": "France"
+    },
+    {
+      "code": "DE",
+      "name_ko": "독일",
+      "name_en": "Germany"
+    },
+    {
+      "code": "ES",
+      "name_ko": "스페인",
+      "name_en": "Spain"
+    },
+    {
+      "code": "NL",
+      "name_ko": "네덜란드",
+      "name_en": "Netherlands"
+    },
+    {
+      "code": "IT",
+      "name_ko": "이탈리아",
+      "name_en": "Italy"
+    },
+    {
+      "code": "AU",
+      "name_ko": "호주",
+      "name_en": "Australia"
+    }
+  ],
+  "cities": [
+    {
+      "code": "kr-seoul-gangnam",
+      "country": "KR",
+      "city": "seoul-gangnam",
+      "label_ko": "서울 강남권",
+      "label_en": "Seoul (Gangnam)",
+      "kind": "area",
+      "aliases": [
+        "서울_강남권",
+        "서울_강남",
+        "서울 강남권",
+        "강남",
+        "강남권",
+        "역삼",
+        "삼성",
+        "청담",
+        "서초",
+        "잠실",
+        "송파",
+        "강동"
+      ]
+    },
+    {
+      "code": "kr-seoul-gangbuk",
+      "country": "KR",
+      "city": "seoul-gangbuk",
+      "label_ko": "서울 강북권",
+      "label_en": "Seoul (Gangbuk)",
+      "kind": "area",
+      "aliases": [
+        "서울_강북권",
+        "서울_강북",
+        "서울 강북권",
+        "강북",
+        "강북권",
+        "홍대",
+        "마포",
+        "신촌",
+        "종로",
+        "용산",
+        "노원",
+        "성북",
+        "은평",
+        "강서"
+      ]
+    },
+    {
+      "code": "kr-seoul",
+      "country": "KR",
+      "city": "seoul",
+      "label_ko": "서울",
+      "label_en": "Seoul",
+      "kind": "city",
+      "aliases": [
+        "서울",
+        "서울시"
+      ]
+    },
+    {
+      "code": "kr-gyeonggi-south",
+      "country": "KR",
+      "city": "gyeonggi-south",
+      "label_ko": "경기 남부",
+      "label_en": "Gyeonggi (South)",
+      "kind": "area",
+      "aliases": [
+        "경기_남부",
+        "경기_남",
+        "경기 남부"
+      ]
+    },
+    {
+      "code": "kr-gyeonggi-north",
+      "country": "KR",
+      "city": "gyeonggi-north",
+      "label_ko": "경기 북부",
+      "label_en": "Gyeonggi (North)",
+      "kind": "area",
+      "aliases": [
+        "경기_북부",
+        "경기_북",
+        "경기 북부"
+      ]
+    },
+    {
+      "code": "kr-gyeonggi",
+      "country": "KR",
+      "city": "gyeonggi",
+      "label_ko": "경기",
+      "label_en": "Gyeonggi",
+      "kind": "area",
+      "aliases": [
+        "경기",
+        "경기도"
+      ]
+    },
+    {
+      "code": "kr-incheon",
+      "country": "KR",
+      "city": "incheon",
+      "label_ko": "인천",
+      "label_en": "Incheon",
+      "kind": "city",
+      "aliases": [
+        "인천",
+        "인천광역시",
+        "송도",
+        "부평",
+        "계양",
+        "검단"
+      ]
+    },
+    {
+      "code": "kr-busan",
+      "country": "KR",
+      "city": "busan",
+      "label_ko": "부산",
+      "label_en": "Busan",
+      "kind": "city",
+      "aliases": [
+        "부산",
+        "부산광역시"
+      ]
+    },
+    {
+      "code": "kr-daegu",
+      "country": "KR",
+      "city": "daegu",
+      "label_ko": "대구",
+      "label_en": "Daegu",
+      "kind": "city",
+      "aliases": [
+        "대구",
+        "대구광역시"
+      ]
+    },
+    {
+      "code": "kr-daejeon",
+      "country": "KR",
+      "city": "daejeon",
+      "label_ko": "대전",
+      "label_en": "Daejeon",
+      "kind": "city",
+      "aliases": [
+        "대전",
+        "대전광역시"
+      ]
+    },
+    {
+      "code": "kr-gwangju",
+      "country": "KR",
+      "city": "gwangju",
+      "label_ko": "광주",
+      "label_en": "Gwangju",
+      "kind": "city",
+      "aliases": [
+        "광주",
+        "광주광역시"
+      ]
+    },
+    {
+      "code": "kr-ulsan",
+      "country": "KR",
+      "city": "ulsan",
+      "label_ko": "울산",
+      "label_en": "Ulsan",
+      "kind": "city",
+      "aliases": [
+        "울산"
+      ]
+    },
+    {
+      "code": "kr-suwon",
+      "country": "KR",
+      "city": "suwon",
+      "label_ko": "수원",
+      "label_en": "Suwon",
+      "kind": "city",
+      "aliases": [
+        "수원",
+        "광교"
+      ]
+    },
+    {
+      "code": "kr-seongnam",
+      "country": "KR",
+      "city": "seongnam",
+      "label_ko": "성남",
+      "label_en": "Seongnam",
+      "kind": "city",
+      "aliases": [
+        "성남",
+        "판교",
+        "분당"
+      ]
+    },
+    {
+      "code": "kr-goyang",
+      "country": "KR",
+      "city": "goyang",
+      "label_ko": "고양",
+      "label_en": "Goyang",
+      "kind": "city",
+      "aliases": [
+        "고양",
+        "일산"
+      ]
+    },
+    {
+      "code": "kr-yongin",
+      "country": "KR",
+      "city": "yongin",
+      "label_ko": "용인",
+      "label_en": "Yongin",
+      "kind": "city",
+      "aliases": [
+        "용인"
+      ]
+    },
+    {
+      "code": "kr-jeju",
+      "country": "KR",
+      "city": "jeju",
+      "label_ko": "제주",
+      "label_en": "Jeju",
+      "kind": "city",
+      "aliases": [
+        "제주",
+        "제주도",
+        "제주시",
+        "서귀포"
+      ]
+    },
+    {
+      "code": "kr-other",
+      "country": "KR",
+      "city": "other",
+      "label_ko": "한국 그 밖",
+      "label_en": "Elsewhere in Korea",
+      "kind": "area",
+      "aliases": [
+        "기타",
+        "그 밖",
+        "한국 기타"
+      ]
+    },
+    {
+      "code": "jp-tokyo",
+      "country": "JP",
+      "city": "tokyo",
+      "label_ko": "도쿄",
+      "label_en": "Tokyo",
+      "kind": "city",
+      "aliases": [
+        "도쿄",
+        "동경"
+      ]
+    },
+    {
+      "code": "jp-osaka",
+      "country": "JP",
+      "city": "osaka",
+      "label_ko": "오사카",
+      "label_en": "Osaka",
+      "kind": "city",
+      "aliases": [
+        "오사카"
+      ]
+    },
+    {
+      "code": "jp-yokohama",
+      "country": "JP",
+      "city": "yokohama",
+      "label_ko": "요코하마",
+      "label_en": "Yokohama",
+      "kind": "city",
+      "aliases": [
+        "요코하마"
+      ]
+    },
+    {
+      "code": "jp-nagoya",
+      "country": "JP",
+      "city": "nagoya",
+      "label_ko": "나고야",
+      "label_en": "Nagoya",
+      "kind": "city",
+      "aliases": [
+        "나고야"
+      ]
+    },
+    {
+      "code": "jp-kyoto",
+      "country": "JP",
+      "city": "kyoto",
+      "label_ko": "교토",
+      "label_en": "Kyoto",
+      "kind": "city",
+      "aliases": [
+        "교토"
+      ]
+    },
+    {
+      "code": "jp-fukuoka",
+      "country": "JP",
+      "city": "fukuoka",
+      "label_ko": "후쿠오카",
+      "label_en": "Fukuoka",
+      "kind": "city",
+      "aliases": [
+        "후쿠오카"
+      ]
+    },
+    {
+      "code": "jp-sapporo",
+      "country": "JP",
+      "city": "sapporo",
+      "label_ko": "삿포로",
+      "label_en": "Sapporo",
+      "kind": "city",
+      "aliases": [
+        "삿포로"
+      ]
+    },
+    {
+      "code": "jp-kobe",
+      "country": "JP",
+      "city": "kobe",
+      "label_ko": "고베",
+      "label_en": "Kobe",
+      "kind": "city",
+      "aliases": [
+        "고베"
+      ]
+    },
+    {
+      "code": "cn-beijing",
+      "country": "CN",
+      "city": "beijing",
+      "label_ko": "베이징",
+      "label_en": "Beijing",
+      "kind": "city",
+      "aliases": [
+        "베이징",
+        "북경"
+      ]
+    },
+    {
+      "code": "cn-shanghai",
+      "country": "CN",
+      "city": "shanghai",
+      "label_ko": "상하이",
+      "label_en": "Shanghai",
+      "kind": "city",
+      "aliases": [
+        "상하이",
+        "상해"
+      ]
+    },
+    {
+      "code": "cn-shenzhen",
+      "country": "CN",
+      "city": "shenzhen",
+      "label_ko": "선전",
+      "label_en": "Shenzhen",
+      "kind": "city",
+      "aliases": [
+        "선전",
+        "심천"
+      ]
+    },
+    {
+      "code": "tw-taipei",
+      "country": "TW",
+      "city": "taipei",
+      "label_ko": "타이베이",
+      "label_en": "Taipei",
+      "kind": "city",
+      "aliases": [
+        "타이베이",
+        "대만 타이베이"
+      ]
+    },
+    {
+      "code": "hk-hong-kong",
+      "country": "HK",
+      "city": "hong-kong",
+      "label_ko": "홍콩",
+      "label_en": "Hong Kong",
+      "kind": "city",
+      "aliases": [
+        "홍콩"
+      ]
+    },
+    {
+      "code": "sg-singapore",
+      "country": "SG",
+      "city": "singapore",
+      "label_ko": "싱가포르",
+      "label_en": "Singapore",
+      "kind": "city",
+      "aliases": [
+        "싱가포르"
+      ]
+    },
+    {
+      "code": "th-bangkok",
+      "country": "TH",
+      "city": "bangkok",
+      "label_ko": "방콕",
+      "label_en": "Bangkok",
+      "kind": "city",
+      "aliases": [
+        "방콕"
+      ]
+    },
+    {
+      "code": "vn-ho-chi-minh",
+      "country": "VN",
+      "city": "ho-chi-minh",
+      "label_ko": "호찌민",
+      "label_en": "Ho Chi Minh City",
+      "kind": "city",
+      "aliases": [
+        "호찌민",
+        "호치민",
+        "사이공"
+      ]
+    },
+    {
+      "code": "my-kuala-lumpur",
+      "country": "MY",
+      "city": "kuala-lumpur",
+      "label_ko": "쿠알라룸푸르",
+      "label_en": "Kuala Lumpur",
+      "kind": "city",
+      "aliases": [
+        "쿠알라룸푸르",
+        "KL"
+      ]
+    },
+    {
+      "code": "ph-manila",
+      "country": "PH",
+      "city": "manila",
+      "label_ko": "마닐라",
+      "label_en": "Manila",
+      "kind": "city",
+      "aliases": [
+        "마닐라"
+      ]
+    },
+    {
+      "code": "id-jakarta",
+      "country": "ID",
+      "city": "jakarta",
+      "label_ko": "자카르타",
+      "label_en": "Jakarta",
+      "kind": "city",
+      "aliases": [
+        "자카르타"
+      ]
+    },
+    {
+      "code": "in-mumbai",
+      "country": "IN",
+      "city": "mumbai",
+      "label_ko": "뭄바이",
+      "label_en": "Mumbai",
+      "kind": "city",
+      "aliases": [
+        "뭄바이"
+      ]
+    },
+    {
+      "code": "ae-dubai",
+      "country": "AE",
+      "city": "dubai",
+      "label_ko": "두바이",
+      "label_en": "Dubai",
+      "kind": "city",
+      "aliases": [
+        "두바이"
+      ]
+    },
+    {
+      "code": "il-tel-aviv",
+      "country": "IL",
+      "city": "tel-aviv",
+      "label_ko": "텔아비브",
+      "label_en": "Tel Aviv",
+      "kind": "city",
+      "aliases": [
+        "텔아비브"
+      ]
+    },
+    {
+      "code": "us-new-york",
+      "country": "US",
+      "city": "new-york",
+      "label_ko": "뉴욕",
+      "label_en": "New York",
+      "kind": "city",
+      "aliases": [
+        "뉴욕",
+        "뉴저지",
+        "NYC"
+      ]
+    },
+    {
+      "code": "us-los-angeles",
+      "country": "US",
+      "city": "los-angeles",
+      "label_ko": "로스앤젤레스",
+      "label_en": "Los Angeles",
+      "kind": "city",
+      "aliases": [
+        "로스앤젤레스",
+        "LA",
+        "엘에이"
+      ]
+    },
+    {
+      "code": "us-san-francisco",
+      "country": "US",
+      "city": "san-francisco",
+      "label_ko": "샌프란시스코",
+      "label_en": "San Francisco",
+      "kind": "city",
+      "aliases": [
+        "샌프란시스코",
+        "샌프란시스코 베이",
+        "실리콘밸리"
+      ]
+    },
+    {
+      "code": "us-seattle",
+      "country": "US",
+      "city": "seattle",
+      "label_ko": "시애틀",
+      "label_en": "Seattle",
+      "kind": "city",
+      "aliases": [
+        "시애틀"
+      ]
+    },
+    {
+      "code": "us-chicago",
+      "country": "US",
+      "city": "chicago",
+      "label_ko": "시카고",
+      "label_en": "Chicago",
+      "kind": "city",
+      "aliases": [
+        "시카고"
+      ]
+    },
+    {
+      "code": "us-boston",
+      "country": "US",
+      "city": "boston",
+      "label_ko": "보스턴",
+      "label_en": "Boston",
+      "kind": "city",
+      "aliases": [
+        "보스턴"
+      ]
+    },
+    {
+      "code": "us-austin",
+      "country": "US",
+      "city": "austin",
+      "label_ko": "오스틴",
+      "label_en": "Austin",
+      "kind": "city",
+      "aliases": [
+        "오스틴"
+      ]
+    },
+    {
+      "code": "us-washington",
+      "country": "US",
+      "city": "washington",
+      "label_ko": "워싱턴 D.C.",
+      "label_en": "Washington, D.C.",
+      "kind": "city",
+      "aliases": [
+        "워싱턴",
+        "워싱턴 dc",
+        "워싱턴 D.C."
+      ]
+    },
+    {
+      "code": "ca-toronto",
+      "country": "CA",
+      "city": "toronto",
+      "label_ko": "토론토",
+      "label_en": "Toronto",
+      "kind": "city",
+      "aliases": [
+        "토론토"
+      ]
+    },
+    {
+      "code": "ca-vancouver",
+      "country": "CA",
+      "city": "vancouver",
+      "label_ko": "밴쿠버",
+      "label_en": "Vancouver",
+      "kind": "city",
+      "aliases": [
+        "밴쿠버"
+      ]
+    },
+    {
+      "code": "gb-london",
+      "country": "GB",
+      "city": "london",
+      "label_ko": "런던",
+      "label_en": "London",
+      "kind": "city",
+      "aliases": [
+        "런던"
+      ]
+    },
+    {
+      "code": "fr-paris",
+      "country": "FR",
+      "city": "paris",
+      "label_ko": "파리",
+      "label_en": "Paris",
+      "kind": "city",
+      "aliases": [
+        "파리"
+      ]
+    },
+    {
+      "code": "de-berlin",
+      "country": "DE",
+      "city": "berlin",
+      "label_ko": "베를린",
+      "label_en": "Berlin",
+      "kind": "city",
+      "aliases": [
+        "베를린"
+      ]
+    },
+    {
+      "code": "de-munich",
+      "country": "DE",
+      "city": "munich",
+      "label_ko": "뮌헨",
+      "label_en": "Munich",
+      "kind": "city",
+      "aliases": [
+        "뮌헨",
+        "뮌헨"
+      ]
+    },
+    {
+      "code": "es-madrid",
+      "country": "ES",
+      "city": "madrid",
+      "label_ko": "마드리드",
+      "label_en": "Madrid",
+      "kind": "city",
+      "aliases": [
+        "마드리드"
+      ]
+    },
+    {
+      "code": "es-barcelona",
+      "country": "ES",
+      "city": "barcelona",
+      "label_ko": "바르셀로나",
+      "label_en": "Barcelona",
+      "kind": "city",
+      "aliases": [
+        "바르셀로나"
+      ]
+    },
+    {
+      "code": "nl-amsterdam",
+      "country": "NL",
+      "city": "amsterdam",
+      "label_ko": "암스테르담",
+      "label_en": "Amsterdam",
+      "kind": "city",
+      "aliases": [
+        "암스테르담"
+      ]
+    },
+    {
+      "code": "it-milan",
+      "country": "IT",
+      "city": "milan",
+      "label_ko": "밀라노",
+      "label_en": "Milan",
+      "kind": "city",
+      "aliases": [
+        "밀라노"
+      ]
+    },
+    {
+      "code": "au-sydney",
+      "country": "AU",
+      "city": "sydney",
+      "label_ko": "시드니",
+      "label_en": "Sydney",
+      "kind": "city",
+      "aliases": [
+        "시드니"
+      ]
+    },
+    {
+      "code": "au-melbourne",
+      "country": "AU",
+      "city": "melbourne",
+      "label_ko": "멜버른",
+      "label_en": "Melbourne",
+      "kind": "city",
+      "aliases": [
+        "멜버른"
+      ]
+    }
+  ],
+  "legacy_map": {
+    "서울_강남권": "kr-seoul-gangnam",
+    "서울_강북권": "kr-seoul-gangbuk",
+    "경기_남부": "kr-gyeonggi-south",
+    "경기_북부": "kr-gyeonggi-north",
+    "인천": "kr-incheon",
+    "부산": "kr-busan",
+    "대구": "kr-daegu",
+    "대전": "kr-daejeon",
+    "광주": "kr-gwangju",
+    "기타": "kr-other"
+  },
+  "legacy_aliases": {
+    "서울_강남": "kr-seoul-gangnam",
+    "서울_강북": "kr-seoul-gangbuk",
+    "서울": "kr-seoul",
+    "서울시": "kr-seoul",
+    "경기_남": "kr-gyeonggi-south",
+    "경기_북": "kr-gyeonggi-north",
+    "인천광역시": "kr-incheon",
+    "부산광역시": "kr-busan",
+    "대구광역시": "kr-daegu",
+    "대전광역시": "kr-daejeon",
+    "광주광역시": "kr-gwangju"
+  },
+  "legacy_notes": "기존 10개 한국 권역 enum(서울_강남권 등)은 구분을 유지한 채 1:1 코드로 옮긴다(서울_강남권→kr-seoul-gangnam, 서울_강북권→kr-seoul-gangbuk, 경기_남부→kr-gyeonggi-south, 경기_북부→kr-gyeonggi-north). 시·구 구분이 있던 기존 사용자의 데이터·매칭이 사라지지 않게 하기 위함이다. 새 참여자는 '서울'(kr-seoul)·'경기'(kr-gyeonggi) 같은 넓은 도시 코드나 구체적인 도시(수원·성남·고양 등)를 고를 수 있다."
+}

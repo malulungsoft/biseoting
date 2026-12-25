@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<!-- ↑ 이 페이지는 주인만 보는 비공개 라운지다. 공개 검색에 잡히지 않게 noindex. 어떤 호스팅이든 공개 목록·갤러리에는 올리지 않는다. -->
+<title>내 비서팅 라운지</title>
+<style>
+  :root{
+    --paper:#F7F3EC; --card:#FFFDF9; --ink:#2B2622; --muted:#7A6F64; --line:#E6DCCB;
+    --gold:#B08D57; --crimson:#8C2D3D; --crimson-soft:#F3E4E2; --green:#3E7A5C; --green-soft:#E6F0EA;
+    --radius:20px; --shadow:0 10px 30px rgba(60,42,20,.08);
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    background:var(--paper); color:var(--ink);
+    font-family:"Pretendard","Apple SD Gothic Neo","Noto Sans KR",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+    min-height:100vh; padding:18px 14px 48px;
+  }
+  .wrap{max-width:480px;margin:0 auto}
+  [hidden]{display:none !important}
+  button{font:inherit;cursor:pointer}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px}
+  .eyebrow{font-size:11.5px;letter-spacing:.08em;color:var(--gold);font-weight:700;text-transform:uppercase}
+
+  /* ── 잠금 화면 ─────────────────────────────────────── */
+  .lock-card{max-width:420px;margin:8vh auto 0;background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px 24px;box-shadow:var(--shadow)}
+  .lock-card h1{font-size:21px;margin:10px 0 6px;letter-spacing:-.01em}
+  .lock-card p{color:var(--muted);font-size:14px;margin:0 0 16px}
+  .field{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:#fff;font:inherit;font-size:16px;color:var(--ink)}
+  .field:focus{outline:2px solid var(--gold);outline-offset:1px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;padding:12px 18px;font-weight:700;font-size:14.5px;line-height:1}
+  .btn-primary{background:var(--crimson);color:#fff}
+  .btn-dark{background:var(--ink);color:#fff}
+  .btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+  .btn-soft{background:var(--crimson-soft);color:var(--crimson)}
+  .btn-block{width:100%}
+  .btn:disabled{opacity:.5;cursor:default}
+  .err{color:var(--crimson);font-size:13px;min-height:18px;margin-top:10px}
+
+  /* ── 헤더 ─────────────────────────────────────────── */
+  header.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
+  .brand .dot{width:10px;height:10px;border-radius:50%;background:var(--crimson);display:inline-block}
+  .chip{font-size:12px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 10px;color:var(--muted);white-space:nowrap}
+  .chip.ok{color:var(--green);border-color:#BFD8C9;background:var(--green-soft)}
+  .private-note{display:flex;gap:8px;align-items:flex-start;background:#fff;border:1px solid var(--line);border-radius:16px;padding:11px 13px;font-size:13px;color:var(--muted);margin-bottom:14px}
+  .private-note strong{color:var(--ink)}
+
+  /* ── 탭 ───────────────────────────────────────────── */
+  .tabs{display:flex;gap:6px;background:#EFE7DA;border-radius:999px;padding:4px;margin-bottom:16px}
+  .tab{flex:1;border:0;background:transparent;border-radius:999px;padding:9px 6px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .tab[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(60,42,20,.08)}
+
+  /* ── 안내 카드 ─────────────────────────────────────── */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .card h2{font-size:16.5px;margin:10px 0 6px;letter-spacing:-.01em}
+  .card p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+  .steps{list-style:none;margin:10px 0 4px;padding:0;display:grid;gap:8px}
+  .steps li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink)}
+  .steps .n{flex:none;width:22px;height:22px;border-radius:50%;background:var(--ink);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .emailbox{margin-top:12px;padding:11px 13px;border-radius:14px;background:#FBF6EC;border:1px solid #EADFC8;font-size:13px;color:#5E5347}
+  .emailbox strong{color:var(--ink)}
+
+  /* ── 후보 카드 ─────────────────────────────────────── */
+  .cand{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:14px}
+  .cand-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+  .cand-name{font-weight:800;font-size:16px;letter-spacing:-.01em}
+  .cand-meta{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .badge{flex:none;font-size:11.5px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap;background:#EFE7DA;color:#5E5347}
+  .badge.wait{background:var(--green-soft);color:var(--green)}
+  .badge.matched{background:#F7EBD3;color:#7A5A22}
+  .badge.done{background:#EFE7DA;color:var(--muted)}
+  .score-row{display:flex;align-items:center;gap:12px;margin:12px 0 8px}
+  .score-ring{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;background:conic-gradient(var(--crimson) calc(var(--p)*1%), #EDE4D4 0);position:relative}
+  .score-ring::before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--card)}
+  .score-ring span{position:relative}
+  .score-ring.pending{background:#EDE4D4}
+  .score-ring.pending span{font-size:11px;color:var(--muted);font-weight:700}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+  .tag{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:#5E5347;background:#fff}
+  .summary{margin:8px 0;font-size:13.5px;line-height:1.6}
+  .summary div{margin-bottom:3px}
+  details.chat{margin:8px 0 4px}
+  details.chat summary{font-size:13px;font-weight:700;color:var(--crimson);cursor:pointer}
+  .bubble{margin:8px 0;padding:10px 12px;border-radius:14px;font-size:13px;max-width:92%}
+  .bubble.mine{background:#F1ECE3;margin-left:auto;border-bottom-right-radius:4px}
+  .bubble.theirs{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .bubble .who{display:block;font-size:11px;color:var(--muted);font-weight:700;margin-bottom:3px}
+  .actions{display:flex;gap:8px;margin-top:12px}
+  .actions .btn{flex:1}
+  .decided-note{margin-top:12px;font-size:13px;border-radius:14px;padding:11px 13px;background:#FBF6EC;border:1px solid #EADFC8;color:#5E5347}
+  .decided-note.ok{background:var(--green-soft);border-color:#BFD8C9;color:var(--green)}
+  .empty{text-align:center;padding:30px 16px;color:var(--muted);font-size:14px}
+
+  /* ── 성사 보관함 ───────────────────────────────────── */
+  .contact-box{margin-top:10px;padding:13px;border-radius:14px;background:var(--green-soft);border:1px solid #BFD8C9}
+  .contact-box .label{font-size:12px;color:var(--green);font-weight:700}
+  .contact-box .value{font-size:16px;font-weight:800;word-break:break-all;margin:4px 0 10px}
+  .vault-note{font-size:12.5px;color:var(--muted);margin-top:10px}
+
+  /* ── 내 프로필 ─────────────────────────────────────── */
+  .kv{display:grid;grid-template-columns:86px 1fr;gap:6px 10px;font-size:13.5px;margin-top:10px}
+  .kv dt{color:var(--muted)}
+  .kv dd{margin:0}
+
+  /* ── 모달 / 시트 ───────────────────────────────────── */
+  .overlay{position:fixed;inset:0;background:rgba(30,22,14,.45);display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:50}
+  .sheet{width:100%;max-width:480px;background:var(--card);border-radius:24px 24px 0 0;padding:22px 18px 26px;max-height:92vh;overflow:auto}
+  @media (min-width:520px){ .overlay{align-items:center;padding:20px} .sheet{border-radius:24px} }
+  .sheet h3{font-size:17.5px;margin:0 0 6px;letter-spacing:-.01em}
+  .sheet p{font-size:13.5px;color:var(--muted);margin:0 0 12px}
+  .sheet .row{display:flex;gap:8px;margin-top:14px}
+  .sheet .row .btn{flex:1}
+  #email-cancel{flex:0.8;white-space:nowrap}
+  #email-confirm{flex:1.6;font-size:14px;white-space:nowrap}
+  .sheet label{display:block;font-size:12.5px;font-weight:700;margin-bottom:6px}
+  textarea.copybox{width:100%;min-height:74px;border-radius:14px;border:1px solid var(--line);padding:11px 12px;font:inherit;font-size:13.5px;resize:none;background:#fff;color:var(--ink)}
+
+  /* ── 토스트 ───────────────────────────────────────── */
+  #toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:10px 16px;border-radius:999px;font-size:13px;opacity:0;transition:.2s;z-index:80;pointer-events:none;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+  #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  footer.foot{text-align:center;font-size:11.5px;color:var(--muted);margin-top:22px}
+</style>
+</head>
+<body>
+<noscript>
+  <div class="wrap"><div class="card" style="margin-top:40px">
+    <h2>이 페이지를 보려면 자바스크립트를 켜 주세요</h2>
+    <p>이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요. 브라우저에서 스크립트를 허용한 뒤 다시 열어 주세요.</p>
+  </div></div>
+</noscript>
+
+<!-- ════════════════════════════════════════════════════════════════
+     잠금 화면 — lockEnabled 가 true 이면 먼저 비밀번호(패스코드)를 묻는다.
+     ════════════════════════════════════════════════════════════════ -->
+<div class="wrap" id="lock-screen" hidden>
+  <div class="lock-card">
+    <div class="eyebrow">PRIVATE · 나만 보는 페이지</div>
+    <h1>🔒 내 AI 비서가 나만 보라고 만든 페이지예요</h1>
+    <p>비서가 알려준 <strong>비밀번호</strong>를 입력하면 열려요. 다른 사람은 이 화면까지만 볼 수 있어요.</p>
+    <label for="passcode" class="small" style="font-weight:700;display:block;margin-bottom:6px">비밀번호</label>
+    <input id="passcode" class="field" type="password" inputmode="text" autocomplete="off" placeholder="비서가 알려준 비밀번호">
+    <div class="err" id="lock-err" role="alert"></div>
+    <button class="btn btn-dark btn-block" id="unlock-btn" type="button" style="margin-top:6px">열기</button>
+    <p class="small" style="margin-top:16px">비밀번호를 잊었어요? 비서에게 <strong>“비서팅 라운지 비밀번호 다시 발급해줘”</strong>라고 말해 주세요. 새 비밀번호로 다시 열어 드려요.</p>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     앱 본문
+     ════════════════════════════════════════════════════════════════ -->
+<div class="wrap" id="app" hidden>
+  <header class="top">
+    <div class="brand"><span class="dot"></span> 내 비서팅 라운지</div>
+    <span class="chip" id="status-chip">불러오는 중</span>
+  </header>
+
+  <div class="private-note">
+    <span aria-hidden="true">🔒</span>
+    <div><strong>이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요.</strong> 공개 검색에 나오지 않아요. 다른 사람에게 링크나 화면을 보여 주지 마세요.</div>
+  </div>
+
+  <nav class="tabs" role="tablist" aria-label="라운지 메뉴">
+    <button class="tab" role="tab" id="tab-report" aria-selected="true" aria-controls="view-report" type="button">오늘의 리포트</button>
+    <button class="tab" role="tab" id="tab-vault" aria-selected="false" aria-controls="view-vault" type="button">성사 보관함</button>
+    <button class="tab" role="tab" id="tab-me" aria-selected="false" aria-controls="view-me" type="button">내 프로필</button>
+  </nav>
+
+  <!-- ── 오늘의 리포트 ───────────────────────────────── -->
+  <section id="view-report" role="tabpanel" aria-labelledby="tab-report">
+    <div class="card" id="howto-card">
+      <div class="eyebrow">비서팅은 이렇게 진행돼요</div>
+      <ol class="steps">
+        <li><span class="n">1</span><span>내 비서가 성향으로 맞는 후보를 찾아요.</span></li>
+        <li><span class="n">2</span><span>후보의 비서와 미리 대화해 케미 리포트를 만들어요.</span></li>
+        <li><span class="n">3</span><span>내가 <strong>만나볼래요</strong>를 누르고 상대도 누르면, 그때만 서로 연락처가 열려요.</span></li>
+      </ol>
+      <div class="emailbox">
+        <strong>이메일은 지금 받지 않아요.</strong> 마음에 드는 상대에게 <strong>만나볼래요</strong>를 누를 때 한 번 여쭤보고, <strong>양쪽이 다 수락했을 때만</strong> 서로에게 보여요. 그 전에는 누구도 볼 수 없어요.
+      </div>
+    </div>
+    <div id="cand-list"></div>
+  </section>
+
+  <!-- ── 성사 보관함 ─────────────────────────────────── -->
+  <section id="view-vault" role="tabpanel" aria-labelledby="tab-vault" hidden>
+    <div id="vault-list"></div>
+  </section>
+
+  <!-- ── 내 프로필 ───────────────────────────────────── -->
+  <section id="view-me" role="tabpanel" aria-labelledby="tab-me" hidden>
+    <div id="me-card"></div>
+  </section>
+
+  <footer class="foot">내 AI 비서가 만든 비공개 페이지 · 비서팅(biseoting.my)</footer>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     이메일 입력 시트 — '만나볼래요'를 누를 때 한 번만 묻는다.
+     ════════════════════════════════════════════════════════════════ -->
+<div class="overlay" id="email-modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="email-title">
+    <h3 id="email-title">만나볼래요를 누르기 전에 한 가지만 여쭤볼게요</h3>
+    <p id="email-platform-note" class="small" style="color:#8C2D3D" hidden></p>
+    <p><strong>성사되면 상대에게 보여질 이메일</strong>이에요. 지금은 아무에게도 보이지 않고, 상대도 ‘만나볼래요’를 눌러 <strong>양쪽이 다 수락했을 때만</strong> 서로에게 보여요.</p>
+    <label for="email-input">성사되면 상대에게 보여질 이메일</label>
+    <input id="email-input" class="field" type="email" inputmode="email" autocomplete="email" maxlength="254" placeholder="name@example.com">
+    <div class="err" id="email-err" role="alert"></div>
+    <p class="small" style="margin-top:2px">내 AI 비서가 확인하고 답장할 수 있는 주소로 적어 주세요. 이메일은 이 한 번만 여쭤봐요. 나중에 바꾸고 싶으면 다시 알려 주세요.</p>
+    <div class="row">
+      <button class="btn btn-ghost" id="email-cancel" type="button">취소</button>
+      <button class="btn btn-primary" id="email-confirm" type="button">저장하고 만나볼래요</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════
+     비서에게 전달 시트 — 같은 기기 백엔드(relayUrl)가 없으면 복사해서 채팅으로 보낸다.
+     ════════════════════════════════════════════════════════════════ -->
+<div class="overlay" id="relay-sheet" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="relay-title">
+    <h3 id="relay-title">비서에게 전달할 준비가 됐어요</h3>
+    <p id="relay-desc">아래 문장을 복사해서 비서 채팅에 붙여넣어 주세요. 비서가 확인하고 반영해 드려요.</p>
+    <textarea class="copybox" id="relay-text" readonly></textarea>
+    <div class="row">
+      <button class="btn btn-ghost" id="relay-close" type="button">닫기</button>
+      <button class="btn btn-primary" id="relay-copy" type="button">문장 복사</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════════════════════════
+   비서팅 크로스 에이전트 라운지 템플릿 (v1.7.0 · cross-1.0)
+   ─ 단일 HTML · 외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작
+   ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
+   ─ 🔴 agent_token(비밀 토큰)은 이 파일에 절대 넣지 않는다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ① 설정 — 이 값만 바꾸면 된다. */
+window.BISEOTING_CONFIG = {
+  ownerName: "",            // (선택) 화면에 보여 줄 이름. 비워 두면 안 보인다.
+  platform: "muse",         // 네가 돌아가는 환경 이름(소문자·숫자·-·_ 2~20자). 예: "keyring", "muse", "claude_duet", "instinct", "grok", "pickle"
+  // 데이터 출처:
+  //   "auto"     → useApi 가 true 면 GET api/load 를 먼저 시도(같은 주소 백엔드: 피클 app.py·키링·그록 봇 등) → 내장 데이터 → dashboard.json → localStorage
+  //   "embedded" → 이 파일의 BISEOTING_DATA 만
+  //   "api"      → 같은 주소의 api/load 만 (백엔드가 대시보드 JSON 을 저장해 두는 구조)
+  dataSource: "auto",
+  useApi: false,            // true 로 바꾸면 같은 주소의 GET api/load 를 시도한다(응답: {ok, my_profile, candidates, member_key, started, updated_at})
+  apiLoadPath: "api/load",
+  dashboardJsonPath: "dashboard.json", // 같은 폴더에 dashboard.json 을 두는 정적 호스팅용(선택)
+  // 결정 전달:
+  //   relayUrl: "" 이면 → 결정을 localStorage 에 남기고 '복사해서 비서에게 보내기' 시트를 띄운다(어느 채팅형 비서에서나 동작)
+  //   relayUrl: "api/decision" (같은 주소) 또는 전체 URL 이면 → POST {id, member_key, match_id, decision, contact_email} 를 보내고 성공 시 "전달됐어요"
+  relayUrl: "",
+  // 잠금(비공개 페이지): true 면 페이지를 열 때 비밀번호(패스코드)를 먼저 묻는다.
+  //   이때 BISEOTING_DATA 는 반드시 { locked:true, kdf:"PBKDF2-SHA256", iter, salt, iv, ct } 암호문이어야 한다(TEMPLATE_NOTES.md 참고).
+  lockEnabled: false
+};
+
+/* ② 데이터 — 에이전트가 갱신하는 대시보드 JSON. (모양은 TEMPLATE_NOTES.md의 '데이터 계약' 참고)
+   lockEnabled:true 이면 아래를 {locked:true, ...} 암호문으로 바꾼다. 평문+잠금 조합은 금지. */
+window.BISEOTING_DATA = {
+  started: true,
+  member_key: "mbr_0000000000000000000000000000demo",
+  updated_at: "2026-12-25T12:00:00+09:00",
+  my_profile: {
+    handle: "차분한고양이_7k2m",
+    ai_review: "조용한 카페와 전시회를 좋아하고, 연락은 여유롭게 자주 나누는 편이에요.",
+    ai_tags: ["#전시_공연", "#비흡연", "#진지한_연애"],
+    basic: { gender: "F", birth_year: 1992, height_cm: 164, region: "kr-seoul", job_category: "IT_디자인" },
+    lifestyle: { smoking: "비흡연", drinking: "가끔(월1~2회)", weekend_style: ["전시_공연", "카페_산책"] },
+    dating_values: { contact_frequency: "하루_몇번_여유롭게", meeting_goal: "진지한_연애", conflict_style: "잠시_생각후_대화" },
+    preferences: { target_gender: "M", age_range: { min_birth_year: 1985, max_birth_year: 1995 }, preferred_regions: ["kr-seoul", "kr-gyeonggi"], dealbreakers: ["흡연_불가"] }
+  },
+  candidates: [
+    {
+      id: "c_demo0001",
+      member_key: "mbr_1111111111111111111111111111demo",
+      handle: "느긋한수달_4x9p",
+      status: "pending_confirm",
+      statusLabel: "내 결정 차례",
+      date: "2026-12-24T20:10:00+09:00",
+      agent_color: "sky",
+      agent_consonant: "ㅅ",
+      meta1: "남성 · 89년생(만 37세) · 178cm · 비공개",
+      meta2: "서울 · IT 기획 PM",
+      platform: "keyring", platform_label: "키링",
+      score: 88,
+      tags: ["#주말엔_전시", "#비흡연", "#카페_산책"],
+      summary: ["✅ 주말 취향과 연락 스타일이 잘 맞아요.", "⚠️ 주말 에너지는 서로 조금 달라요."],
+      chat: [
+        { who: "mine", label: "내 비서", text: "주말엔 주로 어떻게 보내세요?" },
+        { who: "theirs", label: "상대 비서", text: "전시 보러 가거나 조용한 카페에서 책을 읽어요." }
+      ]
+    },
+    {
+      id: "c_demo0002",
+      member_key: "mbr_2222222222222222222222222222demo",
+      handle: "다정한펭귄_8q1z",
+      status: "matched",
+      statusLabel: "성사",
+      date: "2026-12-22T14:30:00+09:00",
+      agent_color: "rose",
+      agent_consonant: "ㅍ",
+      meta1: "남성 · 90년생(만 36세) · 181cm · 비공개",
+      meta2: "서울 · IT 개발",
+      platform: "pickle", platform_label: "피클",
+      score: 91,
+      tags: ["#맛집_요리", "#비흡연"],
+      summary: ["✅ 대화 호응도가 좋고 생활 리듬이 비슷해요."],
+      chat: [],
+      contact_email: "partner@example.com",
+      contact_pickle_id: null
+    }
+  ]
+};
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   아래부터는 수정 없이 그대로 쓴다.
+   ═══════════════════════════════════════════════════════════════════════════ */
+(function () {
+  "use strict";
+  var CFG = window.BISEOTING_CONFIG || {};
+  var RAW = window.BISEOTING_DATA || null;
+
+  var LS = {
+    data: "biseoting_lounge_data",
+    contactEmail: "biseoting_contact_email",
+    decisionPrefix: "biseoting_decision_",
+    decisionRecent: "biseoting_decision_recent"
+  };
+
+  var state = { dashboard: null, tab: "report", pendingAcceptId: null };
+
+  /* ── 지역 코드 → 사람 읽는 이름 (schemas/region.codes.json 초안과 같은 라벨) ── */
+  var REGION_LABELS = {
+    "kr-seoul-gangnam": "서울 강남권", "kr-seoul-gangbuk": "서울 강북권",
+    "kr-gyeonggi-south": "경기 남부", "kr-gyeonggi-north": "경기 북부",
+    "kr-seoul": "서울", "kr-busan": "부산", "kr-incheon": "인천", "kr-daegu": "대구", "kr-daejeon": "대전",
+    "kr-gwangju": "광주", "kr-ulsan": "울산", "kr-suwon": "수원", "kr-seongnam": "성남", "kr-goyang": "고양",
+    "kr-yongin": "용인", "kr-jeju": "제주", "kr-gyeonggi": "경기", "kr-other": "한국 그 밖",
+    "jp-tokyo": "도쿄", "jp-osaka": "오사카", "jp-yokohama": "요코하마", "jp-nagoya": "나고야", "jp-kyoto": "교토",
+    "jp-fukuoka": "후쿠오카", "jp-sapporo": "삿포로", "jp-kobe": "고베",
+    "cn-beijing": "베이징", "cn-shanghai": "상하이", "cn-shenzhen": "선전", "tw-taipei": "타이베이", "hk-hong-kong": "홍콩",
+    "sg-singapore": "싱가포르", "th-bangkok": "방콕", "vn-ho-chi-minh": "호찌민", "my-kuala-lumpur": "쿠알라룸푸르",
+    "ph-manila": "마닐라", "id-jakarta": "자카르타", "in-mumbai": "뭄바이", "ae-dubai": "두바이", "il-tel-aviv": "텔아비브",
+    "us-new-york": "뉴욕", "us-los-angeles": "로스앤젤레스", "us-san-francisco": "샌프란시스코", "us-seattle": "시애틀",
+    "us-chicago": "시카고", "us-boston": "보스턴", "us-austin": "오스틴", "us-washington": "워싱턴 D.C.",
+    "ca-toronto": "토론토", "ca-vancouver": "밴쿠버",
+    "gb-london": "런던", "fr-paris": "파리", "de-berlin": "베를린", "de-munich": "뮌헨", "es-madrid": "마드리드",
+    "es-barcelona": "바르셀로나", "nl-amsterdam": "암스테르담", "it-milan": "밀라노", "au-sydney": "시드니", "au-melbourne": "멜버른"
+  };
+  /* 예전 한국 권역 enum → 코드 (하위 호환 표시용) */
+  var LEGACY_REGION = {
+    "서울_강남권": "kr-seoul-gangnam", "서울_강북권": "kr-seoul-gangbuk", "경기_남부": "kr-gyeonggi-south", "경기_북부": "kr-gyeonggi-north",
+    "인천": "kr-incheon", "부산": "kr-busan", "대구": "kr-daegu", "대전": "kr-daejeon", "광주": "kr-gwangju", "기타": "kr-other"
+  };
+  /* v1.7.0 — 상대가 쓰는 AI 비서 표시(알려진 6곳 라벨, 모르는 슬러그는 그대로) */
+  var PLATFORM_LABELS = { pickle: "피클", keyring: "키링", muse: "뮤즈", claude_duet: "클로드 Duet", instinct: "인스팅트", grok: "그록 봇" };
+  function platformBadgeOf(c) {
+    var p = c && c.platform ? String(c.platform).trim().toLowerCase() : "";
+    if (!p) p = "pickle";
+    if (p === "pickle") return "";   /* 피클 상대는 표시 없음(기본) */
+    var label = c && c.platform_label ? String(c.platform_label) : (PLATFORM_LABELS[p] || p);
+    return '<div class="cand-badge" style="display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;background:#F3EADA;border:1px solid #E5D6BA;font-size:11.5px;color:#6B5B45">다른 AI 비서를 쓰는 분 · ' + esc(label) + '</div>';
+  }
+  function regionLabel(code) {
+    if (!code) return "";
+    var c = String(code).trim();
+    c = LEGACY_REGION[c] || c.toLowerCase();
+    if (REGION_LABELS[c]) return REGION_LABELS[c];
+    var slug = c.indexOf("-") >= 0 ? c.slice(c.indexOf("-") + 1) : c;
+    return slug.replace(/-/g, " ").replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); });
+  }
+
+  /* ── 작은 유틸 ─────────────────────────────────────── */
+  function $(id) { return document.getElementById(id); }
+  function esc(v) {
+    return String(v == null ? "" : v)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+  function toast(msg) {
+    var t = $("toast"); if (!t) return;
+    t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2200);
+  }
+  function storageGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function storageSet(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function storageRemove(k) { try { localStorage.removeItem(k); } catch (e) {} }
+
+  function b64ToBytes(b64) {
+    var bin = atob(String(b64 || "").replace(/\s+/g, ""));
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+    return out;
+  }
+
+  /* ── 잠금(패스코드) — PBKDF2-SHA256 + AES-GCM ─────── */
+  function decryptPayload(payload, passcode) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(passcode), "PBKDF2", false, ["deriveKey"])
+      .then(function (baseKey) {
+        return crypto.subtle.deriveKey(
+          { name: "PBKDF2", salt: b64ToBytes(payload.salt), iterations: Number(payload.iter) || 250000, hash: "SHA-256" },
+          baseKey, { name: "AES-GCM", length: 256 }, false, ["decrypt"]
+        );
+      })
+      .then(function (key) {
+        return crypto.subtle.decrypt({ name: "AES-GCM", iv: b64ToBytes(payload.iv) }, key, b64ToBytes(payload.ct));
+      })
+      .then(function (buf) {
+        return JSON.parse(new TextDecoder().decode(buf));
+      });
+  }
+
+  /* ── 데이터 불러오기 ───────────────────────────────── */
+  function fetchJson(url, timeoutMs) {
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = setTimeout(function () { if (!done) { done = true; resolve(null); } }, timeoutMs || 4000);
+      fetch(url, { cache: "no-store", credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (!done) { done = true; clearTimeout(timer); resolve(j); } })
+        .catch(function () { if (!done) { done = true; clearTimeout(timer); resolve(null); } });
+    });
+  }
+
+  function normalizeDashboard(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var out = {
+      started: raw.started !== false,
+      member_key: raw.member_key || "",
+      updated_at: raw.updated_at || "",
+      my_profile: raw.my_profile && typeof raw.my_profile === "object" ? raw.my_profile : null,
+      candidates: Array.isArray(raw.candidates) ? raw.candidates.filter(function (c) {
+        return c && typeof c === "object" && c.id && c.handle;
+      }) : []
+    };
+    return out;
+  }
+
+  function loadData() {
+    var source = CFG.dataSource || "auto";
+    var steps = [];
+    var fromApi = function () {
+      return fetchJson(CFG.apiLoadPath || "api/load", 4000).then(function (j) {
+        return j && j.ok !== false ? normalizeDashboard(j) : null;
+      });
+    };
+    var fromEmbedded = function () { return Promise.resolve(normalizeDashboard(RAW)); };
+    var fromJson = function () {
+      return fetchJson(CFG.dashboardJsonPath || "dashboard.json", 3000).then(normalizeDashboard);
+    };
+    var fromLocal = function () {
+      try { return Promise.resolve(normalizeDashboard(JSON.parse(storageGet(LS.data) || "null"))); }
+      catch (e) { return Promise.resolve(null); }
+    };
+    if (source === "api") steps = [fromApi];
+    else if (source === "embedded") steps = [fromEmbedded];
+    else if (source === "json") steps = [fromJson];
+    else { // auto — 순서대로 하나씩 시도하고, 찾으면 다음은 부르지 않는다
+      if (CFG.useApi) steps.push(fromApi);
+      if (RAW) steps.push(fromEmbedded);
+      steps.push(fromJson);
+      steps.push(fromLocal);
+    }
+    return steps.reduce(function (p, next) {
+      return p.then(function (found) { return found ? found : next(); });
+    }, Promise.resolve(null));
+  }
+
+  /* ── 결정 기록(localStorage) ─────────────────────────── */
+  function decisionKey(id) { return LS.decisionPrefix + id; }
+  function getDecision(id) {
+    try { return JSON.parse(storageGet(decisionKey(id)) || "null"); } catch (e) { return null; }
+  }
+  function saveDecision(rec) {
+    storageSet(decisionKey(rec.id), JSON.stringify(rec));
+    storageSet(LS.decisionRecent, JSON.stringify(rec));
+    if (rec.contact_email) storageSet(LS.contactEmail, rec.contact_email);
+  }
+  function markDecisionRelayed(id) {
+    var rec = getDecision(id);
+    if (!rec) return;
+    rec.relayed = true;
+    storageSet(decisionKey(id), JSON.stringify(rec));
+    var recent = (function () { try { return JSON.parse(storageGet(LS.decisionRecent) || "null"); } catch (e) { return null; } })();
+    if (recent && recent.id === id) { recent.relayed = true; storageSet(LS.decisionRecent, JSON.stringify(recent)); }
+  }
+
+  /* ── 비서에게 전달 ───────────────────────────────────── */
+  function relayTextOf(rec) {
+    var head = rec.decision === "accepted"
+      ? "비서팅에서 내가 고른 후보 수락 결정을 반영해줘."
+      : "비서팅에서 내가 고른 후보 패스 결정을 반영해줘.";
+    var lines = [head];
+    var meta = [];
+    if (rec.id) meta.push("후보 " + rec.id);
+    if (rec.match_id) meta.push("방 " + rec.match_id);
+    if (rec.decision === "accepted" && rec.contact_email) meta.push("이메일 " + rec.contact_email);
+    if (meta.length) lines.push("(" + meta.join(" · ") + ")");
+    return lines.join("\n");
+  }
+
+  function deliverDecision(rec) {
+    saveDecision(rec);
+    renderAll();
+    if (CFG.relayUrl) {
+      fetch(CFG.relayUrl, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({
+          id: rec.id, member_key: rec.member_key, match_id: rec.match_id,
+          decision: rec.decision, contact_email: rec.contact_email || null, at: rec.at
+        })
+      }).then(function (r) { return r.ok ? r.json().catch(function () { return { ok: true }; }) : null; })
+        .then(function (j) {
+          if (j && j.ok !== false) { markDecisionRelayed(rec.id); renderAll(); toast("비서에게 전달했어요"); }
+          else openRelaySheet(rec);
+        })
+        .catch(function () { openRelaySheet(rec); });
+      return;
+    }
+    openRelaySheet(rec);
+  }
+
+  function openRelaySheet(rec) {
+    $("relay-text").value = relayTextOf(rec);
+    $("relay-sheet").hidden = false;
+  }
+
+  /* ── 렌더 ─────────────────────────────────────────── */
+  function statusBadge(c) {
+    if (c.status === "matched") return '<span class="badge matched">성사</span>';
+    if (c.status === "passed") return '<span class="badge done">종료</span>';
+    if (c.status === "pending_confirm") {
+      var d = getDecision(c.id);
+      if (d) return '<span class="badge wait">' + (d.relayed ? "전달됨" : "전달 대기") + "</span>";
+      return '<span class="badge wait">' + esc(c.statusLabel || "내 결정 차례") + "</span>";
+    }
+    return '<span class="badge">' + esc(c.statusLabel || "대화 중") + "</span>";
+  }
+
+  function scoreHtml(score) {
+    if (typeof score === "number" && score >= 0 && score <= 100) {
+      return '<div class="score-ring" style="--p:' + Math.round(score) + '" title="케미 점수"><span>' + Math.round(score) + "</span></div>";
+    }
+    return '<div class="score-ring pending" title="아직 채점 전"><span>대기</span></div>';
+  }
+
+  function summaryHtml(summary) {
+    if (!summary) return "";
+    var lines = Array.isArray(summary) ? summary : String(summary).split(/\n+/).filter(Boolean);
+    if (!lines.length) return "";
+    return '<div class="summary">' + lines.map(function (l) { return "<div>" + esc(l) + "</div>"; }).join("") + "</div>";
+  }
+
+  function chatHtml(chat) {
+    if (!Array.isArray(chat) || chat.length === 0) return "";
+    var rows = chat.map(function (m) {
+      var who = m.who === "mine" ? "mine" : "theirs";
+      var label = m.label || (who === "mine" ? "내 비서" : "상대 비서");
+      return '<div class="bubble ' + who + '"><span class="who">' + esc(label) + "</span>" + esc(m.text || m.content || "") + "</div>";
+    }).join("");
+    return '<details class="chat"><summary>비서끼리 나눈 이야기 보기</summary>' + rows + "</details>";
+  }
+
+  function candidateCard(c) {
+    var tags = Array.isArray(c.tags) && c.tags.length
+      ? '<div class="tags">' + c.tags.slice(0, 5).map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>"
+      : "";
+    var d = getDecision(c.id);
+    var actions = "";
+    if (c.status === "pending_confirm") {
+      if (d) {
+        actions = '<div class="decided-note' + (d.relayed ? " ok" : "") + '">' +
+          (d.relayed
+            ? "비서에게 전달했어요. 이제 결과를 기다리면 돼요."
+            : (d.decision === "accepted" ? "‘만나볼래요’를 골랐어요. 아직 비서에게 전달되지 않았어요 — 아래 문장을 복사해 비서에게 보내 주세요." : "‘패스하기’를 골랐어요. 아직 비서에게 전달되지 않았어요 — 아래 문장을 복사해 비서에게 보내 주세요.")) +
+          ' <button class="btn btn-soft" type="button" style="padding:8px 12px;margin-top:8px" data-reopen="' + esc(c.id) + '">문장 다시 보기</button></div>';
+      } else {
+        actions = '<div class="actions">' +
+          '<button class="btn btn-ghost" type="button" data-pass="' + esc(c.id) + '">패스하기</button>' +
+          '<button class="btn btn-primary" type="button" data-accept="' + esc(c.id) + '">만나볼래요</button>' +
+          "</div>";
+      }
+    } else if (c.status === "agent_chatting") {
+      actions = '<div class="decided-note">비서들이 미리 이야기를 나누고 있어요. 리포트가 오면 이 자리에서 알려 드릴게요.</div>';
+    } else if (c.status === "passed") {
+      actions = '<div class="decided-note">이미 종료된 방이에요.</div>';
+    }
+    return '<article class="cand" data-id="' + esc(c.id) + '">' +
+      '<div class="cand-head"><div><div class="cand-name">' + esc(c.handle) + '</div>' +
+      '<div class="cand-meta">' + esc(c.meta1 || "") + "</div>" +
+      '<div class="cand-meta">' + esc(c.meta2 || "") + "</div>" + platformBadgeOf(c) + "</div>" + statusBadge(c) + "</div>" +
+      '<div class="score-row">' + scoreHtml(c.score) + '<div class="small muted">케미 점수</div></div>' +
+      tags + summaryHtml(c.summary) + chatHtml(c.chat) + actions +
+      "</article>";
+  }
+
+  function renderReport() {
+    var d = state.dashboard;
+    var list = $("cand-list");
+    $("howto-card").hidden = false;
+    if (!d || d.started === false) {
+      list.innerHTML = '<div class="card empty">아직 비서팅을 시작하지 않았어요.<br>비서에게 “비서팅 시작할래”라고 말하면 1분 안에 시작할 수 있어요.</div>';
+      return;
+    }
+    if (!d.candidates.length) {
+      list.innerHTML = '<div class="card empty">지금은 보여 드릴 후보가 없어요.<br>새 후보가 오면 비서가 알려 드릴게요.</div>';
+      return;
+    }
+    var open = d.candidates.filter(function (c) { return c.status !== "matched"; });
+    var passed = open.filter(function (c) { return c.status === "passed"; });
+    var live = open.filter(function (c) { return c.status !== "passed"; });
+    if (!live.length && passed.length) {
+      list.innerHTML = '<div class="card empty">지금은 보여 드릴 후보가 없어요.<br>새 후보가 오면 비서가 알려 드릴게요.</div>' + passed.map(candidateCard).join("");
+      return;
+    }
+    list.innerHTML = live.map(candidateCard).join("") + passed.map(candidateCard).join("");
+  }
+
+  function vaultCard(c) {
+    var contact = "";
+    if (c.contact_email) {
+      contact += '<div class="label">상대 이메일</div><div class="value">' + esc(c.contact_email) + "</div>" +
+        '<button class="btn btn-ghost" type="button" data-copy="' + esc(c.contact_email) + '" style="padding:9px 14px">이메일 복사</button>';
+    }
+    if (c.contact_pickle_id) {
+      contact += '<div class="label" style="margin-top:10px">상대 피클 아이디</div><div class="value">' + esc(c.contact_pickle_id) + "</div>" +
+        '<button class="btn btn-ghost" type="button" data-copy="' + esc(c.contact_pickle_id) + '" style="padding:9px 14px">피클 아이디 복사</button>';
+    }
+    if (!contact) contact = '<div class="small muted">상대 연락처를 비서가 확인 중이에요.</div>';
+    return '<article class="cand"><div class="cand-head"><div><div class="cand-name">' + esc(c.handle) + '</div>' +
+      '<div class="cand-meta">' + esc(c.meta1 || "") + "</div></div>" + statusBadge(c) + "</div>" +
+      summaryHtml(c.summary) +
+      '<div class="contact-box">' + contact + "</div>" +
+      '<div class="vault-note">연락은 두 분이 직접 이어 가세요. 비서가 대신 메일을 보내지는 않아요.</div>' +
+      "</article>";
+  }
+
+  function renderVault() {
+    var d = state.dashboard;
+    var list = $("vault-list");
+    if (!d || d.started === false) {
+      list.innerHTML = '<div class="card empty">성사되면 여기에 서로의 연락처가 보여요.</div>';
+      return;
+    }
+    var matched = d.candidates.filter(function (c) { return c.status === "matched"; });
+    if (!matched.length) {
+      list.innerHTML = '<div class="card empty">아직 성사된 인연이 없어요.<br>양쪽이 모두 ‘만나볼래요’를 누르면 여기에 연락처가 열려요.</div>';
+      return;
+    }
+    list.innerHTML = matched.map(vaultCard).join("");
+  }
+
+  function renderMe() {
+    var d = state.dashboard;
+    var box = $("me-card");
+    if (!d || !d.my_profile) {
+      box.innerHTML = '<div class="card empty">아직 내 익명 프로필이 없어요.<br>비서에게 “비서팅 프로필 알려줘”라고 말하면 여기에 보여요.</div>';
+      return;
+    }
+    var p = d.my_profile, b = p.basic || {}, l = p.lifestyle || {}, v = p.dating_values || {};
+    var tags = Array.isArray(p.ai_tags) && p.ai_tags.length
+      ? '<div class="tags">' + p.ai_tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
+    var rows = [];
+    if (b.gender) rows.push(["성별", b.gender === "F" ? "여성" : "남성"]);
+    if (b.birth_year) rows.push(["출생연도", b.birth_year + "년생"]);
+    if (b.height_cm) rows.push(["키", b.height_cm + "cm"]);
+    if (b.region) rows.push(["활동 지역", regionLabel(b.region)]);
+    if (b.job_category) rows.push(["직군", String(b.job_category).replace(/_/g, " ")]);
+    var prefs = (p.preferences && Array.isArray(p.preferences.preferred_regions)) ? p.preferences.preferred_regions : [];
+    if (prefs.length) rows.push(["선호 지역", prefs.map(regionLabel).join(", ")]);
+    if (l.smoking) rows.push(["흡연", l.smoking]);
+    if (l.drinking) rows.push(["음주", l.drinking]);
+    if (Array.isArray(l.weekend_style) && l.weekend_style.length) rows.push(["주말", l.weekend_style.join(", ").replace(/_/g, " ")]);
+    if (v.contact_frequency) rows.push(["연락", String(v.contact_frequency).replace(/_/g, " ")]);
+    if (v.meeting_goal) rows.push(["만남 목표", String(v.meeting_goal).replace(/_/g, " ")]);
+    if (v.conflict_style) rows.push(["갈등", String(v.conflict_style).replace(/_/g, " ")]);
+    box.innerHTML = '<div class="card"><div class="eyebrow">내 익명 프로필</div>' +
+      '<h2>' + esc(p.handle || "내 익명 프로필") + "</h2>" +
+      (p.ai_review ? '<p style="color:var(--ink);font-size:14px">“' + esc(p.ai_review) + "”</p>" : "") +
+      tags +
+      (rows.length ? '<dl class="kv">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "") +
+      '</div>' +
+      '<div class="card"><p style="margin:0" class="small">사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.<br><br>그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.</p></div>';
+  }
+
+  function renderAll() {
+    renderReport();
+    renderVault();
+    renderMe();
+    var chip = $("status-chip");
+    var d = state.dashboard;
+    if (d && d.started !== false) {
+      chip.textContent = "비서팅 참여 중 · 만 19세 이상";
+      chip.className = "chip ok";
+    } else {
+      chip.textContent = "아직 시작 전";
+      chip.className = "chip";
+    }
+    if (CFG.ownerName) document.title = CFG.ownerName + "님의 비서팅 라운지";
+  }
+
+  function switchTab(name) {
+    state.tab = name;
+    ["report", "vault", "me"].forEach(function (t) {
+      $("tab-" + t).setAttribute("aria-selected", t === name ? "true" : "false");
+      $("view-" + t).hidden = t !== name;
+    });
+  }
+
+  /* ── 결정 흐름 ─────────────────────────────────────── */
+  function candidateById(id) {
+    var d = state.dashboard; if (!d) return null;
+    for (var i = 0; i < d.candidates.length; i++) if (d.candidates[i].id === id) return d.candidates[i];
+    return null;
+  }
+
+  var EMAIL_RE = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
+
+  function openEmailModal(id) {
+    state.pendingAcceptId = id;
+    var c = candidateById(id);
+    var p = c && c.platform ? String(c.platform).toLowerCase() : "pickle";
+    var plat = c && c.platform_label ? String(c.platform_label) : (PLATFORM_LABELS[p] || p);
+    var titleEl = $("email-title");
+    if (titleEl) {
+      titleEl.textContent = p === "pickle"
+        ? "만나볼래요를 누르기 전에 한 가지만 여쭤볼게요"
+        : "상대가 다른 AI 비서(" + plat + ")를 써요 — 만나볼래요를 누르기 전에 한 가지만 여쭤볼게요";
+    }
+    var noteEl = $("email-platform-note");
+    if (noteEl) {
+      noteEl.textContent = p === "pickle" ? "" : "상대가 다른 AI 비서를 쓰고 있어요. 성사되면 이메일이 서로에게만 보여요.";
+      noteEl.hidden = p === "pickle";
+    }
+    var saved = storageGet(LS.contactEmail) || "";
+    $("email-input").value = saved;
+    $("email-err").textContent = "";
+    $("email-modal").hidden = false;
+    setTimeout(function () { try { $("email-input").focus(); } catch (e) {} }, 30);
+  }
+
+  function confirmAccept() {
+    var id = state.pendingAcceptId;
+    var c = candidateById(id);
+    if (!c) return;
+    var email = String($("email-input").value || "").trim();
+    if (email.length > 254 || !EMAIL_RE.test(email)) {
+      $("email-err").textContent = "이메일 주소를 다시 확인해 주세요. 예: name@example.com";
+      return;
+    }
+    $("email-modal").hidden = true;
+    deliverDecision({
+      id: c.id, member_key: c.member_key || "", match_id: c.match_id || c.id,
+      decision: "accepted", contact_email: email.toLowerCase(), at: new Date().toISOString(), relayed: false
+    });
+  }
+
+  function passCandidate(id) {
+    var c = candidateById(id);
+    if (!c) return;
+    deliverDecision({
+      id: c.id, member_key: c.member_key || "", match_id: c.match_id || c.id,
+      decision: "passed", contact_email: null, at: new Date().toISOString(), relayed: false
+    });
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  /* ── 이벤트 연결 ───────────────────────────────────── */
+  function bindEvents() {
+    $("tab-report").addEventListener("click", function () { switchTab("report"); });
+    $("tab-vault").addEventListener("click", function () { switchTab("vault"); });
+    $("tab-me").addEventListener("click", function () { switchTab("me"); });
+
+    $("cand-list").addEventListener("click", function (ev) {
+      var el = ev.target.closest ? ev.target.closest("[data-accept],[data-pass],[data-reopen]") : null;
+      if (!el) return;
+      if (el.hasAttribute("data-accept")) openEmailModal(el.getAttribute("data-accept"));
+      else if (el.hasAttribute("data-pass")) passCandidate(el.getAttribute("data-pass"));
+      else if (el.hasAttribute("data-reopen")) {
+        var rec = getDecision(el.getAttribute("data-reopen"));
+        if (rec) openRelaySheet(rec);
+      }
+    });
+
+    $("vault-list").addEventListener("click", function (ev) {
+      var el = ev.target.closest ? ev.target.closest("[data-copy]") : null;
+      if (!el) return;
+      copyText(el.getAttribute("data-copy")).then(function (ok) { toast(ok ? "복사했어요" : "복사가 안 됐어요. 길게 눌러 복사해 주세요"); });
+    });
+
+    $("email-cancel").addEventListener("click", function () { $("email-modal").hidden = true; });
+    $("email-confirm").addEventListener("click", confirmAccept);
+    $("email-input").addEventListener("keydown", function (ev) { if (ev.key === "Enter") confirmAccept(); });
+
+    $("relay-close").addEventListener("click", function () { $("relay-sheet").hidden = true; });
+    $("relay-copy").addEventListener("click", function () {
+      var text = $("relay-text").value;
+      copyText(text).then(function (ok) {
+        toast(ok ? "복사했어요. 비서 채팅에 붙여넣어 주세요" : "복사가 안 됐어요. 문장을 길게 눌러 복사해 주세요");
+      });
+    });
+
+    ["email-modal", "relay-sheet"].forEach(function (id) {
+      $(id).addEventListener("click", function (ev) { if (ev.target === $(id)) $(id).hidden = true; });
+    });
+  }
+
+  /* ── 시작 ─────────────────────────────────────────── */
+  function startApp(dashboard) {
+    state.dashboard = dashboard || normalizeDashboard({ started: false, candidates: [] }) || { started: false, candidates: [], my_profile: null, member_key: "" };
+    $("lock-screen").hidden = true;
+    $("app").hidden = false;
+    renderAll();
+  }
+
+  function hasLockedPayload() {
+    return !!(RAW && RAW.locked === true && RAW.ct && RAW.salt && RAW.iv);
+  }
+
+  function boot() {
+    bindEvents();
+    if (CFG.lockEnabled) {
+      $("lock-screen").hidden = false;
+      $("app").hidden = true;
+      var tryUnlock = function () {
+        var code = String($("passcode").value || "");
+        if (!code) { $("lock-err").textContent = "비밀번호를 입력해 주세요."; return; }
+        if (!hasLockedPayload()) { $("lock-err").textContent = "잠금 데이터가 준비되지 않았어요. 비서에게 페이지를 다시 만들어 달라고 말해 주세요."; return; }
+        if (!(window.crypto && crypto.subtle)) { $("lock-err").textContent = "이 브라우저에서는 잠금을 열 수 없어요. 비서에게 ‘비밀번호 없이 볼 수 있게’를 요청해 주세요."; return; }
+        $("unlock-btn").disabled = true;
+        decryptPayload(RAW, code).then(function (plain) {
+          $("unlock-btn").disabled = false;
+          $("passcode").value = "";
+          $("lock-err").textContent = "";
+          var d = normalizeDashboard(plain);
+          if (!d) throw new Error("empty");
+          state.dashboard = d;
+          $("lock-screen").hidden = true;
+          $("app").hidden = false;
+          renderAll();
+        }).catch(function () {
+          $("unlock-btn").disabled = false;
+          $("lock-err").textContent = "비밀번호가 맞지 않아요. 다시 확인해 주세요. 잊었다면 비서에게 “비서팅 라운지 비밀번호 다시 발급해줘”라고 말해 주세요.";
+        });
+      };
+      $("unlock-btn").addEventListener("click", tryUnlock);
+      $("passcode").addEventListener("keydown", function (ev) { if (ev.key === "Enter") tryUnlock(); });
+      return;
+    }
+    loadData().then(function (d) {
+      if (d && d.started !== false && !CFG.lockEnabled) {
+        // 평문 모드에서도 로컬 사본을 두어 다시 열 때 빠르게 보여 준다(잠금 페이지에는 평문을 저장하지 않는다).
+        storageSet(LS.data, JSON.stringify(d));
+      }
+      startApp(d);
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+</body>
+</html>
