@@ -3160,7 +3160,7 @@
           <h2>💘 성사된 인연 보관함</h2>
           <span id="archive-count"></span>
         </div>
-        <p class="archive-sub">성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.</p>
+        <p class="archive-sub">성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.</p>
         <div id="archive-list"></div>
         <div class="archive-empty" id="archive-empty" style="display:none;">아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.</div>
       </section>
@@ -3499,6 +3499,13 @@
               <div class="lifestyle-title">연애 생활습관 5가지 <span>선택 · 비워도 등록됩니다</span></div>
               <p class="lifestyle-desc">사귀고 나서 가장 많이 부딪히는 것들. 미리 알면 덜 부딪혀요.</p>
               <div class="form-row-2">
+            <div>
+              <label for="f-meeting-goal">만남 목표</label>
+              <select id="f-meeting-goal">
+                <option value="진지한_연애">진지한 연애</option>
+                <option value="가볍게_알아가기">가볍게 알아가기</option>
+              </select>
+            </div>
             <div>
               <label for="f-contact">① 연락 빈도 · 답장 텀</label>
               <select id="f-contact">
@@ -4466,6 +4473,19 @@
       return String(c.pickle_id || c.handle || "").trim();
     }
 
+    /* v1.7.0 — 수락 단계에서 받아 성사(matched) 때만 공개된 연락처(상대 이메일·피클 ID) */
+    function contactEmailOf(c) {
+      if (!c) return "";
+      return String(c.contact_email || c.partner_contact_email || "").trim();
+    }
+    function contactPickleIdOf(c) {
+      if (!c) return "";
+      const explicit = c.contact_pickle_id || c.partner_pickle_id || c.pickle_id || "";
+      if (String(explicit).trim()) return String(explicit).trim();
+      if (platformOfCandidate(c) === "pickle") return String(c.handle || "").trim();
+      return "";
+    }
+
     function copyTextFallback(text) {
       try {
         const ta = document.createElement("textarea");
@@ -4501,6 +4521,22 @@
         done();
         return;
       }
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).then(done, fail);
+          return;
+        }
+      } catch (e) {}
+      fail();
+    }
+
+    function copyContactEmail(idOrText) {
+      const hit = CANDIDATES.filter(function (x) { return x.id === idOrText; })[0];
+      const val = hit ? contactEmailOf(hit) : String(idOrText || "").trim();
+      if (!val) { showToast("아직 복사할 이메일이 없어요."); return; }
+      const done = function () { showToast("이메일(" + val + ")을 복사했어요!"); };
+      const fail = function () { showToast("복사가 막혀 있어요. " + val + " 를 길게 눌러 복사해 주세요."); };
+      if (copyTextFallback(val)) { done(); return; }
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(val).then(done, fail);
@@ -4776,14 +4812,21 @@
 
     function renderActionBlock(targetEl, c, onUpdate) {
       const cid = safeId(c.id);
-      // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 피클 ID 안내
+      // 성사 완료된 방은 종료·보관 상태 — 수락/패스 버튼 대신 상대 연락처(이메일·피클 ID) 안내
       if (isArchivedCandidate(c)) {
+        const pEmail = contactEmailOf(c);
+        const pPickle = contactPickleIdOf(c);
+        const parts = [];
+        if (pEmail) parts.push(`상대 이메일 <strong>${esc(pEmail)}</strong>`);
+        if (pPickle) parts.push(`피클 ID <strong>${esc(pPickle)}</strong>`);
+        const who = parts.length ? parts.join(" · ") : "상대 피클 ID <strong>" + esc(pickleIdOf(c)) + "</strong>";
+        const btns = [];
+        if (pEmail) btns.push(`<button type="button" class="copy-id-btn" onclick="copyContactEmail('${cid}')" aria-label="상대 이메일 복사">📋 이메일 복사</button>`);
+        if (pPickle) btns.push(`<button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>`);
         targetEl.innerHTML = `
           <div class="status-banner accepted matched-banner">
-            <span>💘 성사되어 보관 중인 인연이에요. 상대 피클 ID <strong>${esc(pickleIdOf(c))}</strong> 로 이어가 보세요.</span>
-            <span class="banner-btns">
-              <button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 복사</button>
-            </span>
+            <span>💘 성사되어 보관 중인 인연이에요. ${who} 로 이어가 보세요.</span>
+            <span class="banner-btns">${btns.join("")}</span>
           </div>`;
         return;
       }
@@ -5347,6 +5390,17 @@
       const cid = safeId(c.id);
       const summary = summaryListHtml(summaryItemsOf(c).slice(0, 2)) || ("<li>" + esc(SUMMARY_FALLBACK.matched) + "</li>");
       const open = openArchiveIds[cid] ? " open" : "";
+      const pEmail = contactEmailOf(c);
+      const pPickle = contactPickleIdOf(c);
+      const contactLine = pEmail
+        ? `<div class="archive-contact" style="font-size:13px;font-weight:700;margin:4px 0 6px;word-break:break-all;">상대 이메일 <span style="color:var(--accent-text, #8C2D3D);">${esc(pEmail)}</span></div>`
+        : "";
+      const emailBtn = pEmail
+        ? `<button type="button" class="copy-id-btn" onclick="copyContactEmail('${cid}')" aria-label="상대 이메일 복사">📋 이메일 복사</button>`
+        : "";
+      const pickleBtn = pPickle
+        ? `<button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>`
+        : "";
       return `
         <div class="archive-item${open}" data-archive-id="${escAttr(c.id)}">
           <button type="button" class="archive-row" onclick="toggleArchive('${cid}')" aria-expanded="${open ? "true" : "false"}">
@@ -5358,10 +5412,11 @@
             <span class="archive-score"><b>${score !== null ? score : "-"}</b><em>케미</em></span>
           </button>
           <div class="archive-body">
+            ${contactLine}
             <ul>${summary || "<li>사전 대화 요약이 저장되지 않았어요.</li>"}</ul>
             <div class="archive-actions">
               <button type="button" class="archive-more" onclick="openDetail('${cid}')">사전 대화 전체 보기 ›</button>
-              <button type="button" class="copy-id-btn" onclick="copyPickleId('${cid}')" aria-label="상대 피클 ID 복사">📋 피클 ID 복사</button>
+              ${emailBtn}${pickleBtn}
             </div>
           </div>
         </div>`;
@@ -5491,7 +5546,7 @@
         lifestyle: lifestyle,
         dating_values: {
           contact_frequency: document.getElementById("f-contact").value,
-          meeting_goal: "진지한_연애",
+          meeting_goal: document.getElementById("f-meeting-goal").value || "진지한_연애",
           conflict_style: conflictStyle,
           ...(spendingStyle ? { spending_style: spendingStyle } : {}),
           one_line_bio: document.getElementById("f-bio").value.replace(/[<>]/g, "").slice(0, 80)
@@ -5501,13 +5556,14 @@
           // relay_agent_id 는 선택 항목(등록 전 생략 가능) — POST /api/register 응답으로 발급된다.
           // 응답의 relay_agent_id(agt_...)를 받아 두었다면 그 값을 넣어도 된다.
           pii_stored: false,
-          contact_exchange_mode: "pickle_id_only_on_mutual_accept"
+          // v1.7.0 — 피클 사용자: 피클↔피클은 피클 ID만, 다른 AI 비서와 성사되면 서로의 이메일 주소를 교환한다
+          contact_exchange_mode: "pickle_id_or_email_on_mutual_accept"
         }
       };
     }
 
     // ─── v1.7.0 — 상대 AI 비서 표시(피클 상대는 표시 없음, 외부 상대는 쉬운 말 배지) ───
-    const PLATFORM_LABELS = { pickle: "피클", keyring: "키링", muse: "뮤즈", claude_duet: "클로드 Duet", instinct: "인스팅트", grok: "그록 봇" };
+    const PLATFORM_LABELS = { pickle: "피클", keyring: "키링", muse: "뮤즈", claude_duet: "클로드 Duet", instinct: "인스팅트", grok: "그록 봇", openai_dots: "OpenAI Dots" };
     function platformOfCandidate(c) {
       const p = c && c.platform ? String(c.platform).trim().toLowerCase() : "pickle";
       return p || "pickle";
@@ -6215,6 +6271,7 @@
               });
             }
           }
+          if (p.dating_values && p.dating_values.meeting_goal) document.getElementById("f-meeting-goal").value = p.dating_values.meeting_goal;
           if (p.dating_values && p.dating_values.contact_frequency) document.getElementById("f-contact").value = p.dating_values.contact_frequency;
           if (p.dating_values && p.dating_values.conflict_style) document.getElementById("f-conflict").value = p.dating_values.conflict_style;
           if (p.dating_values && p.dating_values.spending_style) document.getElementById("f-spending").value = p.dating_values.spending_style;
@@ -6228,7 +6285,7 @@
       syncCharWithHandle();
     }
 
-    ["f-handle", "f-gender", "f-birth", "f-height", "f-weight", "f-region", "f-job", "f-smoking", "f-drinking", "f-contact", "f-weekend-energy", "f-spending", "f-conflict", "f-sleep", "f-pet", "f-bio"].forEach(id => {
+    ["f-handle", "f-gender", "f-birth", "f-height", "f-weight", "f-region", "f-job", "f-smoking", "f-drinking", "f-meeting-goal", "f-contact", "f-weekend-energy", "f-spending", "f-conflict", "f-sleep", "f-pet", "f-bio"].forEach(id => {
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
