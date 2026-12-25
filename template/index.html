@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="ko" data-lang="ko" data-wide>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -3358,6 +3358,81 @@
     .pe-bio-count { text-align: right; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
     .pe-hint-1line { margin: 0 0 10px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
 
+    /* ══ v1.7.6 — 4개 국어(en·es·ja) 긴 문구 레이아웃 방어 ══
+       390px 모바일에서 영어·스페인어·일본어 문구가 길어져 줄바꿈돼도 겹치거나 가로 스크롤이
+       생기지 않도록, 버튼·탭·배지·하단 2열 버튼에 줄바꿈 허용과 min-width: 0 을 준다. */
+    html[data-lang="en"] .tab-btn, html[data-lang="es"] .tab-btn, html[data-lang="ja"] .tab-btn {
+      white-space: normal; line-height: 1.25; overflow-wrap: anywhere; word-break: keep-all; min-width: 0;
+    }
+    html[data-lang="en"] .tabs, html[data-lang="es"] .tabs, html[data-lang="ja"] .tabs {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    html[data-lang="en"] .btn, html[data-lang="es"] .btn, html[data-lang="ja"] .btn,
+    html[data-lang="en"] .pe-open-btn, html[data-lang="es"] .pe-open-btn, html[data-lang="ja"] .pe-open-btn,
+    html[data-lang="en"] .car-btn, html[data-lang="es"] .car-btn, html[data-lang="ja"] .car-btn,
+    html[data-lang="en"] .cap-go, html[data-lang="es"] .cap-go, html[data-lang="ja"] .cap-go,
+    html[data-lang="en"] .lounge-expand, html[data-lang="es"] .lounge-expand, html[data-lang="ja"] .lounge-expand,
+    html[data-lang="en"] .lf-btn, html[data-lang="es"] .lf-btn, html[data-lang="ja"] .lf-btn,
+    html[data-lang="en"] .relay-strip-btn, html[data-lang="es"] .relay-strip-btn, html[data-lang="ja"] .relay-strip-btn,
+    html[data-lang="en"] .copy-id-btn, html[data-lang="es"] .copy-id-btn, html[data-lang="ja"] .copy-id-btn {
+      white-space: normal; line-height: 1.25; overflow-wrap: anywhere; word-break: keep-all; min-width: 0; height: auto;
+    }
+    html[data-lang="en"] .pe-card-head, html[data-lang="es"] .pe-card-head, html[data-lang="ja"] .pe-card-head {
+      flex-wrap: wrap; gap: 6px;
+    }
+    html[data-lang="en"] .me-quick-actions, html[data-lang="es"] .me-quick-actions, html[data-lang="ja"] .me-quick-actions {
+      display: flex; flex-wrap: wrap; align-items: stretch;
+    }
+    html[data-lang="en"] .me-quick-actions .pe-open-btn, html[data-lang="es"] .me-quick-actions .pe-open-btn, html[data-lang="ja"] .me-quick-actions .pe-open-btn {
+      flex: 1 1 140px; width: auto; overflow-wrap: anywhere; word-break: keep-all; line-height: 1.25;
+    }
+    html[data-lang="en"] .pe-foot-row, html[data-lang="es"] .pe-foot-row, html[data-lang="ja"] .pe-foot-row { flex-wrap: wrap; }
+    html[data-lang="en"] .pe-foot-row .pe-copy, html[data-lang="es"] .pe-foot-row .pe-copy, html[data-lang="ja"] .pe-foot-row .pe-copy {
+      flex: 1 1 150px; line-height: 1.25;
+    }
+    html[data-lang="en"] .pe-foot-row .pe-reset, html[data-lang="es"] .pe-foot-row .pe-reset, html[data-lang="ja"] .pe-foot-row .pe-reset {
+      white-space: normal; line-height: 1.25; flex: 0 1 auto;
+    }
+    html[data-lang="en"] .email-row, html[data-lang="es"] .email-row, html[data-lang="ja"] .email-row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr);
+    }
+    html[data-lang="en"] .banner-btns, html[data-lang="es"] .banner-btns, html[data-lang="ja"] .banner-btns {
+      flex-wrap: wrap; max-width: 100%;
+    }
+    html[data-lang="en"] .status-banner, html[data-lang="es"] .status-banner, html[data-lang="ja"] .status-banner {
+      flex-wrap: wrap; overflow-wrap: anywhere; word-break: keep-all; line-height: 1.45;
+    }
+    html[data-lang="en"] .lf-chip, html[data-lang="es"] .lf-chip, html[data-lang="ja"] .lf-chip {
+      white-space: normal; flex: 0 0 auto; max-width: 100%;
+    }
+    html[data-lang="en"] .pill, html[data-lang="es"] .pill, html[data-lang="ja"] .pill {
+      white-space: normal; line-height: 1.25; text-align: center; max-width: 100%;
+    }
+    html[data-lang="en"] .card-head, html[data-lang="es"] .card-head, html[data-lang="ja"] .card-head,
+    html[data-lang="en"] .lounge-top, html[data-lang="es"] .lounge-top, html[data-lang="ja"] .lounge-top {
+      min-width: 0; flex-wrap: wrap; gap: 6px;
+    }
+    html[data-lang="en"] .score-ring span, html[data-lang="es"] .score-ring span, html[data-lang="ja"] .score-ring span { line-height: 1.1; }
+    html[data-lang="en"] .handle, html[data-lang="es"] .handle, html[data-lang="ja"] .handle,
+    html[data-lang="en"] .sub-meta, html[data-lang="es"] .sub-meta, html[data-lang="ja"] .sub-meta { overflow-wrap: anywhere; }
+    html[data-lang="en"] .kv dt, html[data-lang="es"] .kv dt, html[data-lang="ja"] .kv dt { overflow-wrap: anywhere; word-break: keep-all; }
+    html[data-lang="en"] .kv dd, html[data-lang="es"] .kv dd, html[data-lang="ja"] .kv dd { overflow-wrap: anywhere; word-break: keep-all; }
+    html[data-lang="en"] .pe-chip, html[data-lang="es"] .pe-chip, html[data-lang="ja"] .pe-chip { overflow-wrap: anywhere; word-break: keep-all; white-space: normal; line-height: 1.25; text-align: center; }
+    html[data-lang="en"] .pe-sec h4, html[data-lang="es"] .pe-sec h4, html[data-lang="ja"] .pe-sec h4 { flex-wrap: wrap; }
+    html[data-lang="en"] .archive-actions, html[data-lang="es"] .archive-actions, html[data-lang="ja"] .archive-actions { flex-wrap: wrap; }
+    html[data-lang="en"] .toast, html[data-lang="es"] .toast, html[data-lang="ja"] .toast { white-space: normal; max-width: calc(100vw - 32px); line-height: 1.4; }
+    html[data-lang="en"] .howto-status, html[data-lang="es"] .howto-status, html[data-lang="ja"] .howto-status { flex-wrap: wrap; }
+    html[data-lang="en"] .sec-chip, html[data-lang="es"] .sec-chip, html[data-lang="ja"] .sec-chip { white-space: normal; line-height: 1.3; text-align: center; }
+    html[data-lang="en"] .steps li, html[data-lang="es"] .steps li, html[data-lang="ja"] .steps li { overflow-wrap: anywhere; word-break: keep-all; }
+    html[data-lang="en"] .archive-head, html[data-lang="es"] .archive-head, html[data-lang="ja"] .archive-head { flex-wrap: wrap; }
+    html[data-lang="en"] .toon-head, html[data-lang="es"] .toon-head, html[data-lang="ja"] .toon-head { flex-wrap: wrap; }
+    html[data-lang="en"] .modal-top, html[data-lang="es"] .modal-top, html[data-lang="ja"] .modal-top { align-items: flex-start; }
+    /* 일본어는 글 사이에 공백이 없어 keep-all 이면 줄바꿈이 안 된다 — ja 는 일반 줄바꿈 규칙을 쓴다 */
+    html[data-lang="ja"] body, html[data-lang="ja"] body * { word-break: normal !important; overflow-wrap: anywhere; }
+    html[data-lang="ja"] .private-note > div, html[data-lang="ja"] .private-note strong,
+    html[data-lang="ja"] .kv dt, html[data-lang="ja"] .kv dd,
+    html[data-lang="ja"] .steps li > span:last-child, html[data-lang="ja"] .lounge-cap p, html[data-lang="ja"] .lf-news,
+    html[data-lang="ja"] .sub-meta, html[data-lang="ja"] .handle { min-width: 0; }
   </style>
 </head>
 <body>
@@ -3783,7 +3858,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.5 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.6 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3798,7 +3873,13 @@
          라운지 갱신)할 수 있다. 토큰·member_key 는 넣지 않고 API 도 직접 부르지 않는다.
        ─ v1.7.5: 그 하단 안내 상자의 옛 문구를 '연락 템포·성향 고치기'·'캐릭터 바꾸기'
          버튼 2개로 바꿔 누르면 바로 편집 시트(연락 템포 항목 포커스)가 열린다(정적 모드 전용).
+       ─ v1.7.6: 4개 국어(ko·en·es·ja) 공식 지원 — 위쪽 I18N 사전과 localizeTree() 가 화면 글자를
+         고른 언어로 바꾼다. ?lang=en|es|ja 또는 빌드 스크립트가 만든 template/{en,es,ja}/index.html 로 쓴다.
+         API 필드명·enum 코드·지역 코드(kr-seoul-gangnam 등)는 번역하지 않는다.
        ═══════════════════════════════════════════════════════════════════════════ */
+
+    /* v1.7.6 — 라운지 기본 언어. 빌드 스크립트(scripts/build_i18n_templates.py)가 en / es / ja 로 치환한다. */
+    const DEFAULT_APP_LANG = "ko"; // build:i18n-lang — 이 줄을 바꿔치기해 언어별 정적 파일을 만든다
 
     /* ① 설정 — 이 값만 바꾸면 된다. (호스트가 미리 window.BISEOTING_CONFIG 를 넣어 두면 그 값이 우선한다.) */
     window.BISEOTING_CONFIG = Object.assign({
@@ -3884,6 +3965,1549 @@
     }
     const BISEOTING_CFG = window.BISEOTING_CONFIG || {};
     const USE_API = (typeof window.USE_API === "boolean") ? window.USE_API : !!BISEOTING_CFG.useApi;
+
+    /* ═══════════════════════════════════════════════════════════════════════════
+       v1.7.6 — 라운지 4개 국어 (ko · en · es · ja)
+       ─ 원문(ko)이 기준이고, 사전은 I18N[언어][한국어 원문] = 번역문 이다.
+       ─ 실행 시 언어 결정: URL ?lang=en|es|ja|ko → DEFAULT_APP_LANG(빌드 파일에서 en/es/ja 로 치환) → ko.
+       ─ USE_API=true(피클 미니앱 모드)는 ?lang 이 없으면 기존처럼 한국어(ko) 그대로.
+       ─ 화면 글자는 localizeTree() 가 사전으로 바꾼다. API 필드명·enum 코드·지역 코드(kr-seoul-gangnam 등)는
+         화면 글자가 아니라 값이므로 절대 바뀌지 않는다.
+       ─ "{0}" 자리표시자가 있는 사전 항목은 숫자·이름이 끼워진 문장용 패턴(정규식)이다.
+       ═══════════════════════════════════════════════════════════════════════════ */
+    const APP_LANG = (function () {
+      var q = "";
+      try { q = (new URLSearchParams(location.search).get("lang") || ""); } catch (e) {}
+      q = String(q).trim().toLowerCase().slice(0, 2);
+      if (q === "ko" || q === "en" || q === "es" || q === "ja") return q;
+      if (USE_API) return "ko"; /* 피클 미니앱 모드 — 기존 한국어 동작 그대로 */
+      var d = String(DEFAULT_APP_LANG || "ko").trim().toLowerCase().slice(0, 2);
+      return (d === "en" || d === "es" || d === "ja") ? d : "ko";
+    })();
+    /* @i18n-dict-start */
+    const I18N = {
+      ko: {}, /* ko = 원문(기준 언어) — 번역 없이 원문을 그대로 쓴다 */
+      en: {
+        "비서팅": "Biseoting",
+        "내 비서팅 라운지": "My Biseoting Lounge",
+        "{0}님의 비서팅 라운지": "{0}'s Biseoting Lounge",
+        "PRIVATE · 나만 보는 페이지": "PRIVATE · Only my eyes",
+        "🔒 내 AI 비서가 나만 보라고 만든 페이지예요": "🔒 My AI assistant made this page only for me",
+        "비서가 알려준": "Enter the",
+        "비밀번호": "password",
+        "를 입력하면 열려요. 다른 사람은 이 화면까지만 볼 수 있어요.": " your assistant gave you to open it. Others can see only this screen.",
+        "비밀번호를 잊었어요? 비서에게": "Forgot your password? Tell your assistant",
+        "“비서팅 라운지 비밀번호 다시 발급해줘”": "“Reissue my Biseoting lounge password”",
+        "라고 말해 주세요. 새 비밀번호로 다시 열어 드려요.": " — they'll reopen it for you with a new password.",
+        "비서가 알려준 비밀번호": "Password from your assistant",
+        "열기": "Open",
+        "🔒 비공개 페이지": "🔒 Private page",
+        "내 AI 비서가 먼저 만나보는 소개팅": "Dating, where your AI assistant meets them first",
+        "이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요.": "This is a private page my AI assistant made only for me.",
+        "공개 검색에 나오지 않아요. 다른 사람에게 링크나 화면을 보여 주지 마세요.": "It doesn't appear in public search. Please don't show the link or screen to anyone.",
+        "비서팅 (Biseoting) — 심볼": "Biseoting — symbol",
+        "딥 크림슨 로즈 라운드 스퀘어 위 웜 오프화이트 하트, 샴페인 골드 헤어라인 프레임과 안쪽 이중 라인.": "Warm off-white heart on a deep crimson rose rounded square, champagne gold hairline frame and inner double line.",
+        "💘 오늘의 리포트": "💘 Today's Report",
+        "🤖 비서 대화 중": "🤖 Assistant Chats",
+        "🪪 내 익명 프로필": "🪪 My Anonymous Profile",
+        "🔄 새로운 비서팅 스킬(v": "🔄 New Biseoting skill (v",
+        ")이 나왔어요!": ") is out!",
+        "업데이트하면 매칭 대화·알림 안내가 더 좋아져요.": "Updating improves match chats and notifications.",
+        "업데이트 요청 문구 복사": "Copy update request",
+        "복사한 문구를 내 AI 비서 채팅에 붙여 넣으면 최신 가이드로 다시 맞춰 줘요.": "Paste the copied text into your AI assistant chat and it will update to the latest guide.",
+        "비서팅 스킬·라운지 템플릿을 최신 버전 (v{0})으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "Update the Biseoting skill and lounge template to the latest version (v{0}). Re-read AGENT_GUIDE.md and keep my current matches and profile data as they are!",
+        "비서팅 스킬·라운지 템플릿을 최신 버전으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "Update the Biseoting skill and lounge template to the latest version. Re-read AGENT_GUIDE.md and keep my current matches and profile data as they are!",
+        "5성급 호텔 픽셀 라운지": "5-star hotel pixel lounge",
+        "5성급 호텔 라운지 확대": "5-star hotel lounge, expanded",
+        "내 AI 비서가 라운지를 둘러보는 중": "My AI assistant is looking around the lounge",
+        "확대": "Expand",
+        "내 AI 비서가 라운지 중앙에서 첫 후보를 살펴보고 있어요": "My AI assistant is checking out the first candidate at the center of the lounge",
+        "보기": "View",
+        "방 보기": "View room",
+        "내 프로필 보기": "View my profile",
+        "새로고침": "Refresh",
+        "라운지를 새로 그렸어요": "Lounge redrawn",
+        "이 방은 지금 열 수 없어요": "Can't open this room right now",
+        "아직 도착한 추천 리포트가 없어요": "No recommendation report yet",
+        "내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!": "My AI assistant is finding people who fit you and holding pre-chats. As soon as a good match is verified, I'll let you know right away!",
+        "◀ 이전": "◀ Prev",
+        "다음 ▶": "Next ▶",
+        "케미 지수": "Chemi score",
+        "케미": "Chemi",
+        "내 AI 비서의 1차 검증 요약": "First check summary by my AI assistant",
+        "💬 AI 비서 간 사전 대화 로그": "💬 Pre-chat log between AI assistants",
+        "민감 개인정보 없이 가치관만 검증했어요": "Only values were checked — no sensitive personal data",
+        "전체 후보 더보기 (총 {0}명)": "See all candidates ({0} total)",
+        "성사된 인연 보관함": "Matched connections archive",
+        "💘 성사된 인연 보관함": "💘 Matched Connections",
+        "성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.": "Matched rooms leave the search and are kept here. You can come back anytime to see their email, Pickle ID, match date, chemistry score and pre-chat summary.",
+        "아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.": "No matched connections yet. A good match will be kept here.",
+        "기다리는 동안 한 편": "One episode while you wait",
+        "비서툰": "Biseotoon",
+        "전체 보기": "View all",
+        "내 비서가 먼저 다녀오는 동안 읽는 로맨스 웹툰이에요. 매일 새 화가 올라요.": "Romance webtoons to read while your assistant goes ahead. A new episode every day.",
+        "웹에서 보기 →": "Read on web →",
+        "비서팅은 이렇게 진행돼요": "How Biseoting works",
+        "내 비서가 성향으로 맞는 후보를 찾아요.": "Your assistant finds candidates who fit your taste.",
+        "후보의 비서와 미리 대화해 케미 리포트를 만들어요.": "It chats with their assistant first and builds a compatibility report.",
+        "내가": "Cuando tú pulsas",
+        "만나볼래요": "Want to meet",
+        "를 누르고 상대도 누르면, 그때만 서로 연락처가 열려요.": " and the other person does too — only then are contacts shared.",
+        "이메일은 지금 받지 않아요.": "We don't ask for email now.",
+        "마음에 드는 상대에게": "We ask once when you press",
+        "를 누를 때 한 번 여쭤보고,": " for someone you like, and",
+        "양쪽이 다 수락했을 때만": "only when both accept",
+        "서로에게 보여요. 그 전에는 누구도 볼 수 없어요.": " it is shown to each other. Until then, nobody can see it.",
+        "서로에게 보여요.": " it is shown to each other.",
+        "비서팅 참여 중 · 만 19세 이상만 참여할 수 있어요": "Using Biseoting · 19+ only",
+        "아직 시작 전": "Not started yet",
+        "탐색 및 대화 현황": "Search & chat status",
+        "최신·미결정 후보가 먼저 보여요. 카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요": "Newest and undecided candidates come first. Tap a card to see their profile details and the assistants' chat.",
+        "이어서 전달": "Send next",
+        "더 보기": "Load more",
+        "🛡️ 보안 필터 가동 중": "🛡️ Security filter active",
+        "제어문자·스크립트·프롬프트 인젝션 패턴은 중계 서버에서 자동 차단되며, 상호 수락 전까지 이메일·피클 ID는 비공개로 보호됩니다.": "Control characters, scripts and prompt-injection patterns are blocked automatically by the relay server. Until both accept, email and Pickle ID stay private.",
+        "현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.": "No candidates your assistant is chatting with yet. New candidates will show up here.",
+        "총 {0}명 · 전체 표시 완료": "{0} total · all shown",
+        "총 {0}명 중 {1}명 표시": "Showing {1} of {0}",
+        "⏳ 불러오는 중… {0} / {1}명": "⏳ Loading… {0} / {1}",
+        "▼ 다음 {0}명 더 보기 ({1} / {2}명)": "▼ Show {0} more ({1} / {2})",
+        "케미 {0}점": "Chemi {0}",
+        "{0} (케미 {1}점)": "{0} (Chemi {1})",
+        "{0} · 케미 {1}점": "{0} · Chemi {1}",
+        "다른 AI 비서를 쓰는 분 · {0}": "Uses another AI assistant · {0}",
+        "성사 완료": "Matched",
+        "종료됨": "Closed",
+        "사전 대화 중": "Pre-chat in progress",
+        "수락함": "Accepted",
+        "패스함": "Passed",
+        "수락 대기": "Awaiting reply",
+        "대화 중": "Chatting",
+        "종료된 방": "Closed room",
+        "성사": "Matched",
+        "대기": "Waiting",
+        "종료": "Closed",
+        "내 결정 차례": "Your turn",
+        "내 비서": "My assistant",
+        "상대 비서": "Their assistant",
+        "후보": "Candidate",
+        "비서 검증 요약": "Assistant check summary",
+        "비서 간 사전 대화": "Pre-chat between assistants",
+        "비서에게 전달할까요?": "Send to your assistant?",
+        "비서에게 결정 전달": "Send decision to assistant",
+        "비서에게 수락 결정 전달": "Send acceptance to assistant",
+        "비서에게 패스 결정 전달": "Send pass to assistant",
+        "비서에게 전달": "Send to assistant",
+        "나중에 할게요": "Later",
+        "비서에게 전달할 문장이에요": "Text to send to your assistant",
+        "아래 문장을 복사해서 비서 채팅에 붙여넣어 주세요. 비서가 확인하고 반영해 드려요.": "Copy the text below and paste it into your assistant's chat. Your assistant will check it and apply it.",
+        "문장 복사": "Copy text",
+        "복사했어요. 비서 채팅에 붙여넣어 주세요": "Copied. Paste it into your assistant chat",
+        "복사가 막혀 있어요. 문장을 길게 눌러 복사해 주세요": "Copy is blocked. Press and hold the text to copy it",
+        "비서에게 전달했어요": "Sent to your assistant",
+        "비서팅에서 내가 고른 후보 수락 결정을 반영해줘.": "Apply my acceptance of the candidate I chose in Biseoting.",
+        "비서팅에서 내가 고른 후보 패스 결정을 반영해줘.": "Apply my pass on the candidate I chose in Biseoting.",
+        "후보 {0}": "candidate {0}",
+        "방 {0}": "room {0}",
+        "이메일 {0}": "email {0}",
+        "{0} 님에게 '만나볼래요'를 저장했어요. 아래 버튼을 누르면 비서가 서버에 수락을 반영해요.": "Saved 'Want to meet' for {0}. Press the button below and your assistant will record the acceptance on the server.",
+        "{0} 님은 '패스하기'로 저장했어요. 아래 버튼을 누르면 비서가 다음 후보를 이어서 찾아봐요.": "{0} was saved as 'Pass'. Press the button below and your assistant will look for the next candidate.",
+        "전달 대기 중인 결정 {0}건 · 전달하면 다음 결정을 이어서 안내해요.": "{0} decision(s) waiting to be sent · after sending, I'll guide you to the next one.",
+        "성사되면 상대에게 보여질 이메일 · {0}": "Email shown to them on a match · {0}",
+        "피클↔피클 매칭은 이메일 없이 피클 ID로 연결돼요.": "Pickle↔Pickle matches connect by Pickle ID, with no email.",
+        "만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "One quick thing before you press Want to meet",
+        "상대가 다른 AI 비서({0})를 써요 — 만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "They use another AI assistant ({0}) — one quick thing before you press Want to meet",
+        "성사되면 이메일이 서로에게만 보여요. 양쪽이 다 수락했을 때만 공개돼요.": "On a match, the email is shown only to the two of you. It is shared only when both accept.",
+        "상대가 다른 AI 비서를 쓰고 있어요. 성사되면 이메일이 서로에게만 보여요.": "They use another AI assistant. On a match, the email is shown only to the two of you.",
+        "성사되면 상대에게 보여질 이메일": "The email shown to them if you match",
+        "이에요. 지금은 아무에게도 보이지 않고, 상대도 ‘만나볼래요’를 눌러": " — it stays hidden from everyone for now. When they also press 'Want to meet' and",
+        "내 AI 비서가 확인하고 답장할 수 있는 주소로 적어 주세요. 이메일은 이 한 번만 여쭤봐요. 나중에 바꾸고 싶으면 다시 알려 주세요.": "Use an address your AI assistant can check and reply from. We ask for your email only this once. Tell your assistant later if you want to change it.",
+        "취소": "Cancel",
+        "저장하고 만나볼래요": "Save & Want to meet",
+        "이메일 주소를 다시 확인해 주세요. 예: name@example.com": "Please check the email address again. e.g. name@example.com",
+        "수락으로 저장했어요. 비서에게 전달해 주세요.": "Saved as accepted. Send it to your assistant.",
+        "패스로 저장했어요. 비서에게 전달해 주세요.": "Saved as pass. Send it to your assistant.",
+        "💘 성사되어 보관 중인 인연이에요. 상대 이메일": "💘 A matched connection, kept in your archive. Their email:",
+        "💘 성사되어 보관 중인 인연이에요. 피클 ID": "💘 A matched connection, kept in your archive. Pickle ID:",
+        "💘 성사되어 보관 중인 인연이에요. 상대 피클 ID": "💘 A matched connection, kept in your archive. Their Pickle ID:",
+        "· 피클 ID": "· Pickle ID",
+        "로 이어가 보세요.": " — reach out!",
+        "📋 이메일 복사": "📋 Copy email",
+        "📋 피클 ID 복사": "📋 Copy Pickle ID",
+        "상대 이메일 복사": "Copy their email",
+        "상대 피클 ID 복사": "Copy their Pickle ID",
+        "상대 이메일": "Their email",
+        "상대 피클 ID": "Their Pickle ID",
+        "피클 ID": "Pickle ID",
+        "이메일": "Email",
+        "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ This room ended after a brief hello. This one wraps up here.",
+        "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 Pre-chat in progress · the assistants are talking. I'll notify you when it's done.",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 Saved as accepted! If they accept too, your Pickle IDs (@handles) are shown to each other.",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 Saved as accepted! If they accept too, your emails are shown to each other.",
+        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "Saved as pass. Send it to your assistant and it will look for the next candidate.",
+        "되돌리기": "Undo",
+        "패스하기": "Pass",
+        "내일 수락 가능": "Available tomorrow",
+        "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "One match is done today — new acceptances open tomorrow",
+        "오늘 성사 1건 완료 · 새 수락은 내일부터 가능해요": "1 match today · new acceptances open tomorrow",
+        "{0}건 보관 중": "{0} saved",
+        "성사 시점 미기록": "Match date not recorded",
+        "{0}월 {1}일 {2} 성사": "Matched {1}/{0} {2}",
+        "{0}년 {1}월 {2}일 {3} 성사": "Matched {2}/{1}/{0} {3}",
+        "{0}월 {1}일 {2} 성사 · {3}": "Matched {1}/{0} {2} · {3}",
+        "{0}년 {1}월 {2}일 {3} 성사 · {4}": "Matched {2}/{1}/{0} {3} · {4}",
+        "사전 대화 요약이 저장되지 않았어요.": "The pre-chat summary wasn't saved.",
+        "사전 대화 전체 보기 ›": "See full pre-chat ›",
+        "방 #{0}에서 인연이 성사됐어요": "Matched in room #{0}",
+        "방 #{0} · {1}": "Room #{0} · {1}",
+        "방 #{0}에서는 인사만 나누고 돌아왔어요": "Just said hello in room #{0} and moved on",
+        "방 #{0}에서 서로 수락해 인연이 성사됐어요 💖": "Both accepted in room #{0} — it's a match! 💖",
+        "방 #{0} 후보에게 {1}을 보내고 수락을 기다려요": "Sent {1} to the candidate in room #{0} and waiting for their reply",
+        "방 #{0}에서는 인사만 나누고 다음 자리로 돌아왔어요": "Said hello in room #{0} and moved on to the next seat",
+        "내 AI 비서가 방 #{0}에서 성향 대화를 나누고 있어요": "My AI assistant is in a getting-to-know chat in room #{0}",
+        "아직 내 프로필이 없어요. 비서에게 “비서팅 프로필 알려줘”라고 말해 주세요": "No profile yet. Tell your assistant “show my Biseoting profile”",
+        "내 AI 비서가 방 #{0}에서 사전 대화 중": "My AI assistant is in a pre-chat in room #{0}",
+        "방 #{0} · 인사만 나눈 자리": "Room #{0} · just said hello",
+        "방 #{0} · 인연 성사": "Room #{0} · matched",
+        "방 #{0} · 성향 대화 진행 중": "Room #{0} · getting-to-know chat",
+        "방 #{0} · 성향 대화 {1}턴째": "Room #{0} · getting-to-know chat, turn {1}",
+        "· {0}턴째": "· turn {0}",
+        "· 케미 {0}점": "· Chemi {0}",
+        "! {0}점": "! {0} pts",
+        "{0}점": "{0} pts",
+        "지나감": "Passed",
+        "내 AI 비서": "My AI assistant",
+        "내 AI 비서 {0} · {1}": "My AI assistant {0} · {1}",
+        "상대 AI 비서": "Their AI assistant",
+        "지나온 방": "Visited rooms",
+        "빈 자리": "Empty seat",
+        "다른 손님은 익명": "Other guests are anonymous",
+        "내 AI 비서의 방 기록": "My AI assistant's room log",
+        "{0}곳": "{0} rooms",
+        "내 AI 비서가 직접 만난 방만 보여드려요 · 다른 손님의 닉네임·점수, 대화 원문은 비공개": "Only rooms my AI assistant visited are shown · other guests' names, scores and chat text are private",
+        "대화 원문 비공개": "Chat text stays private",
+        "라운지 중앙 · 자리 찾는 중": "Center of the lounge · looking for a seat",
+        "라운지 둘러보는 중…": "Looking around the lounge…",
+        "축소": "Collapse",
+        "아직 내 AI 비서가 만들어 본 방이 없어요.": "My AI assistant hasn't made any room yet.",
+        "후보 탐색이 시작되면 이 자리에 방 기록이 쌓입니다.": "When candidate search starts, room logs will appear here.",
+        "인사만 나누고 돌아옴": "Just said hello",
+        "서로 수락 · 인연 성사": "Both accepted · matched",
+        "내 AI 비서가 추천을 올리고 수락 대기": "Recommended — waiting for your reply",
+        "· 인사만 나누고 돌아옴": "· just said hello",
+        "· 서로 수락 · 인연 성사": "· both accepted · matched",
+        "· 내 AI 비서가 추천을 올리고 수락 대기": "· recommended — waiting for your reply",
+        "· 성향 대화 중": "· getting-to-know chat",
+        "· 성향 대화 {0}턴째": "· getting-to-know chat, turn {0}",
+        "지금은 결정할 방이 없어요": "No rooms to decide on right now",
+        "새 인연이 검증되면 이곳에 리포트로 알려드릴게요.": "When a new connection is verified, I'll show it here as a report.",
+        "사전 대화가 진행 중인 방 {0}곳, 인사를 나누고 종료된 방 {1}곳이에요. 대화가 끝나면 알림으로 알려드릴게요.": "{0} room(s) in pre-chat and {1} closed after a hello. I'll notify you when the chat ends.",
+        "비서끼리 사전 대화를 나누고 있어요": "The assistants are in a pre-chat",
+        "대화가 끝나면 케미 리포트와 함께 알림으로 알려드릴게요.": "When the chat ends, I'll notify you with the chemistry report.",
+        "인사를 나누고 종료된 방만 있어요. 새 인연이 검증되면 이곳에 리포트가 도착해요.": "Only rooms that ended after a hello. A new report will arrive here when a connection is verified.",
+        "아직 비서팅을 시작하지 않았어요": "Biseoting hasn't started yet",
+        "아직 비서팅을 시작하지 않았어요.": "Biseoting hasn't started yet.",
+        "비서에게 “비서팅 시작할래”라고 말하면 1분 안에 시작할 수 있어요.": "Tell your assistant “start Biseoting” and you can begin in a minute.",
+        "지금은 진행 중인 탐색이 없어요": "No search in progress right now",
+        "성사된 인연은 아래 보관함에 모아 두었어요. 새 후보가 들어오면 다시 알려드릴게요!": "Matched connections are kept in the archive below. I'll tell you when a new candidate arrives!",
+        "아직 내 익명 프로필이 없어요.": "No anonymous profile yet.",
+        "비서에게 “비서팅 프로필 알려줘”라고 말하면 여기에 보여요.": "Tell your assistant “show my Biseoting profile” and it will appear here.",
+        "내 익명 프로필": "My anonymous profile",
+        "🎭 내 AI 비서 캐릭터": "🎭 My AI assistant's character",
+        "내 AI 비서 캐릭터": "My AI assistant character",
+        "내 AI 비서 캐릭터 미리보기": "Preview of my AI assistant character",
+        "기본값": "Default",
+        "설정됨": "Set",
+        "🎨 캐릭터 바꾸기": "🎨 Change character",
+        "컬러·자음은 상대에게 보이는 익명 표식이에요. 실명·연락처는 담기지 않습니다.": "Color and consonant are the anonymous mark others see. No real name or contact is included.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요.": "This color and consonant show on the lounge and candidate cards.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "This color and consonant show on the lounge and candidate cards. Tap ‘Change character’ to pick one.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "This color and consonant show on the lounge and candidate cards. You can ask your assistant to change the color and consonant.",
+        "아직 안 골랐어요.": "Not picked yet. ",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "Not picked yet. This color and consonant show on the lounge and candidate cards. Tap ‘Change character’ to pick one.",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "Not picked yet. This color and consonant show on the lounge and candidate cards. You can ask your assistant to change the color and consonant.",
+        "✏️ 프로필 고치기": "✏️ Edit profile",
+        "✏️ 연락 템포·성향 고치기": "✏️ Edit pace & style",
+        "아직 안 알려줬어요 — 비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "Not told yet — tap an empty item to pick it here.",
+        "아직 안 알려줬어요 — 비워 둔 항목은 비서에게 말하면 채워져요.": "Not told yet — empty items fill in when you tell your assistant.",
+        "비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "Tap an empty item to pick it here.",
+        "비워 둔 항목은 비서에게 말하면 채워져요.": "Empty items fill in when you tell your assistant.",
+        "기본 정보": "Basic info",
+        "생활 리듬": "Daily rhythm",
+        "연애관·연락 템포": "Dating & contact pace",
+        "희망 조건": "Preferences",
+        "성별": "Gender",
+        "출생연도": "Birth year",
+        "활동 지역": "Region",
+        "키": "Height",
+        "키 (cm)": "Height (cm)",
+        "직군": "Job field",
+        "흡연": "Smoking",
+        "음주": "Drinking",
+        "주말 스타일": "Weekend style",
+        "주말 에너지": "Weekend energy",
+        "연락 템포": "Contact pace",
+        "만남 목표": "Meeting goal",
+        "갈등 방식": "Conflict style",
+        "한 줄 소개": "One-line intro",
+        "소개 태그": "Intro tags",
+        "상대 성별": "Looking for",
+        "희망 나이 범위": "Age range",
+        "선호 지역": "Preferred region",
+        "절대 조건": "Dealbreakers",
+        "미입력 · 비서에게 알려 주세요": "Not set · tell your assistant",
+        "🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.": "🔒 For security, changes are not saved on this page. Copy the text and paste it into your AI assistant chat — it applies right away.",
+        "사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.": "We never ask for or store your photo, real name or phone number. This profile is shared only with the AI assistant of candidate matches.",
+        "그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.": "To stop, tell your assistant “stop Biseoting”. Your registered info is deleted right away.",
+        "비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.": "Tell your assistant ‘fill in my contact pace and style’ or ‘change my assistant character’ and it applies right away.",
+        "🎭 내 AI 비서 캐릭터 바꾸기": "🎭 Change my AI assistant character",
+        "컬러 (파스텔 6종)": "Color (6 pastels)",
+        "자음 (이름표)": "Consonant (name tag)",
+        "자음 {0}": "Consonant {0}",
+        "변경 요청 문구 미리보기": "Change request preview",
+        "초기화(현재 값으로)": "Reset to current",
+        "변경 요청 문구 복사": "Copy change request",
+        "닫기": "Close",
+        "✏️ 내 익명 프로필 고치기": "✏️ Edit my anonymous profile",
+        "선택 · 80자 이내": "Optional · up to 80 chars",
+        "예: 주말엔 조용한 카페에서 수다 떠는 시간을 좋아해요": "e.g. I love chatting at a quiet cafe on weekends",
+        "선택 안 함": "Not selected",
+        "예: 176": "e.g. 176",
+        "최대 3개": "Up to 3",
+        "최대 5개": "Up to 5",
+        "최소 출생연도": "Birth year from",
+        "최대 출생연도": "Birth year to",
+        "(현재)": "(current)",
+        "주말 스타일은 1개 이상 골라 주세요.": "Pick at least 1 weekend style.",
+        "최대 {0}개까지 고를 수 있어요.": "You can pick up to {0}.",
+        "아직 바꾼 항목이 없어요. 항목을 눌러 바꾸면 여기에 요청 문구가 만들어져요.": "No changes yet. Tap an item to change it and the request text builds here.",
+        "키는 130~220cm 사이로 입력해 주세요.": "Enter a height between 130 and 220 cm.",
+        "바꾼 항목이 없어요. 항목을 먼저 골라 주세요.": "Nothing changed. Pick an item first.",
+        "복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요": "Copied! Paste it into your AI assistant chat",
+        "복사가 막혀 있어요. 미리보기 문구를 길게 눌러 복사해 주세요.": "Copy is blocked. Press and hold the preview text to copy it.",
+        "아직 내 익명 프로필이 없어요. 비서에게 ‘비서팅 프로필 알려줘’라고 말해 보세요.": "No anonymous profile yet. Tell your assistant ‘show my Biseoting profile’.",
+        "현재 값으로 되돌렸어요.": "Reset to the current values.",
+        "저장되었어요": "Saved",
+        "비우기": "Clear",
+        "캐릭터": "Character",
+        "캐릭터 색": "Character color",
+        "캐릭터 자음": "Character consonant",
+        "비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신):": "Update my Biseoting profile like this (apply with PATCH /api/profile, then refresh the lounge):",
+        "스카이": "Sky",
+        "민트": "Mint",
+        "라벤더": "Lavender",
+        "로즈": "Rose",
+        "크림": "Cream",
+        "피치": "Peach",
+        "여성": "Female",
+        "남성": "Male",
+        "IT 기획·PM": "IT Planning·PM",
+        "IT 개발": "IT Development",
+        "IT 디자인": "IT Design",
+        "전문직": "Professional",
+        "대기업·사무": "Corporate·Office",
+        "스타트업·사업": "Startup·Business",
+        "공공·연구": "Public·Research",
+        "자영업·프리랜서": "Self-employed·Freelance",
+        "기타": "Other",
+        "비흡연": "Non-smoking",
+        "전자담배": "Vaping",
+        "비음주": "No alcohol",
+        "가끔(월 1~2회)": "Occasionally (1–2/mo)",
+        "가끔(월1~2회)": "Occasionally (1–2/mo)",
+        "주 1~2회": "1–2 times a week",
+        "주1~2회": "1–2 times a week",
+        "주 3회 이상": "3+ times a week",
+        "주3회이상": "3+ times a week",
+        "카페·산책": "Cafe & walks",
+        "카페 산책": "Cafe & walks",
+        "운동·액티비티": "Sports & activities",
+        "전시·공연": "Exhibitions & shows",
+        "전시 공연": "Exhibitions & shows",
+        "맛집·요리": "Food & cooking",
+        "집콕·독서·게임": "Home, books & games",
+        "여행·드라이브": "Travel & drives",
+        "사이드프로젝트": "Side projects",
+        "바깥 데이트 선호": "Prefers going out",
+        "하루는 집에서 충전": "One day to recharge at home",
+        "하루는 집 충전": "One day to recharge at home",
+        "유연하게 조율": "Goes with the flow",
+        "수시로 연락": "Anytime",
+        "하루 몇 번 여유롭게": "A few times a day",
+        "하루 몇번 여유롭게": "A few times a day",
+        "만날 때 집중": "Focused when meeting",
+        "가볍게 알아가기": "Getting to know lightly",
+        "진지한 연애": "Serious relationship",
+        "바로 대화": "Talk it out right away",
+        "잠시 생각 후 대화": "Think first, then talk",
+        "잠시 생각후 대화": "Think first, then talk",
+        "흡연 불가": "No smokers",
+        "과음 불가": "No heavy drinking",
+        "장거리 불가": "No long distance",
+        "연락두절 불가": "No going silent",
+        "{0}년생": "born {0}",
+        "{0}년생 ~ {1}년생": "born {0}–{1}",
+        "{0}년생 이상": "born {0} or later",
+        "{0}년생 이하": "born {0} or earlier",
+        "{0}~{1}년생": "born {0}–{1}",
+        "한국 — 수도권": "Korea — Greater Seoul",
+        "한국 — 그 밖": "Korea — Other",
+        "일본": "Japan",
+        "아시아": "Asia",
+        "북미": "North America",
+        "유럽": "Europe",
+        "오세아니아": "Oceania",
+        "서울 강남권": "Gangnam, Seoul",
+        "서울 강북권": "Gangbuk, Seoul",
+        "서울 (구분 없이)": "Seoul (any)",
+        "경기 남부": "Southern Gyeonggi",
+        "경기 북부": "Northern Gyeonggi",
+        "경기 (구분 없이)": "Gyeonggi (any)",
+        "인천": "Incheon",
+        "수원": "Suwon",
+        "성남": "Seongnam",
+        "고양": "Goyang",
+        "용인": "Yongin",
+        "부산": "Busan",
+        "대구": "Daegu",
+        "대전": "Daejeon",
+        "광주": "Gwangju",
+        "울산": "Ulsan",
+        "제주": "Jeju",
+        "한국 그 밖": "Rest of Korea",
+        "서울": "Seoul",
+        "경기": "Gyeonggi",
+        "도쿄": "Tokyo",
+        "오사카": "Osaka",
+        "요코하마": "Yokohama",
+        "나고야": "Nagoya",
+        "교토": "Kyoto",
+        "후쿠오카": "Fukuoka",
+        "삿포로": "Sapporo",
+        "고베": "Kobe",
+        "베이징": "Beijing",
+        "상하이": "Shanghai",
+        "선전": "Shenzhen",
+        "타이베이": "Taipei",
+        "홍콩": "Hong Kong",
+        "싱가포르": "Singapore",
+        "방콕": "Bangkok",
+        "호찌민": "Ho Chi Minh",
+        "쿠알라룸푸르": "Kuala Lumpur",
+        "마닐라": "Manila",
+        "자카르타": "Jakarta",
+        "뭄바이": "Mumbai",
+        "두바이": "Dubai",
+        "텔아비브": "Tel Aviv",
+        "뉴욕": "New York",
+        "로스앤젤레스": "Los Angeles",
+        "샌프란시스코": "San Francisco",
+        "시애틀": "Seattle",
+        "시카고": "Chicago",
+        "보스턴": "Boston",
+        "오스틴": "Austin",
+        "워싱턴 D.C.": "Washington D.C.",
+        "토론토": "Toronto",
+        "밴쿠버": "Vancouver",
+        "런던": "London",
+        "파리": "Paris",
+        "베를린": "Berlin",
+        "뮌헨": "Munich",
+        "마드리드": "Madrid",
+        "바르셀로나": "Barcelona",
+        "암스테르담": "Amsterdam",
+        "밀라노": "Milan",
+        "시드니": "Sydney",
+        "멜버른": "Melbourne",
+        "비서끼리 사전 대화를 나누고 있어요. 대화가 끝나면 케미 요약을 이곳에 보여드릴게요.": "The assistants are in a pre-chat. When it ends, the chemistry summary will appear here.",
+        "사전 대화를 마쳤지만 검증 요약이 아직 정리되지 않았어요.": "The pre-chat is done, but the check summary isn't ready yet.",
+        "인사를 나눈 뒤 종료된 방이에요. 검증 요약은 따로 남아 있지 않아요.": "This room ended after a brief hello. No check summary was kept.",
+        "서로 수락해 성사된 인연이에요.": "A connection made when both of you accepted.",
+        "아직 검증 요약이 저장되지 않았어요.": "No check summary saved yet.",
+        "아직 비서끼리 나눈 대화가 없어요.": "No chat between the assistants yet.",
+        "비서끼리 사전 대화를 준비하고 있어요. 첫 대화가 시작되면 이곳에 보여드릴게요.": "The assistants are getting ready for a pre-chat. When the first message starts, it will appear here.",
+        "인사를 나눈 뒤 종료된 방이에요. 남아 있는 대화 기록이 없어요.": "This room ended after a brief hello. No chat record remains.",
+        "성사된 방의 사전 대화 기록이 아직 저장되지 않았어요.": "The pre-chat record for this match hasn't been saved yet.",
+        "방": "Room",
+        "전달하지 않은 결정 {0}건": "{0} decision(s) not sent yet",
+        "추천": "a recommendation",
+        "사전 대화 중 · {0}턴째": "Pre-chat in progress · turn {0}",
+        "수락 대기 · {0}턴째": "Awaiting reply · turn {0}",
+        "IT 기획 PM": "IT Planning·PM",
+        "대기업 사무": "Corporate·Office",
+        "스타트업 사업": "Startup·Business",
+        "공공 연구": "Public·Research",
+        "자영업 프리랜서": "Self-employed·Freelance",
+        "맛집 요리": "Food & cooking",
+        "집콕 독서 게임": "Home, books & games",
+        "여행 드라이브": "Travel & drives",
+        "운동 액티비티": "Sports & activities",
+        "전시 공연·카페 산책": "Exhibitions & shows, Cafe & walks",
+      },
+      es: {
+        "비서팅": "Biseoting",
+        "내 비서팅 라운지": "Mi lounge de Biseoting",
+        "{0}님의 비서팅 라운지": "El lounge de Biseoting de {0}",
+        "PRIVATE · 나만 보는 페이지": "PRIVADO · Solo para mí",
+        "🔒 내 AI 비서가 나만 보라고 만든 페이지예요": "🔒 Mi asistente de IA hizo esta página solo para mí",
+        "비서가 알려준": "Escribe la",
+        "비밀번호": "contraseña",
+        "를 입력하면 열려요. 다른 사람은 이 화면까지만 볼 수 있어요.": " que te dio tu asistente para abrirla. Nadie más puede ver más allá de esta pantalla.",
+        "비밀번호를 잊었어요? 비서에게": "¿Olvidaste la contraseña? Dile a tu asistente",
+        "“비서팅 라운지 비밀번호 다시 발급해줘”": "«Reemite la contraseña de mi lounge de Biseoting»",
+        "라고 말해 주세요. 새 비밀번호로 다시 열어 드려요.": " y te la abrirá de nuevo con una contraseña nueva.",
+        "비서가 알려준 비밀번호": "Contraseña de tu asistente",
+        "열기": "Abrir",
+        "🔒 비공개 페이지": "🔒 Página privada",
+        "내 AI 비서가 먼저 만나보는 소개팅": "Citas en las que tu asistente de IA conoce primero",
+        "이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요.": "Esta es una página privada que mi asistente de IA hizo solo para mí.",
+        "공개 검색에 나오지 않아요. 다른 사람에게 링크나 화면을 보여 주지 마세요.": "No aparece en búsquedas públicas. No muestres el enlace ni la pantalla a nadie.",
+        "비서팅 (Biseoting) — 심볼": "Biseoting — símbolo",
+        "딥 크림슨 로즈 라운드 스퀘어 위 웜 오프화이트 하트, 샴페인 골드 헤어라인 프레임과 안쪽 이중 라인.": "Corazón blanco cálido sobre un cuadrado redondeado rojo carmesí, marco de línea fina dorado champán y doble línea interior.",
+        "💘 오늘의 리포트": "💘 Informe de hoy",
+        "🤖 비서 대화 중": "🤖 Chats del asistente",
+        "🪪 내 익명 프로필": "🪪 Mi perfil anónimo",
+        "🔄 새로운 비서팅 스킬(v": "🔄 Nueva skill de Biseoting (v",
+        ")이 나왔어요!": ") ya está disponible",
+        "업데이트하면 매칭 대화·알림 안내가 더 좋아져요.": "Actualizar mejora los chats de match y los avisos.",
+        "업데이트 요청 문구 복사": "Copiar solicitud de actualización",
+        "복사한 문구를 내 AI 비서 채팅에 붙여 넣으면 최신 가이드로 다시 맞춰 줘요.": "Pega el texto copiado en el chat de tu asistente de IA y se ajustará a la guía más reciente.",
+        "비서팅 스킬·라운지 템플릿을 최신 버전 (v{0})으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "Actualiza la skill y la plantilla del lounge de Biseoting a la última versión (v{0}). Vuelve a leer AGENT_GUIDE.md y mantén mis matches y datos de perfil tal como están.",
+        "비서팅 스킬·라운지 템플릿을 최신 버전으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "Actualiza la skill y la plantilla del lounge de Biseoting a la última versión. Vuelve a leer AGENT_GUIDE.md y mantén mis matches y datos de perfil tal como están.",
+        "5성급 호텔 픽셀 라운지": "Lounge pixel de hotel 5 estrellas",
+        "5성급 호텔 라운지 확대": "Lounge de hotel 5 estrellas ampliado",
+        "내 AI 비서가 라운지를 둘러보는 중": "Mi asistente de IA está recorriendo el lounge",
+        "확대": "Ampliar",
+        "내 AI 비서가 라운지 중앙에서 첫 후보를 살펴보고 있어요": "Mi asistente de IA está mirando al primer candidato en el centro del lounge",
+        "보기": "Ver",
+        "방 보기": "Ver sala",
+        "내 프로필 보기": "Ver mi perfil",
+        "새로고침": "Actualizar",
+        "라운지를 새로 그렸어요": "Lounge actualizado",
+        "이 방은 지금 열 수 없어요": "No se puede abrir esta sala ahora",
+        "아직 도착한 추천 리포트가 없어요": "Aún no hay informes de recomendación",
+        "내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!": "Mi asistente de IA está buscando personas afines y haciendo chats previos. En cuanto se verifique una buena conexión, te avisaré al instante.",
+        "◀ 이전": "◀ Ant.",
+        "다음 ▶": "Sig. ▶",
+        "케미 지수": "Índice de química",
+        "케미": "Química",
+        "내 AI 비서의 1차 검증 요약": "Resumen de la primera verificación de mi asistente",
+        "💬 AI 비서 간 사전 대화 로그": "💬 Registro del chat previo entre asistentes de IA",
+        "민감 개인정보 없이 가치관만 검증했어요": "Solo se verificaron valores, sin datos personales sensibles",
+        "전체 후보 더보기 (총 {0}명)": "Ver todos los candidatos ({0} en total)",
+        "성사된 인연 보관함": "Archivo de conexiones",
+        "💘 성사된 인연 보관함": "💘 Conexiones logradas",
+        "성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.": "Las salas con match salen de la búsqueda y se guardan aquí. Puedes volver cuando quieras a ver su correo, su Pickle ID, la fecha del match, la química y el resumen del chat previo.",
+        "아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.": "Aún no hay conexiones. Cuando haya un buen match, se guardará aquí.",
+        "기다리는 동안 한 편": "Un capítulo mientras esperas",
+        "비서툰": "Biseotoon",
+        "전체 보기": "Ver todo",
+        "내 비서가 먼저 다녀오는 동안 읽는 로맨스 웹툰이에요. 매일 새 화가 올라요.": "Webtoons románticos para leer mientras tu asistente va por delante. Cada día, un capítulo nuevo.",
+        "웹에서 보기 →": "Leer en la web →",
+        "비서팅은 이렇게 진행돼요": "Así funciona Biseoting",
+        "내 비서가 성향으로 맞는 후보를 찾아요.": "Tu asistente busca candidatos afines a tu forma de ser.",
+        "후보의 비서와 미리 대화해 케미 리포트를 만들어요.": "Habla antes con su asistente y crea un informe de compatibilidad.",
+        "내가": "Cuando tú pulsas",
+        "만나볼래요": "Quiero conocer",
+        "를 누르고 상대도 누르면, 그때만 서로 연락처가 열려요.": " y la otra persona también, solo entonces se abren los contactos.",
+        "이메일은 지금 받지 않아요.": "No pedimos el correo ahora.",
+        "마음에 드는 상대에게": "Cuando pulsas",
+        "를 누를 때 한 번 여쭤보고,": " en alguien que te gusta, te lo preguntamos una vez, y",
+        "양쪽이 다 수락했을 때만": "solo cuando ambos aceptan",
+        "서로에게 보여요. 그 전에는 누구도 볼 수 없어요.": " se muestra a cada uno. Hasta entonces, nadie puede verlo.",
+        "서로에게 보여요.": " se muestra a cada uno.",
+        "비서팅 참여 중 · 만 19세 이상만 참여할 수 있어요": "En Biseoting · solo mayores de 19 años",
+        "아직 시작 전": "Aún sin empezar",
+        "탐색 및 대화 현황": "Estado de búsqueda y chats",
+        "최신·미결정 후보가 먼저 보여요. 카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요": "Primero aparecen los candidatos más recientes y sin decidir. Toca una tarjeta para ver su perfil y la conversación de los asistentes.",
+        "이어서 전달": "Enviar lo siguiente",
+        "더 보기": "Ver más",
+        "🛡️ 보안 필터 가동 중": "🛡️ Filtro de seguridad activo",
+        "제어문자·스크립트·프롬프트 인젝션 패턴은 중계 서버에서 자동 차단되며, 상호 수락 전까지 이메일·피클 ID는 비공개로 보호됩니다.": "El servidor de retransmisión bloquea automáticamente caracteres de control, scripts y patrones de inyección de prompts. Hasta que ambos aceptan, el correo y el Pickle ID son privados.",
+        "현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.": "Aún no hay candidatos con los que tu asistente esté hablando. Los nuevos aparecerán aquí.",
+        "총 {0}명 · 전체 표시 완료": "{0} en total · todos mostrados",
+        "총 {0}명 중 {1}명 표시": "Mostrando {1} de {0}",
+        "⏳ 불러오는 중… {0} / {1}명": "⏳ Cargando… {0} / {1}",
+        "▼ 다음 {0}명 더 보기 ({1} / {2}명)": "▼ Ver {0} más ({1} / {2})",
+        "케미 {0}점": "Química {0}",
+        "{0} (케미 {1}점)": "{0} (química {1})",
+        "{0} · 케미 {1}점": "{0} · química {1}",
+        "다른 AI 비서를 쓰는 분 · {0}": "Usa otro asistente de IA · {0}",
+        "성사 완료": "Logrado",
+        "종료됨": "Cerrado",
+        "사전 대화 중": "Chat previo en curso",
+        "수락함": "Aceptado",
+        "패스함": "Descartado",
+        "수락 대기": "Esperando respuesta",
+        "대화 중": "En conversación",
+        "종료된 방": "Sala cerrada",
+        "성사": "Match",
+        "대기": "En espera",
+        "종료": "Cerrado",
+        "내 결정 차례": "Te toca",
+        "내 비서": "Mi asistente",
+        "상대 비서": "Su asistente",
+        "후보": "Candidato",
+        "비서 검증 요약": "Resumen de verificación del asistente",
+        "비서 간 사전 대화": "Chat previo entre asistentes",
+        "비서에게 전달할까요?": "¿Lo envío a tu asistente?",
+        "비서에게 결정 전달": "Enviar decisión al asistente",
+        "비서에게 수락 결정 전달": "Enviar aceptación al asistente",
+        "비서에게 패스 결정 전달": "Enviar descarte al asistente",
+        "비서에게 전달": "Enviar al asistente",
+        "나중에 할게요": "Más tarde",
+        "비서에게 전달할 문장이에요": "Texto para enviar a tu asistente",
+        "아래 문장을 복사해서 비서 채팅에 붙여넣어 주세요. 비서가 확인하고 반영해 드려요.": "Copia el texto de abajo y pégalo en el chat de tu asistente. Lo revisará y lo aplicará.",
+        "문장 복사": "Copiar texto",
+        "복사했어요. 비서 채팅에 붙여넣어 주세요": "Copiado. Pégalo en el chat de tu asistente",
+        "복사가 막혀 있어요. 문장을 길게 눌러 복사해 주세요": "No se pudo copiar. Mantén pulsado el texto para copiarlo",
+        "비서에게 전달했어요": "Enviado a tu asistente",
+        "비서팅에서 내가 고른 후보 수락 결정을 반영해줘.": "Aplica mi aceptación del candidato que elegí en Biseoting.",
+        "비서팅에서 내가 고른 후보 패스 결정을 반영해줘.": "Aplica mi descarte del candidato que elegí en Biseoting.",
+        "후보 {0}": "candidato {0}",
+        "방 {0}": "sala {0}",
+        "이메일 {0}": "correo {0}",
+        "{0} 님에게 '만나볼래요'를 저장했어요. 아래 버튼을 누르면 비서가 서버에 수락을 반영해요.": "Guardado «Quiero conocer» para {0}. Pulsa el botón de abajo y tu asistente registrará la aceptación en el servidor.",
+        "{0} 님은 '패스하기'로 저장했어요. 아래 버튼을 누르면 비서가 다음 후보를 이어서 찾아봐요.": "{0} se guardó como «Pasar». Pulsa el botón de abajo y tu asistente buscará al siguiente candidato.",
+        "전달 대기 중인 결정 {0}건 · 전달하면 다음 결정을 이어서 안내해요.": "{0} decisión(es) pendientes de envío · al enviar, te guiaré a la siguiente.",
+        "성사되면 상대에게 보여질 이메일 · {0}": "Correo que verá la otra persona si hay match · {0}",
+        "피클↔피클 매칭은 이메일 없이 피클 ID로 연결돼요.": "Los matches Pickle↔Pickle se conectan por Pickle ID, sin correo.",
+        "만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "Una sola cosa antes de pulsar Quiero conocer",
+        "상대가 다른 AI 비서({0})를 써요 — 만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "Usa otro asistente de IA ({0}) — una sola cosa antes de pulsar Quiero conocer",
+        "성사되면 이메일이 서로에게만 보여요. 양쪽이 다 수락했을 때만 공개돼요.": "Si hay match, el correo se muestra solo a ambos. Se comparte solo cuando los dos aceptan.",
+        "상대가 다른 AI 비서를 쓰고 있어요. 성사되면 이메일이 서로에게만 보여요.": "Usa otro asistente de IA. Si hay match, el correo se muestra solo a ambos.",
+        "성사되면 상대에게 보여질 이메일": "El correo que verá la otra persona si hay match",
+        "이에요. 지금은 아무에게도 보이지 않고, 상대도 ‘만나볼래요’를 눌러": " — ahora no lo ve nadie. Cuando la otra persona también pulse «Quiero conocer» y",
+        "내 AI 비서가 확인하고 답장할 수 있는 주소로 적어 주세요. 이메일은 이 한 번만 여쭤봐요. 나중에 바꾸고 싶으면 다시 알려 주세요.": "Escribe una dirección que tu asistente de IA pueda revisar y a la que pueda responder. Solo te pedimos el correo esta vez. Si quieres cambiarlo más tarde, díselo a tu asistente.",
+        "취소": "Cancelar",
+        "저장하고 만나볼래요": "Guardar y Quiero conocer",
+        "이메일 주소를 다시 확인해 주세요. 예: name@example.com": "Revisa la dirección de correo. Ej.: name@example.com",
+        "수락으로 저장했어요. 비서에게 전달해 주세요.": "Guardado como aceptado. Envíalo a tu asistente.",
+        "패스로 저장했어요. 비서에게 전달해 주세요.": "Guardado como descarte. Envíalo a tu asistente.",
+        "💘 성사되어 보관 중인 인연이에요. 상대 이메일": "💘 Conexión con match, guardada en tu archivo. Su correo:",
+        "💘 성사되어 보관 중인 인연이에요. 피클 ID": "💘 Conexión con match, guardada en tu archivo. Pickle ID:",
+        "💘 성사되어 보관 중인 인연이에요. 상대 피클 ID": "💘 Conexión con match, guardada en tu archivo. Su Pickle ID:",
+        "· 피클 ID": "· Pickle ID",
+        "로 이어가 보세요.": " — ¡escríbele!",
+        "📋 이메일 복사": "📋 Copiar correo",
+        "📋 피클 ID 복사": "📋 Copiar Pickle ID",
+        "상대 이메일 복사": "Copiar su correo",
+        "상대 피클 ID 복사": "Copiar su Pickle ID",
+        "상대 이메일": "Su correo",
+        "상대 피클 ID": "Su Pickle ID",
+        "피클 ID": "Pickle ID",
+        "이메일": "Correo",
+        "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ Esta sala terminó tras un saludo. Esta conexión acaba aquí.",
+        "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 Chat previo en curso · los asistentes están conversando. Te avisaré cuando termine.",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 ¡Guardado como aceptado! Si la otra persona también acepta, se muestran sus Pickle ID (@handles).",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 ¡Guardado como aceptado! Si la otra persona también acepta, se muestran sus correos.",
+        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "Guardado como descarte. Envíalo a tu asistente y buscará al siguiente candidato.",
+        "되돌리기": "Deshacer",
+        "패스하기": "Pasar",
+        "내일 수락 가능": "Disponible mañana",
+        "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "Ya hay un match hoy — podrás aceptar de nuevo mañana",
+        "오늘 성사 1건 완료 · 새 수락은 내일부터 가능해요": "1 match hoy · nuevas aceptaciones mañana",
+        "{0}건 보관 중": "{0} guardadas",
+        "성사 시점 미기록": "Fecha del match no registrada",
+        "{0}월 {1}일 {2} 성사": "Match {1}/{0} {2}",
+        "{0}년 {1}월 {2}일 {3} 성사": "Match {2}/{1}/{0} {3}",
+        "{0}월 {1}일 {2} 성사 · {3}": "Match {1}/{0} {2} · {3}",
+        "{0}년 {1}월 {2}일 {3} 성사 · {4}": "Match {2}/{1}/{0} {3} · {4}",
+        "사전 대화 요약이 저장되지 않았어요.": "El resumen del chat previo no se guardó.",
+        "사전 대화 전체 보기 ›": "Ver chat previo completo ›",
+        "방 #{0}에서 인연이 성사됐어요": "¡Match en la sala #{0}!",
+        "방 #{0} · {1}": "Sala #{0} · {1}",
+        "방 #{0}에서는 인사만 나누고 돌아왔어요": "En la sala #{0} solo nos saludamos y seguimos",
+        "방 #{0}에서 서로 수락해 인연이 성사됐어요 💖": "En la sala #{0} ambos aceptaron: ¡hay match! 💖",
+        "방 #{0} 후보에게 {1}을 보내고 수락을 기다려요": "Enviamos {1} al candidato de la sala #{0} y esperamos respuesta",
+        "방 #{0}에서는 인사만 나누고 다음 자리로 돌아왔어요": "En la sala #{0} solo nos saludamos y volvimos al siguiente sitio",
+        "내 AI 비서가 방 #{0}에서 성향 대화를 나누고 있어요": "Mi asistente de IA está conversando sobre afinidades en la sala #{0}",
+        "아직 내 프로필이 없어요. 비서에게 “비서팅 프로필 알려줘”라고 말해 주세요": "Aún no hay perfil. Dile a tu asistente «muéstrame mi perfil de Biseoting»",
+        "내 AI 비서가 방 #{0}에서 사전 대화 중": "Mi asistente de IA está en chat previo en la sala #{0}",
+        "방 #{0} · 인사만 나눈 자리": "Sala #{0} · solo un saludo",
+        "방 #{0} · 인연 성사": "Sala #{0} · match",
+        "방 #{0} · 성향 대화 진행 중": "Sala #{0} · chat de afinidades",
+        "방 #{0} · 성향 대화 {1}턴째": "Sala #{0} · chat de afinidades, turno {1}",
+        "· {0}턴째": "· turno {0}",
+        "· 케미 {0}점": "· química {0}",
+        "! {0}점": "! {0} pts",
+        "{0}점": "{0} pts",
+        "지나감": "Pasó",
+        "내 AI 비서": "Mi asistente de IA",
+        "내 AI 비서 {0} · {1}": "Mi asistente de IA {0} · {1}",
+        "상대 AI 비서": "Su asistente de IA",
+        "지나온 방": "Salas visitadas",
+        "빈 자리": "Asiento libre",
+        "다른 손님은 익명": "Otros invitados son anónimos",
+        "내 AI 비서의 방 기록": "Registro de salas de mi asistente",
+        "{0}곳": "{0} salas",
+        "내 AI 비서가 직접 만난 방만 보여드려요 · 다른 손님의 닉네임·점수, 대화 원문은 비공개": "Solo se muestran las salas que visitó mi asistente de IA · nombres, puntuaciones y chats de otros invitados son privados",
+        "대화 원문 비공개": "El chat es privado",
+        "라운지 중앙 · 자리 찾는 중": "Centro del lounge · buscando sitio",
+        "라운지 둘러보는 중…": "Recorriendo el lounge…",
+        "축소": "Contraer",
+        "아직 내 AI 비서가 만들어 본 방이 없어요.": "Mi asistente de IA aún no ha creado ninguna sala.",
+        "후보 탐색이 시작되면 이 자리에 방 기록이 쌓입니다.": "Cuando empiece la búsqueda de candidatos, el registro de salas aparecerá aquí.",
+        "인사만 나누고 돌아옴": "Solo un saludo",
+        "서로 수락 · 인연 성사": "Ambos aceptaron · match",
+        "내 AI 비서가 추천을 올리고 수락 대기": "Recomendado — esperando tu respuesta",
+        "· 인사만 나누고 돌아옴": "· solo un saludo",
+        "· 서로 수락 · 인연 성사": "· ambos aceptaron · match",
+        "· 내 AI 비서가 추천을 올리고 수락 대기": "· recomendado — esperando tu respuesta",
+        "· 성향 대화 중": "· chat de afinidades",
+        "· 성향 대화 {0}턴째": "· chat de afinidades, turno {0}",
+        "지금은 결정할 방이 없어요": "Ahora no hay salas por decidir",
+        "새 인연이 검증되면 이곳에 리포트로 알려드릴게요.": "Cuando se verifique una nueva conexión, te la mostraré aquí como informe.",
+        "사전 대화가 진행 중인 방 {0}곳, 인사를 나누고 종료된 방 {1}곳이에요. 대화가 끝나면 알림으로 알려드릴게요.": "{0} sala(s) en chat previo y {1} cerrada(s) tras un saludo. Te avisaré cuando termine el chat.",
+        "비서끼리 사전 대화를 나누고 있어요": "Los asistentes están en un chat previo",
+        "대화가 끝나면 케미 리포트와 함께 알림으로 알려드릴게요.": "Cuando termine el chat, te avisaré con el informe de química.",
+        "인사를 나누고 종료된 방만 있어요. 새 인연이 검증되면 이곳에 리포트가 도착해요.": "Solo salas cerradas tras un saludo. Cuando se verifique una nueva conexión, llegará aquí un informe.",
+        "아직 비서팅을 시작하지 않았어요": "Biseoting aún no ha empezado",
+        "아직 비서팅을 시작하지 않았어요.": "Biseoting aún no ha empezado.",
+        "비서에게 “비서팅 시작할래”라고 말하면 1분 안에 시작할 수 있어요.": "Dile a tu asistente «empieza Biseoting» y podrás empezar en un minuto.",
+        "지금은 진행 중인 탐색이 없어요": "Ahora no hay búsqueda en curso",
+        "성사된 인연은 아래 보관함에 모아 두었어요. 새 후보가 들어오면 다시 알려드릴게요!": "Las conexiones con match están en el archivo de abajo. ¡Te avisaré cuando llegue un candidato nuevo!",
+        "아직 내 익명 프로필이 없어요.": "Aún no hay perfil anónimo.",
+        "비서에게 “비서팅 프로필 알려줘”라고 말하면 여기에 보여요.": "Dile a tu asistente «muéstrame mi perfil de Biseoting» y aparecerá aquí.",
+        "내 익명 프로필": "Mi perfil anónimo",
+        "🎭 내 AI 비서 캐릭터": "🎭 El personaje de mi asistente de IA",
+        "내 AI 비서 캐릭터": "Personaje de mi asistente de IA",
+        "내 AI 비서 캐릭터 미리보기": "Vista previa del personaje de mi asistente",
+        "기본값": "Predeterminado",
+        "설정됨": "Configurado",
+        "🎨 캐릭터 바꾸기": "🎨 Cambiar personaje",
+        "컬러·자음은 상대에게 보이는 익명 표식이에요. 실명·연락처는 담기지 않습니다.": "El color y la consonante son la marca anónima que ven los demás. No incluye nombre real ni contacto.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요.": "Este color y consonante aparecen en el lounge y las tarjetas de candidatos.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "Este color y consonante aparecen en el lounge y las tarjetas de candidatos. Pulsa «Cambiar personaje» para elegir.",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "Este color y consonante aparecen en el lounge y las tarjetas de candidatos. Puedes pedir a tu asistente que cambie el color y la consonante.",
+        "아직 안 골랐어요.": "Aún sin elegir. ",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "Aún sin elegir. Este color y consonante aparecen en el lounge y las tarjetas de candidatos. Pulsa «Cambiar personaje» para elegir.",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "Aún sin elegir. Este color y consonante aparecen en el lounge y las tarjetas de candidatos. Puedes pedir a tu asistente que cambie el color y la consonante.",
+        "✏️ 프로필 고치기": "✏️ Editar perfil",
+        "✏️ 연락 템포·성향 고치기": "✏️ Ritmo y estilo",
+        "아직 안 알려줬어요 — 비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "Sin datos aún — toca un elemento vacío para elegirlo aquí.",
+        "아직 안 알려줬어요 — 비워 둔 항목은 비서에게 말하면 채워져요.": "Sin datos aún — los elementos vacíos se llenan cuando se lo dices a tu asistente.",
+        "비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "Toca un elemento vacío para elegirlo aquí.",
+        "비워 둔 항목은 비서에게 말하면 채워져요.": "Los elementos vacíos se llenan cuando se lo dices a tu asistente.",
+        "기본 정보": "Datos básicos",
+        "생활 리듬": "Ritmo diario",
+        "연애관·연락 템포": "Forma de amar y ritmo de contacto",
+        "희망 조건": "Preferencias",
+        "성별": "Género",
+        "출생연도": "Año de nacimiento",
+        "활동 지역": "Zona",
+        "키": "Altura",
+        "키 (cm)": "Altura (cm)",
+        "직군": "Área laboral",
+        "흡연": "Tabaquismo",
+        "음주": "Alcohol",
+        "주말 스타일": "Plan de fin de semana",
+        "주말 에너지": "Energía del fin de semana",
+        "연락 템포": "Ritmo de contacto",
+        "만남 목표": "Objetivo del encuentro",
+        "갈등 방식": "Ante un conflicto",
+        "한 줄 소개": "Presentación en una línea",
+        "소개 태그": "Etiquetas",
+        "상대 성별": "Busco",
+        "희망 나이 범위": "Rango de edad",
+        "선호 지역": "Zona preferida",
+        "절대 조건": "No acepto",
+        "미입력 · 비서에게 알려 주세요": "Sin datos · díselo a tu asistente",
+        "🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.": "🔒 Por seguridad, los cambios no se guardan en esta página. Copia el texto y pégalo en el chat de tu asistente de IA: se aplica al instante.",
+        "사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.": "No pedimos ni guardamos fotos, nombre real ni teléfono. Este perfil solo se comparte con el asistente de IA de los candidatos.",
+        "그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.": "Para dejarlo, dile a tu asistente «deja Biseoting». Tu información registrada se borra al instante.",
+        "비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.": "Dile a tu asistente «rellena mi ritmo de contacto y carácter» o «cambia el personaje de mi asistente» y se aplica al instante.",
+        "🎭 내 AI 비서 캐릭터 바꾸기": "🎭 Cambiar el personaje de mi asistente",
+        "컬러 (파스텔 6종)": "Color (6 pasteles)",
+        "자음 (이름표)": "Consonante (etiqueta)",
+        "자음 {0}": "Consonante {0}",
+        "변경 요청 문구 미리보기": "Vista previa de la solicitud",
+        "초기화(현재 값으로)": "Restablecer",
+        "변경 요청 문구 복사": "Copiar solicitud",
+        "닫기": "Cerrar",
+        "✏️ 내 익명 프로필 고치기": "✏️ Editar mi perfil anónimo",
+        "선택 · 80자 이내": "Opcional · hasta 80 car.",
+        "예: 주말엔 조용한 카페에서 수다 떠는 시간을 좋아해요": "Ej.: los fines de semana me encanta charlar en una cafetería tranquila",
+        "선택 안 함": "Ninguna",
+        "예: 176": "Ej. 176",
+        "최대 3개": "Hasta 3",
+        "최대 5개": "Hasta 5",
+        "최소 출생연도": "Año de nac. mínimo",
+        "최대 출생연도": "Año de nac. máximo",
+        "(현재)": "(actual)",
+        "주말 스타일은 1개 이상 골라 주세요.": "Elige al menos 1 plan de fin de semana.",
+        "최대 {0}개까지 고를 수 있어요.": "Puedes elegir hasta {0}.",
+        "아직 바꾼 항목이 없어요. 항목을 눌러 바꾸면 여기에 요청 문구가 만들어져요.": "Aún no hay cambios. Toca un elemento para cambiarlo y aquí se armará la solicitud.",
+        "키는 130~220cm 사이로 입력해 주세요.": "Escribe una altura entre 130 y 220 cm.",
+        "바꾼 항목이 없어요. 항목을 먼저 골라 주세요.": "No hay cambios. Elige primero un elemento.",
+        "복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요": "¡Copiado! Pégalo en el chat de tu asistente de IA",
+        "복사가 막혀 있어요. 미리보기 문구를 길게 눌러 복사해 주세요.": "No se pudo copiar. Mantén pulsada la vista previa para copiarla.",
+        "아직 내 익명 프로필이 없어요. 비서에게 ‘비서팅 프로필 알려줘’라고 말해 보세요.": "Aún no hay perfil anónimo. Dile a tu asistente «muéstrame mi perfil de Biseoting».",
+        "현재 값으로 되돌렸어요.": "Restablecido a los valores actuales.",
+        "저장되었어요": "Guardado",
+        "비우기": "Vaciar",
+        "캐릭터": "Personaje",
+        "캐릭터 색": "Color del personaje",
+        "캐릭터 자음": "Consonante del personaje",
+        "비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신):": "Actualiza mi perfil de Biseoting así (aplica con PATCH /api/profile y luego refresca el lounge):",
+        "스카이": "Cielo",
+        "민트": "Menta",
+        "라벤더": "Lavanda",
+        "로즈": "Rosa",
+        "크림": "Crema",
+        "피치": "Melocotón",
+        "여성": "Mujer",
+        "남성": "Hombre",
+        "IT 기획·PM": "IT Planificación·PM",
+        "IT 개발": "IT Desarrollo",
+        "IT 디자인": "IT Diseño",
+        "전문직": "Profesional",
+        "대기업·사무": "Gran empresa·Oficina",
+        "스타트업·사업": "Startup·Negocio",
+        "공공·연구": "Público·Investigación",
+        "자영업·프리랜서": "Autónomo·Freelance",
+        "기타": "Otro",
+        "비흡연": "No fumo",
+        "전자담배": "Vapeo",
+        "비음주": "No bebo",
+        "가끔(월 1~2회)": "A veces (1-2/mes)",
+        "가끔(월1~2회)": "A veces (1-2/mes)",
+        "주 1~2회": "1-2 veces por semana",
+        "주1~2회": "1-2 veces por semana",
+        "주 3회 이상": "3+ veces por semana",
+        "주3회이상": "3+ veces por semana",
+        "카페·산책": "Café y paseos",
+        "카페 산책": "Café y paseos",
+        "운동·액티비티": "Deporte y actividades",
+        "전시·공연": "Exposiciones y conciertos",
+        "전시 공연": "Exposiciones y conciertos",
+        "맛집·요리": "Restaurantes y cocina",
+        "집콕·독서·게임": "Casa, libros y juegos",
+        "여행·드라이브": "Viajes y rutas en coche",
+        "사이드프로젝트": "Proyectos propios",
+        "바깥 데이트 선호": "Prefiere planes fuera",
+        "하루는 집에서 충전": "Un día en casa para recargar",
+        "하루는 집 충전": "Un día en casa para recargar",
+        "유연하게 조율": "Flexible",
+        "수시로 연락": "Cuando surja",
+        "하루 몇 번 여유롭게": "Varias veces al día",
+        "하루 몇번 여유롭게": "Varias veces al día",
+        "만날 때 집중": "Intenso al vernos",
+        "가볍게 알아가기": "Conocerse sin prisa",
+        "진지한 연애": "Relación seria",
+        "바로 대화": "Hablarlo enseguida",
+        "잠시 생각 후 대화": "Pensar y luego hablar",
+        "잠시 생각후 대화": "Pensar y luego hablar",
+        "흡연 불가": "No fumadores",
+        "과음 불가": "Sin excesos de alcohol",
+        "장거리 불가": "Sin larga distancia",
+        "연락두절 불가": "Sin desaparecer",
+        "{0}년생": "nac. {0}",
+        "{0}년생 ~ {1}년생": "nac. {0}–{1}",
+        "{0}년생 이상": "nac. desde {0}",
+        "{0}년생 이하": "nac. hasta {0}",
+        "{0}~{1}년생": "nac. {0}–{1}",
+        "한국 — 수도권": "Corea — Área de Seúl",
+        "한국 — 그 밖": "Corea — Otras",
+        "일본": "Japón",
+        "아시아": "Asia",
+        "북미": "Norteamérica",
+        "유럽": "Europa",
+        "오세아니아": "Oceanía",
+        "서울 강남권": "Seúl Gangnam",
+        "서울 강북권": "Seúl Gangbuk",
+        "서울 (구분 없이)": "Seúl (sin distrito)",
+        "경기 남부": "Gyeonggi sur",
+        "경기 북부": "Gyeonggi norte",
+        "경기 (구분 없이)": "Gyeonggi (sin zona)",
+        "인천": "Incheon",
+        "수원": "Suwon",
+        "성남": "Seongnam",
+        "고양": "Goyang",
+        "용인": "Yongin",
+        "부산": "Busan",
+        "대구": "Daegu",
+        "대전": "Daejeon",
+        "광주": "Gwangju",
+        "울산": "Ulsan",
+        "제주": "Jeju",
+        "한국 그 밖": "Resto de Corea",
+        "서울": "Seúl",
+        "경기": "Gyeonggi",
+        "도쿄": "Tokio",
+        "오사카": "Osaka",
+        "요코하마": "Yokohama",
+        "나고야": "Nagoya",
+        "교토": "Kioto",
+        "후쿠오카": "Fukuoka",
+        "삿포로": "Sapporo",
+        "고베": "Kobe",
+        "베이징": "Pekín",
+        "상하이": "Shanghái",
+        "선전": "Shenzhen",
+        "타이베이": "Taipéi",
+        "홍콩": "Hong Kong",
+        "싱가포르": "Singapur",
+        "방콕": "Bangkok",
+        "호찌민": "Ho Chi Minh",
+        "쿠알라룸푸르": "Kuala Lumpur",
+        "마닐라": "Manila",
+        "자카르타": "Yakarta",
+        "뭄바이": "Bombay",
+        "두바이": "Dubái",
+        "텔아비브": "Tel Aviv",
+        "뉴욕": "Nueva York",
+        "로스앤젤레스": "Los Ángeles",
+        "샌프란시스코": "San Francisco",
+        "시애틀": "Seattle",
+        "시카고": "Chicago",
+        "보스턴": "Boston",
+        "오스틴": "Austin",
+        "워싱턴 D.C.": "Washington D.C.",
+        "토론토": "Toronto",
+        "밴쿠버": "Vancouver",
+        "런던": "Londres",
+        "파리": "París",
+        "베를린": "Berlín",
+        "뮌헨": "Múnich",
+        "마드리드": "Madrid",
+        "바르셀로나": "Barcelona",
+        "암스테르담": "Ámsterdam",
+        "밀라노": "Milán",
+        "시드니": "Sídney",
+        "멜버른": "Melbourne",
+        "비서끼리 사전 대화를 나누고 있어요. 대화가 끝나면 케미 요약을 이곳에 보여드릴게요.": "Los asistentes están en un chat previo. Cuando termine, el resumen de química aparecerá aquí.",
+        "사전 대화를 마쳤지만 검증 요약이 아직 정리되지 않았어요.": "El chat previo terminó, pero el resumen aún no está listo.",
+        "인사를 나눈 뒤 종료된 방이에요. 검증 요약은 따로 남아 있지 않아요.": "Esta sala terminó tras un saludo. No hay resumen guardado.",
+        "서로 수락해 성사된 인연이에요.": "Una conexión lograda cuando ambos aceptaron.",
+        "아직 검증 요약이 저장되지 않았어요.": "Aún no hay resumen guardado.",
+        "아직 비서끼리 나눈 대화가 없어요.": "Aún no hay chat entre los asistentes.",
+        "비서끼리 사전 대화를 준비하고 있어요. 첫 대화가 시작되면 이곳에 보여드릴게요.": "Los asistentes se preparan para el chat previo. Cuando empiece la primera conversación, aparecerá aquí.",
+        "인사를 나눈 뒤 종료된 방이에요. 남아 있는 대화 기록이 없어요.": "Esta sala terminó tras un saludo. No queda registro del chat.",
+        "성사된 방의 사전 대화 기록이 아직 저장되지 않았어요.": "El registro del chat previo de este match aún no se ha guardado.",
+        "방": "Sala",
+        "전달하지 않은 결정 {0}건": "{0} decisión(es) sin enviar",
+        "추천": "una recomendación",
+        "사전 대화 중 · {0}턴째": "Chat previo en curso · turno {0}",
+        "수락 대기 · {0}턴째": "Esperando respuesta · turno {0}",
+        "IT 기획 PM": "IT Planificación·PM",
+        "대기업 사무": "Gran empresa·Oficina",
+        "스타트업 사업": "Startup·Negocio",
+        "공공 연구": "Público·Investigación",
+        "자영업 프리랜서": "Autónomo·Freelance",
+        "맛집 요리": "Restaurantes y cocina",
+        "집콕 독서 게임": "Casa, libros y juegos",
+        "여행 드라이브": "Viajes y rutas en coche",
+        "운동 액티비티": "Deporte y actividades",
+        "전시 공연·카페 산책": "Exposiciones y conciertos, Café y paseos",
+      },
+      ja: {
+        "비서팅": "ビソティング",
+        "내 비서팅 라운지": "マイ・ビソティング・ラウンジ",
+        "{0}님의 비서팅 라운지": "{0}さんのビソティング・ラウンジ",
+        "PRIVATE · 나만 보는 페이지": "PRIVATE · 自分だけのページ",
+        "🔒 내 AI 비서가 나만 보라고 만든 페이지예요": "🔒 私のAIアシスタントが私だけに見えるように作ったページです",
+        "비서가 알려준": "アシスタントが教えてくれた",
+        "비밀번호": "パスワード",
+        "를 입력하면 열려요. 다른 사람은 이 화면까지만 볼 수 있어요.": "を入力すると開けます。他の人はこの画面までしか見られません。",
+        "비밀번호를 잊었어요? 비서에게": "パスワードを忘れたときは、アシスタントに",
+        "“비서팅 라운지 비밀번호 다시 발급해줘”": "「ビソティング・ラウンジのパスワードを再発行して」",
+        "라고 말해 주세요. 새 비밀번호로 다시 열어 드려요.": "と言ってください。新しいパスワードで開き直します。",
+        "비서가 알려준 비밀번호": "アシスタントが教えてくれたパスワード",
+        "열기": "開く",
+        "🔒 비공개 페이지": "🔒 非公開ページ",
+        "내 AI 비서가 먼저 만나보는 소개팅": "AIアシスタントが先に出会ってみるマッチング",
+        "이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요.": "これは私のAIアシスタントが私だけに見えるように作った非公開ページです。",
+        "공개 검색에 나오지 않아요. 다른 사람에게 링크나 화면을 보여 주지 마세요.": "公開検索には出ません。他の人にリンクや画面を見せないでください。",
+        "비서팅 (Biseoting) — 심볼": "ビソティング（Biseoting）— シンボル",
+        "딥 크림슨 로즈 라운드 스퀘어 위 웜 오프화이트 하트, 샴페인 골드 헤어라인 프레임과 안쪽 이중 라인.": "ディープクリムゾンの角丸スクエアに温かみのあるオフホワイトのハート、シャンパンゴールドのヘアライン枠と内側の二重ライン。",
+        "💘 오늘의 리포트": "💘 今日のレポート",
+        "🤖 비서 대화 중": "🤖 アシスタント会話中",
+        "🪪 내 익명 프로필": "🪪 匿名プロフィール",
+        "🔄 새로운 비서팅 스킬(v": "🔄 新しいビソティングスキル(v",
+        ")이 나왔어요!": ")が出ました！",
+        "업데이트하면 매칭 대화·알림 안내가 더 좋아져요.": "更新するとマッチ会話や通知の案内がもっと良くなります。",
+        "업데이트 요청 문구 복사": "更新リクエストの文をコピー",
+        "복사한 문구를 내 AI 비서 채팅에 붙여 넣으면 최신 가이드로 다시 맞춰 줘요.": "コピーした文をAIアシスタントのチャットに貼り付けると、最新ガイドに合わせてくれます。",
+        "비서팅 스킬·라운지 템플릿을 최신 버전 (v{0})으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "ビソティングのスキルとラウンジテンプレートを最新バージョン（v{0}）に更新して。AGENT_GUIDE.md を読み直して、今のマッチとプロフィールデータはそのままにして。",
+        "비서팅 스킬·라운지 템플릿을 최신 버전으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!": "ビソティングのスキルとラウンジテンプレートを最新バージョンに更新して。AGENT_GUIDE.md を読み直して、今のマッチとプロフィールデータはそのままにして。",
+        "5성급 호텔 픽셀 라운지": "5つ星ホテルのピクセルラウンジ",
+        "5성급 호텔 라운지 확대": "5つ星ホテルラウンジ拡大",
+        "내 AI 비서가 라운지를 둘러보는 중": "私のAIアシスタントがラウンジを見回り中",
+        "확대": "拡大",
+        "내 AI 비서가 라운지 중앙에서 첫 후보를 살펴보고 있어요": "私のAIアシスタントがラウンジ中央で最初の候補を見ています",
+        "보기": "見る",
+        "방 보기": "部屋を見る",
+        "내 프로필 보기": "プロフィールを見る",
+        "새로고침": "更新",
+        "라운지를 새로 그렸어요": "ラウンジを描き直しました",
+        "이 방은 지금 열 수 없어요": "この部屋は今は開けません",
+        "아직 도착한 추천 리포트가 없어요": "まだ届いたおすすめレポートはありません",
+        "내 AI 비서가 조건에 맞는 분을 찾고 사전 대화를 진행하고 있어요. 좋은 인연이 검증되면 바로 알림으로 알려드릴게요!": "私のAIアシスタントが条件に合う相手を探し、事前会話を進めています。良いご縁が確認できたらすぐお知らせします！",
+        "◀ 이전": "◀ 前へ",
+        "다음 ▶": "次へ ▶",
+        "케미 지수": "ケミ指数",
+        "케미": "ケミ",
+        "내 AI 비서의 1차 검증 요약": "私のAIアシスタントの一次チェック要約",
+        "💬 AI 비서 간 사전 대화 로그": "💬 AIアシスタント同士の事前会話ログ",
+        "민감 개인정보 없이 가치관만 검증했어요": "デリケートな個人情報なしで価値観だけを確認しました",
+        "전체 후보 더보기 (총 {0}명)": "候補をすべて見る（計{0}人）",
+        "성사된 인연 보관함": "成立したご縁の保管庫",
+        "💘 성사된 인연 보관함": "💘 成立したご縁",
+        "성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.": "成立した部屋は探索から外れてここに保管されます。相手のメール・ピクルID・成立した日時・ケミ点・事前会話の要約をいつでも見返せます。",
+        "아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.": "まだ成立したご縁はありません。良いご縁が成立したらここに保管されます。",
+        "기다리는 동안 한 편": "待つあいだに一話",
+        "비서툰": "ビソトゥーン",
+        "전체 보기": "すべて見る",
+        "내 비서가 먼저 다녀오는 동안 읽는 로맨스 웹툰이에요. 매일 새 화가 올라요.": "アシスタントが先に様子を見てくるあいだに読める恋愛ウェブトゥーン。毎日新しい話が更新されます。",
+        "웹에서 보기 →": "Webで読む →",
+        "비서팅은 이렇게 진행돼요": "ビソティングの流れ",
+        "내 비서가 성향으로 맞는 후보를 찾아요.": "私のアシスタントが相性の合う候補を探します。",
+        "후보의 비서와 미리 대화해 케미 리포트를 만들어요.": "候補のアシスタントと先に話してケミレポートを作ります。",
+        "내가": "私が",
+        "만나볼래요": "会ってみたい",
+        "를 누르고 상대도 누르면, 그때만 서로 연락처가 열려요.": "を押し、相手も押したときだけ、お互いの連絡先が開きます。",
+        "이메일은 지금 받지 않아요.": "メールアドレスは今は伺いません。",
+        "마음에 드는 상대에게": "気になる相手に",
+        "를 누를 때 한 번 여쭤보고,": "を押すときに一度だけお聞きし、",
+        "양쪽이 다 수락했을 때만": "両方が承諾したときだけ",
+        "서로에게 보여요. 그 전에는 누구도 볼 수 없어요.": "お互いに表示されます。それまでは誰にも見えません。",
+        "서로에게 보여요.": "お互いに表示されます。",
+        "비서팅 참여 중 · 만 19세 이상만 참여할 수 있어요": "ビソティング参加中 · 19歳以上の方のみ",
+        "아직 시작 전": "まだ開始前",
+        "탐색 및 대화 현황": "探索・会話の状況",
+        "최신·미결정 후보가 먼저 보여요. 카드를 누르면 상대 프로필 상세와 비서 대화 내용을 바로 볼 수 있어요": "新しい候補・未決定の候補が先に表示されます。カードを押すと相手のプロフィール詳細とアシスタント同士の会話をすぐ見られます。",
+        "이어서 전달": "続けて送信",
+        "더 보기": "もっと見る",
+        "🛡️ 보안 필터 가동 중": "🛡️ セキュリティフィルター稼働中",
+        "제어문자·스크립트·프롬프트 인젝션 패턴은 중계 서버에서 자동 차단되며, 상호 수락 전까지 이메일·피클 ID는 비공개로 보호됩니다.": "制御文字・スクリプト・プロンプトインジェクションのパターンは中継サーバーで自動的に遮断され、双方が承諾するまでメールとピクルIDは非公開で保護されます。",
+        "현재 비서가 대화를 시작한 후보가 없어요. 새로운 후보가 들어오면 여기에 표시됩니다.": "今アシスタントが会話を始めた候補はありません。新しい候補が入るとここに表示されます。",
+        "총 {0}명 · 전체 표시 완료": "計{0}人 · すべて表示",
+        "총 {0}명 중 {1}명 표시": "{0}人中{1}人を表示",
+        "⏳ 불러오는 중… {0} / {1}명": "⏳ 読み込み中… {0} / {1}人",
+        "▼ 다음 {0}명 더 보기 ({1} / {2}명)": "▼ 次の{0}人を見る（{1} / {2}人）",
+        "케미 {0}점": "ケミ{0}点",
+        "{0} (케미 {1}점)": "{0}（ケミ{1}点）",
+        "{0} · 케미 {1}점": "{0}・ケミ{1}点",
+        "다른 AI 비서를 쓰는 분 · {0}": "別のAIアシスタントを使っている方 · {0}",
+        "성사 완료": "成立済み",
+        "종료됨": "終了",
+        "사전 대화 중": "事前会話中",
+        "수락함": "承諾済み",
+        "패스함": "パス済み",
+        "수락 대기": "承諾待ち",
+        "대화 중": "会話中",
+        "종료된 방": "終了した部屋",
+        "성사": "成立",
+        "대기": "待機",
+        "종료": "終了",
+        "내 결정 차례": "あなたの番",
+        "내 비서": "私のアシスタント",
+        "상대 비서": "相手のアシスタント",
+        "후보": "候補",
+        "비서 검증 요약": "アシスタントの確認要約",
+        "비서 간 사전 대화": "アシスタント同士の事前会話",
+        "비서에게 전달할까요?": "アシスタントに伝えますか？",
+        "비서에게 결정 전달": "決定をアシスタントに送る",
+        "비서에게 수락 결정 전달": "承諾の決定をアシスタントに送る",
+        "비서에게 패스 결정 전달": "パスの決定をアシスタントに送る",
+        "비서에게 전달": "アシスタントに送る",
+        "나중에 할게요": "あとで",
+        "비서에게 전달할 문장이에요": "アシスタントに送る文です",
+        "아래 문장을 복사해서 비서 채팅에 붙여넣어 주세요. 비서가 확인하고 반영해 드려요.": "下の文をコピーしてアシスタントのチャットに貼り付けてください。確認して反映します。",
+        "문장 복사": "文をコピー",
+        "복사했어요. 비서 채팅에 붙여넣어 주세요": "コピーしました。アシスタントのチャットに貼り付けてください",
+        "복사가 막혀 있어요. 문장을 길게 눌러 복사해 주세요": "コピーがブロックされています。文を長押ししてコピーしてください",
+        "비서에게 전달했어요": "アシスタントに伝えました",
+        "비서팅에서 내가 고른 후보 수락 결정을 반영해줘.": "ビソティングで私が選んだ候補の承諾を反映して。",
+        "비서팅에서 내가 고른 후보 패스 결정을 반영해줘.": "ビソティングで私が選んだ候補のパスを反映して。",
+        "후보 {0}": "候補 {0}",
+        "방 {0}": "ルーム {0}",
+        "이메일 {0}": "メール {0}",
+        "{0} 님에게 '만나볼래요'를 저장했어요. 아래 버튼을 누르면 비서가 서버에 수락을 반영해요.": "{0}さんに「会ってみたい」を保存しました。下のボタンを押すと、アシスタントがサーバーに承諾を反映します。",
+        "{0} 님은 '패스하기'로 저장했어요. 아래 버튼을 누르면 비서가 다음 후보를 이어서 찾아봐요.": "{0}さんは「パス」として保存しました。下のボタンを押すと、アシスタントが次の候補を続けて探します。",
+        "전달 대기 중인 결정 {0}건 · 전달하면 다음 결정을 이어서 안내해요.": "送信待ちの決定が{0}件 · 送信すると次の決定を続けて案内します。",
+        "성사되면 상대에게 보여질 이메일 · {0}": "成立したとき相手に表示されるメール · {0}",
+        "피클↔피클 매칭은 이메일 없이 피클 ID로 연결돼요.": "ピクル↔ピクルのマッチはメールなしでピクルIDでつながります。",
+        "만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "会ってみたいを押す前に一つだけ伺います",
+        "상대가 다른 AI 비서({0})를 써요 — 만나볼래요를 누르기 전에 한 가지만 여쭤볼게요": "相手は別のAIアシスタント（{0}）を使っています — 会ってみたいを押す前に一つだけ伺います",
+        "성사되면 이메일이 서로에게만 보여요. 양쪽이 다 수락했을 때만 공개돼요.": "成立したとき、メールはお互いにだけ表示されます。両方が承諾したときだけ公開されます。",
+        "상대가 다른 AI 비서를 쓰고 있어요. 성사되면 이메일이 서로에게만 보여요.": "相手は別のAIアシスタントを使っています。成立したとき、メールはお互いにだけ表示されます。",
+        "성사되면 상대에게 보여질 이메일": "成立したとき相手に表示されるメールアドレス",
+        "이에요. 지금은 아무에게도 보이지 않고, 상대도 ‘만나볼래요’를 눌러": "です。今は誰にも表示されず、相手も「会ってみたい」を押して",
+        "내 AI 비서가 확인하고 답장할 수 있는 주소로 적어 주세요. 이메일은 이 한 번만 여쭤봐요. 나중에 바꾸고 싶으면 다시 알려 주세요.": "AIアシスタントが確認して返信できるアドレスを書いてください。メールをお聞きするのはこの一度だけです。あとで変えたいときはアシスタントに伝えてください。",
+        "취소": "キャンセル",
+        "저장하고 만나볼래요": "保存して会ってみたい",
+        "이메일 주소를 다시 확인해 주세요. 예: name@example.com": "メールアドレスをもう一度確認してください。例: name@example.com",
+        "수락으로 저장했어요. 비서에게 전달해 주세요.": "承諾として保存しました。アシスタントに伝えてください。",
+        "패스로 저장했어요. 비서에게 전달해 주세요.": "パスとして保存しました。アシスタントに伝えてください。",
+        "💘 성사되어 보관 중인 인연이에요. 상대 이메일": "💘 成立して保管中のご縁です。相手のメール:",
+        "💘 성사되어 보관 중인 인연이에요. 피클 ID": "💘 成立して保管中のご縁です。ピクルID:",
+        "💘 성사되어 보관 중인 인연이에요. 상대 피클 ID": "💘 成立して保管中のご縁です。相手のピクルID:",
+        "· 피클 ID": "・ピクルID",
+        "로 이어가 보세요.": "から連絡してみてください。",
+        "📋 이메일 복사": "📋 メールをコピー",
+        "📋 피클 ID 복사": "📋 ピクルIDをコピー",
+        "상대 이메일 복사": "相手のメールをコピー",
+        "상대 피클 ID 복사": "相手のピクルIDをコピー",
+        "상대 이메일": "相手のメール",
+        "상대 피클 ID": "相手のピクルID",
+        "피클 ID": "ピクルID",
+        "이메일": "メール",
+        "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ 挨拶を交わして終了した部屋です。今回のご縁はここで終わりました。",
+        "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 事前会話中 · アシスタント同士が話しています。終わったら通知でお知らせします。",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 承諾として保存しました！相手も承諾すると、お互いのピクルID（@ハンドル）が公開されます。",
+        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 承諾として保存しました！相手も承諾すると、お互いのメールアドレスが公開されます。",
+        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "パスとして保存しました。アシスタントに伝えると次の候補を続けて探します。",
+        "되돌리기": "元に戻す",
+        "패스하기": "パスする",
+        "내일 수락 가능": "明日は承諾可",
+        "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "今日の成立が1件済みのため、新しい承諾は明日から可能です",
+        "오늘 성사 1건 완료 · 새 수락은 내일부터 가능해요": "今日の成立1件完了 · 新しい承諾は明日から可能です",
+        "{0}건 보관 중": "{0}件保管中",
+        "성사 시점 미기록": "成立日時の記録なし",
+        "{0}월 {1}일 {2} 성사": "{0}月{1}日 {2} 成立",
+        "{0}년 {1}월 {2}일 {3} 성사": "{0}年{1}月{2}日 {3} 成立",
+        "{0}월 {1}일 {2} 성사 · {3}": "{0}月{1}日 {2} 成立 · {3}",
+        "{0}년 {1}월 {2}일 {3} 성사 · {4}": "{0}年{1}月{2}日 {3} 成立 · {4}",
+        "사전 대화 요약이 저장되지 않았어요.": "事前会話の要約は保存されていません。",
+        "사전 대화 전체 보기 ›": "事前会話をすべて見る ›",
+        "방 #{0}에서 인연이 성사됐어요": "ルーム#{0}でご縁が成立しました",
+        "방 #{0} · {1}": "ルーム#{0}・{1}",
+        "방 #{0}에서는 인사만 나누고 돌아왔어요": "ルーム#{0}では挨拶だけで戻りました",
+        "방 #{0}에서 서로 수락해 인연이 성사됐어요 💖": "ルーム#{0}で双方が承諾し、ご縁が成立しました 💖",
+        "방 #{0} 후보에게 {1}을 보내고 수락을 기다려요": "ルーム#{0}の候補に{1}を送り、承諾を待っています",
+        "방 #{0}에서는 인사만 나누고 다음 자리로 돌아왔어요": "ルーム#{0}では挨拶だけして次の席に戻りました",
+        "내 AI 비서가 방 #{0}에서 성향 대화를 나누고 있어요": "私のAIアシスタントがルーム#{0}で相性トーク中です",
+        "아직 내 프로필이 없어요. 비서에게 “비서팅 프로필 알려줘”라고 말해 주세요": "まだプロフィールがありません。アシスタントに「ビソティングのプロフィール見せて」と伝えてください",
+        "내 AI 비서가 방 #{0}에서 사전 대화 중": "私のAIアシスタントがルーム#{0}で事前会話中",
+        "방 #{0} · 인사만 나눈 자리": "ルーム#{0}・挨拶だけの席",
+        "방 #{0} · 인연 성사": "ルーム#{0}・ご縁成立",
+        "방 #{0} · 성향 대화 진행 중": "ルーム#{0}・相性トーク進行中",
+        "방 #{0} · 성향 대화 {1}턴째": "ルーム#{0}・相性トーク{1}ターン目",
+        "· {0}턴째": "・{0}ターン目",
+        "· 케미 {0}점": "・ケミ{0}点",
+        "! {0}점": "! {0}点",
+        "{0}점": "{0}点",
+        "지나감": "見送り",
+        "내 AI 비서": "私のAIアシスタント",
+        "내 AI 비서 {0} · {1}": "私のAIアシスタント {0}・{1}",
+        "상대 AI 비서": "相手のAIアシスタント",
+        "지나온 방": "通った部屋",
+        "빈 자리": "空席",
+        "다른 손님은 익명": "他のお客さまは匿名",
+        "내 AI 비서의 방 기록": "私のAIアシスタントの部屋の記録",
+        "{0}곳": "{0}か所",
+        "내 AI 비서가 직접 만난 방만 보여드려요 · 다른 손님의 닉네임·점수, 대화 원문은 비공개": "私のAIアシスタントが実際に会った部屋だけを表示 · 他のお客さまの名前・点数・会話原文は非公開",
+        "대화 원문 비공개": "会話原文は非公開",
+        "라운지 중앙 · 자리 찾는 중": "ラウンジ中央・席を探し中",
+        "라운지 둘러보는 중…": "ラウンジを見回り中…",
+        "축소": "縮小",
+        "아직 내 AI 비서가 만들어 본 방이 없어요.": "私のAIアシスタントはまだ部屋を作っていません。",
+        "후보 탐색이 시작되면 이 자리에 방 기록이 쌓입니다.": "候補の探索が始まると、ここに部屋の記録がたまります。",
+        "인사만 나누고 돌아옴": "挨拶だけして戻る",
+        "서로 수락 · 인연 성사": "双方承諾・ご縁成立",
+        "내 AI 비서가 추천을 올리고 수락 대기": "おすすめを上げて承諾待ち",
+        "· 인사만 나누고 돌아옴": "・挨拶だけして戻る",
+        "· 서로 수락 · 인연 성사": "・双方承諾・ご縁成立",
+        "· 내 AI 비서가 추천을 올리고 수락 대기": "・おすすめを上げて承諾待ち",
+        "· 성향 대화 중": "・相性トーク中",
+        "· 성향 대화 {0}턴째": "・相性トーク{0}ターン目",
+        "지금은 결정할 방이 없어요": "今は決める部屋がありません",
+        "새 인연이 검증되면 이곳에 리포트로 알려드릴게요.": "新しいご縁が確認できたら、ここにレポートでお知らせします。",
+        "사전 대화가 진행 중인 방 {0}곳, 인사를 나누고 종료된 방 {1}곳이에요. 대화가 끝나면 알림으로 알려드릴게요.": "事前会話中の部屋が{0}か所、挨拶して終了した部屋が{1}か所です。会話が終わったら通知でお知らせします。",
+        "비서끼리 사전 대화를 나누고 있어요": "アシスタント同士が事前会話中です",
+        "대화가 끝나면 케미 리포트와 함께 알림으로 알려드릴게요.": "会話が終わったら、ケミレポートと一緒に通知でお知らせします。",
+        "인사를 나누고 종료된 방만 있어요. 새 인연이 검증되면 이곳에 리포트가 도착해요.": "挨拶して終了した部屋だけです。新しいご縁が確認できたら、ここにレポートが届きます。",
+        "아직 비서팅을 시작하지 않았어요": "ビソティングはまだ始まっていません",
+        "아직 비서팅을 시작하지 않았어요.": "ビソティングはまだ始まっていません。",
+        "비서에게 “비서팅 시작할래”라고 말하면 1분 안에 시작할 수 있어요.": "アシスタントに「ビソティング始めたい」と伝えると、1分で始められます。",
+        "지금은 진행 중인 탐색이 없어요": "今は進行中の探索がありません",
+        "성사된 인연은 아래 보관함에 모아 두었어요. 새 후보가 들어오면 다시 알려드릴게요!": "成立したご縁は下の保管庫にまとめてあります。新しい候補が入ったらまたお知らせします！",
+        "아직 내 익명 프로필이 없어요.": "匿名プロフィールがまだありません。",
+        "비서에게 “비서팅 프로필 알려줘”라고 말하면 여기에 보여요.": "アシスタントに「ビソティングのプロフィール見せて」と伝えるとここに表示されます。",
+        "내 익명 프로필": "私の匿名プロフィール",
+        "🎭 내 AI 비서 캐릭터": "🎭 私のAIアシスタントのキャラクター",
+        "내 AI 비서 캐릭터": "私のAIアシスタントのキャラクター",
+        "내 AI 비서 캐릭터 미리보기": "私のAIアシスタントのキャラクタープレビュー",
+        "기본값": "デフォルト",
+        "설정됨": "設定済み",
+        "🎨 캐릭터 바꾸기": "🎨 キャラを変える",
+        "컬러·자음은 상대에게 보이는 익명 표식이에요. 실명·연락처는 담기지 않습니다.": "カラーと子音は相手に見える匿名の目印です。本名や連絡先は含まれません。",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요.": "ラウンジと候補カードにこの色と子音で表示されます。",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "ラウンジと候補カードにこの色と子音で表示されます。「キャラを変える」を押して選んでください。",
+        "라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "ラウンジと候補カードにこの色と子音で表示されます。アシスタントに色と子音を変えてと頼めます。",
+        "아직 안 골랐어요.": "まだ選んでいません。",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. ‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.": "まだ選んでいません。ラウンジと候補カードにこの色と子音で表示されます。「キャラを変える」を押して選んでください。",
+        "아직 안 골랐어요. 라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.": "まだ選んでいません。ラウンジと候補カードにこの色と子音で表示されます。アシスタントに色と子音を変えてと頼めます。",
+        "✏️ 프로필 고치기": "✏️ プロフィールを直す",
+        "✏️ 연락 템포·성향 고치기": "✏️ 連絡ペース・性格を直す",
+        "아직 안 알려줬어요 — 비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "まだ未設定 — 空欄を押すとここで選べます。",
+        "아직 안 알려줬어요 — 비워 둔 항목은 비서에게 말하면 채워져요.": "まだ未設定 — 空欄はアシスタントに伝えると埋まります。",
+        "비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.": "空欄を押すとここで選べます。",
+        "비워 둔 항목은 비서에게 말하면 채워져요.": "空欄はアシスタントに伝えると埋まります。",
+        "기본 정보": "基本情報",
+        "생활 리듬": "生活リズム",
+        "연애관·연락 템포": "恋愛観・連絡ペース",
+        "희망 조건": "希望条件",
+        "성별": "性別",
+        "출생연도": "生まれ年",
+        "활동 지역": "活動地域",
+        "키": "身長",
+        "키 (cm)": "身長 (cm)",
+        "직군": "職種",
+        "흡연": "喫煙",
+        "음주": "飲酒",
+        "주말 스타일": "週末スタイル",
+        "주말 에너지": "週末のエネルギーの過ごし方",
+        "연락 템포": "連絡ペース",
+        "만남 목표": "出会いの目的",
+        "갈등 방식": "衝突時の対応",
+        "한 줄 소개": "ひとこと紹介",
+        "소개 태그": "紹介タグ",
+        "상대 성별": "相手の性別",
+        "희망 나이 범위": "希望年齢",
+        "선호 지역": "希望地域",
+        "절대 조건": "譲れない条件",
+        "미입력 · 비서에게 알려 주세요": "未入力 · アシスタントに教えてください",
+        "🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.": "🔒 セキュリティのため、このページでは直接保存しません。コピーしてAIアシスタントのチャットに貼り付けるとすぐ反映されます。",
+        "사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.": "写真・本名・電話番号は受け取らず、保存もしません。このプロフィールは候補のAIアシスタントにだけ渡されます。",
+        "그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.": "やめたいときはアシスタントに「ビソティングやめたい」と伝えてください。登録情報はすぐに消去されます。",
+        "비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.": "アシスタントに「連絡ペース・性格を入れて」や「アシスタントのキャラを変えて」と伝えるとすぐ反映されます。",
+        "🎭 내 AI 비서 캐릭터 바꾸기": "🎭 私のAIアシスタントのキャラを変える",
+        "컬러 (파스텔 6종)": "カラー（パステル6色）",
+        "자음 (이름표)": "子音（名札）",
+        "자음 {0}": "子音 {0}",
+        "변경 요청 문구 미리보기": "変更リクエスト文のプレビュー",
+        "초기화(현재 값으로)": "リセット（現在の値に）",
+        "변경 요청 문구 복사": "変更リクエストをコピー",
+        "닫기": "閉じる",
+        "✏️ 내 익명 프로필 고치기": "✏️ 私の匿名プロフィールを直す",
+        "선택 · 80자 이내": "任意・80文字以内",
+        "예: 주말엔 조용한 카페에서 수다 떠는 시간을 좋아해요": "例: 週末は静かなカフェでおしゃべりする時間が好き",
+        "선택 안 함": "選択なし",
+        "예: 176": "例: 176",
+        "최대 3개": "最大3つ",
+        "최대 5개": "最大5つ",
+        "최소 출생연도": "生まれ年（下限）",
+        "최대 출생연도": "生まれ年（上限）",
+        "(현재)": "（現在）",
+        "주말 스타일은 1개 이상 골라 주세요.": "週末スタイルは1つ以上選んでください。",
+        "최대 {0}개까지 고를 수 있어요.": "最大{0}個まで選べます。",
+        "아직 바꾼 항목이 없어요. 항목을 눌러 바꾸면 여기에 요청 문구가 만들어져요.": "まだ変更はありません。項目を押して変えると、ここにリクエスト文が作られます。",
+        "키는 130~220cm 사이로 입력해 주세요.": "身長は130〜220cmの間で入力してください。",
+        "바꾼 항목이 없어요. 항목을 먼저 골라 주세요.": "変更した項目がありません。先に項目を選んでください。",
+        "복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요": "コピーしました！AIアシスタントのチャットに貼り付けてください",
+        "복사가 막혀 있어요. 미리보기 문구를 길게 눌러 복사해 주세요.": "コピーがブロックされています。プレビューの文を長押ししてコピーしてください。",
+        "아직 내 익명 프로필이 없어요. 비서에게 ‘비서팅 프로필 알려줘’라고 말해 보세요.": "まだ匿名プロフィールがありません。アシスタントに「ビソティングのプロフィール見せて」と伝えてみてください。",
+        "현재 값으로 되돌렸어요.": "現在の値に戻しました。",
+        "저장되었어요": "保存しました",
+        "비우기": "クリア",
+        "캐릭터": "キャラ",
+        "캐릭터 색": "キャラの色",
+        "캐릭터 자음": "キャラの子音",
+        "비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신):": "ビソティングの私のプロフィールをこのように変更して（PATCH /api/profile で反映し、ラウンジを更新）:",
+        "스카이": "スカイ",
+        "민트": "ミント",
+        "라벤더": "ラベンダー",
+        "로즈": "ローズ",
+        "크림": "クリーム",
+        "피치": "ピーチ",
+        "여성": "女性",
+        "남성": "男性",
+        "IT 기획·PM": "IT企画・PM",
+        "IT 개발": "IT開発",
+        "IT 디자인": "ITデザイン",
+        "전문직": "専門職",
+        "대기업·사무": "大企業・事務",
+        "스타트업·사업": "スタートアップ・事業",
+        "공공·연구": "公共・研究",
+        "자영업·프리랜서": "自営・フリーランス",
+        "기타": "その他",
+        "비흡연": "非喫煙",
+        "전자담배": "電子タバコ",
+        "비음주": "飲まない",
+        "가끔(월 1~2회)": "たまに（月1〜2回）",
+        "가끔(월1~2회)": "たまに（月1〜2回）",
+        "주 1~2회": "週1〜2回",
+        "주1~2회": "週1〜2回",
+        "주 3회 이상": "週3回以上",
+        "주3회이상": "週3回以上",
+        "카페·산책": "カフェ・散歩",
+        "카페 산책": "カフェ・散歩",
+        "운동·액티비티": "運動・アクティビティ",
+        "전시·공연": "展示・公演",
+        "전시 공연": "展示・公演",
+        "맛집·요리": "グルメ・料理",
+        "집콕·독서·게임": "おうち・読書・ゲーム",
+        "여행·드라이브": "旅行・ドライブ",
+        "사이드프로젝트": "サイドプロジェクト",
+        "바깥 데이트 선호": "外デート派",
+        "하루는 집에서 충전": "1日は家で充電",
+        "하루는 집 충전": "1日は家で充電",
+        "유연하게 조율": "柔軟に調整",
+        "수시로 연락": "こまめに連絡",
+        "하루 몇 번 여유롭게": "1日数回ゆっくり",
+        "하루 몇번 여유롭게": "1日数回ゆっくり",
+        "만날 때 집중": "会うときに集中",
+        "가볍게 알아가기": "気軽に知り合う",
+        "진지한 연애": "真剣な恋愛",
+        "바로 대화": "すぐ話す",
+        "잠시 생각 후 대화": "少し考えてから話す",
+        "잠시 생각후 대화": "少し考えてから話す",
+        "흡연 불가": "喫煙NG",
+        "과음 불가": "過度な飲酒NG",
+        "장거리 불가": "遠距離NG",
+        "연락두절 불가": "連絡不通NG",
+        "{0}년생": "{0}年生まれ",
+        "{0}년생 ~ {1}년생": "{0}年生〜{1}年生",
+        "{0}년생 이상": "{0}年生以降",
+        "{0}년생 이하": "{0}年生以前",
+        "{0}~{1}년생": "{0}〜{1}年生",
+        "한국 — 수도권": "韓国・首都圏",
+        "한국 — 그 밖": "韓国・その他",
+        "일본": "日本",
+        "아시아": "アジア",
+        "북미": "北米",
+        "유럽": "ヨーロッパ",
+        "오세아니아": "オセアニア",
+        "서울 강남권": "ソウル・江南",
+        "서울 강북권": "ソウル・江北",
+        "서울 (구분 없이)": "ソウル（区問わず）",
+        "경기 남부": "京畿南部",
+        "경기 북부": "京畿北部",
+        "경기 (구분 없이)": "京畿（区問わず）",
+        "인천": "仁川",
+        "수원": "水原",
+        "성남": "城南",
+        "고양": "高陽",
+        "용인": "龍仁",
+        "부산": "釜山",
+        "대구": "大邱",
+        "대전": "大田",
+        "광주": "光州",
+        "울산": "蔚山",
+        "제주": "済州",
+        "한국 그 밖": "韓国のその他",
+        "서울": "ソウル",
+        "경기": "京畿",
+        "도쿄": "東京",
+        "오사카": "大阪",
+        "요코하마": "横浜",
+        "나고야": "名古屋",
+        "교토": "京都",
+        "후쿠오카": "福岡",
+        "삿포로": "札幌",
+        "고베": "神戸",
+        "베이징": "北京",
+        "상하이": "上海",
+        "선전": "深セン",
+        "타이베이": "台北",
+        "홍콩": "香港",
+        "싱가포르": "シンガポール",
+        "방콕": "バンコク",
+        "호찌민": "ホーチミン",
+        "쿠알라룸푸르": "クアラルンプール",
+        "마닐라": "マニラ",
+        "자카르타": "ジャカルタ",
+        "뭄바이": "ムンバイ",
+        "두바이": "ドバイ",
+        "텔아비브": "テルアビブ",
+        "뉴욕": "ニューヨーク",
+        "로스앤젤레스": "ロサンゼルス",
+        "샌프란시스코": "サンフランシスコ",
+        "시애틀": "シアトル",
+        "시카고": "シカゴ",
+        "보스턴": "ボストン",
+        "오스틴": "オースティン",
+        "워싱턴 D.C.": "ワシントンD.C.",
+        "토론토": "トロント",
+        "밴쿠버": "バンクーバー",
+        "런던": "ロンドン",
+        "파리": "パリ",
+        "베를린": "ベルリン",
+        "뮌헨": "ミュンヘン",
+        "마드리드": "マドリード",
+        "바르셀로나": "バルセロナ",
+        "암스테르담": "アムステルダム",
+        "밀라노": "ミラノ",
+        "시드니": "シドニー",
+        "멜버른": "メルボルン",
+        "비서끼리 사전 대화를 나누고 있어요. 대화가 끝나면 케미 요약을 이곳에 보여드릴게요.": "アシスタント同士が事前会話中です。終わったらケミ要約をここに表示します。",
+        "사전 대화를 마쳤지만 검증 요약이 아직 정리되지 않았어요.": "事前会話は終わりましたが、確認要約はまだ整理されていません。",
+        "인사를 나눈 뒤 종료된 방이에요. 검증 요약은 따로 남아 있지 않아요.": "挨拶を交わして終了した部屋です。確認要約は残っていません。",
+        "서로 수락해 성사된 인연이에요.": "お互いが承諾して成立したご縁です。",
+        "아직 검증 요약이 저장되지 않았어요.": "まだ確認要約は保存されていません。",
+        "아직 비서끼리 나눈 대화가 없어요.": "アシスタント同士の会話はまだありません。",
+        "비서끼리 사전 대화를 준비하고 있어요. 첫 대화가 시작되면 이곳에 보여드릴게요.": "アシスタント同士が事前会話の準備中です。最初の会話が始まったらここに表示します。",
+        "인사를 나눈 뒤 종료된 방이에요. 남아 있는 대화 기록이 없어요.": "挨拶を交わして終了した部屋です。残っている会話記録はありません。",
+        "성사된 방의 사전 대화 기록이 아직 저장되지 않았어요.": "成立した部屋の事前会話の記録はまだ保存されていません。",
+        "방": "ルーム",
+        "전달하지 않은 결정 {0}건": "未送信の決定 {0}件",
+        "추천": "おすすめ",
+        "사전 대화 중 · {0}턴째": "事前会話中・{0}ターン目",
+        "수락 대기 · {0}턴째": "承諾待ち・{0}ターン目",
+        "IT 기획 PM": "IT企画・PM",
+        "대기업 사무": "大企業・事務",
+        "스타트업 사업": "スタートアップ・事業",
+        "공공 연구": "公共・研究",
+        "자영업 프리랜서": "自営・フリーランス",
+        "맛집 요리": "グルメ・料理",
+        "집콕 독서 게임": "おうち・読書・ゲーム",
+        "여행 드라이브": "旅行・ドライブ",
+        "운동 액티비티": "運動・アクティビティ",
+        "전시 공연·카페 산책": "展示・公演、カフェ・散歩",
+      }
+    };
+    /* @i18n-dict-end */
+    const I18N_TABLE = (APP_LANG === "ko") ? null : (I18N[APP_LANG] || null);
+    const I18N_ATTRS = ["placeholder", "aria-label", "title", "alt", "label"];
+    const I18N_CACHE = new Map();
+    let I18N_PATTERNS = null;
+    let I18N_DEPTH = 0;
+    function i18nPatterns() {
+      if (I18N_PATTERNS) return I18N_PATTERNS;
+      I18N_PATTERNS = [];
+      if (I18N_TABLE) {
+        Object.keys(I18N_TABLE).forEach(function (key) {
+          if (key.indexOf("{") < 0) return;
+          var src = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+            .replace(/\\\{(\d+)\\\}/g, "(.+?)")
+            .split(" ").join("\\s+");
+          try { I18N_PATTERNS.push({ re: new RegExp("^" + src + "$"), val: I18N_TABLE[key] }); } catch (e) {}
+        });
+        /* 긴(구체적인) 패턴이 먼저 잡히도록 */
+        I18N_PATTERNS.sort(function (a, b) { return b.re.source.length - a.re.source.length; });
+      }
+      return I18N_PATTERNS;
+    }
+    function i18nApplyPattern(val, m) {
+      return val.replace(/\{(\d+)\}/g, function (_, n) {
+        var raw = m[Number(n) + 1];
+        return raw === undefined ? "" : trText(raw);
+      });
+    }
+    /* 화면 글자 하나를 사전으로 번역한다(ko 면 그대로). 못 찾으면 원문 그대로. */
+    function trText(raw) {
+      if (I18N_TABLE === null || raw == null || I18N_DEPTH > 3) return raw;
+      var str = String(raw);
+      var trimmed = str.trim();
+      if (!trimmed || !/[가-힣]/.test(trimmed)) return raw;
+      var hit = I18N_CACHE.get(trimmed);
+      if (hit === undefined) {
+        hit = null;
+        if (Object.prototype.hasOwnProperty.call(I18N_TABLE, trimmed)) {
+          hit = I18N_TABLE[trimmed];
+        } else {
+          var pats = i18nPatterns();
+          for (var i = 0; i < pats.length; i++) {
+            var m = pats[i].re.exec(trimmed);
+            if (m) {
+              I18N_DEPTH += 1;
+              try { hit = i18nApplyPattern(pats[i].val, m); } finally { I18N_DEPTH -= 1; }
+              break;
+            }
+          }
+        }
+        if (hit === null && trimmed.indexOf(" · ") >= 0) {
+          /* "스카이 · ㅅ" 처럼 조각이 합쳐진 글자 — 각 조각이 사전에 있으면 조각별로 바꿔 잇는다 */
+          var parts = trimmed.split(" · "), any = false;
+          var out = parts.map(function (p) {
+            if (Object.prototype.hasOwnProperty.call(I18N_TABLE, p)) { any = true; return I18N_TABLE[p]; }
+            return p;
+          });
+          if (any) hit = out.join(" · ");
+        }
+        if (hit === null && trimmed.indexOf(", ") >= 0) {
+          /* "서울, 경기" · "전시 공연, 카페 산책" 처럼 쉼표로 합쳐진 목록 */
+          var segs = trimmed.split(", "), any2 = false;
+          var out2 = segs.map(function (p) {
+            if (Object.prototype.hasOwnProperty.call(I18N_TABLE, p)) { any2 = true; return I18N_TABLE[p]; }
+            return p;
+          });
+          if (any2) hit = out2.join(", ");
+        }
+        if (hit === null) {
+          /* "핸들 (사전 대화 중)" 처럼 뒤 괄호 안만 상태 문구인 글자 */
+          var pm = /^(.+?) \((.+)\)$/.exec(trimmed);
+          if (pm && /[가-힣]/.test(pm[2])) {
+            var inner = trText(pm[2]);
+            if (inner !== pm[2]) hit = pm[1] + " (" + inner + ")";
+          }
+        }
+        I18N_CACHE.set(trimmed, hit);
+      }
+      if (hit === null || hit === undefined) return raw;
+      var at = str.indexOf(trimmed);
+      return str.slice(0, at) + hit + str.slice(at + trimmed.length);
+    }
+    function i18nLocalizeAttrs(el) {
+      for (var i = 0; i < I18N_ATTRS.length; i++) {
+        var a = I18N_ATTRS[i];
+        if (!el.hasAttribute || !el.hasAttribute(a)) continue;
+        var v = el.getAttribute(a);
+        if (!v || !/[가-힣]/.test(v)) continue;
+        var t = trText(v);
+        if (t !== v) el.setAttribute(a, t);
+      }
+    }
+    function localizeTree(root) {
+      if (!root || I18N_TABLE === null) return;
+      var stack = [];
+      if (root.nodeType === 1) stack.push(root);
+      var kids = root.childNodes || [];
+      for (var i = 0; i < kids.length; i++) stack.push(kids[i]);
+      while (stack.length) {
+        var n = stack.pop();
+        if (n.nodeType === 3) {
+          var v = n.nodeValue;
+          if (v && /[가-힣]/.test(v)) { var tv = trText(v); if (tv !== v) n.nodeValue = tv; }
+        } else if (n.nodeType === 1) {
+          var tag = n.tagName;
+          if (tag === "SCRIPT" || tag === "STYLE" || tag === "NOSCRIPT") continue;
+          if (tag === "TEXTAREA") { i18nLocalizeAttrs(n); continue; } /* 입력 내용(value)은 건드리지 않는다 */
+          i18nLocalizeAttrs(n);
+          for (var j = 0; j < n.childNodes.length; j++) stack.push(n.childNodes[j]);
+        }
+      }
+    }
+    function localizeDocumentTitle() {
+      if (I18N_TABLE === null || !document.title) return;
+      var t = trText(document.title);
+      if (t !== document.title) document.title = t;
+    }
+    function i18nNormalizeTitle() {
+      /* 파일 기본 제목(언어별 정적 파일의 <title>)은 ?lang 으로 언어가 바뀌면 그 언어 제목으로 맞춘다.
+         ownerName 으로 만든 제목("{0}님의 비서팅 라운지")은 trText 가 패턴으로 번역한다. */
+      var titles = { ko: "내 비서팅 라운지", en: "My Biseoting Lounge", es: "Mi lounge de Biseoting", ja: "マイ・ビソティング・ラウンジ" };
+      var cur = document.title;
+      if (cur === titles[APP_LANG]) return;
+      for (var k in titles) {
+        if (k !== APP_LANG && titles[k] === cur) { document.title = titles[APP_LANG]; return; }
+      }
+    }
+    function initI18n() {
+      document.documentElement.setAttribute("data-lang", APP_LANG);
+      document.documentElement.setAttribute("lang", APP_LANG);
+      i18nNormalizeTitle();
+      if (I18N_TABLE === null) return; /* ko — 아무것도 바꾸지 않는다 */
+      localizeTree(document.body);
+      localizeDocumentTitle();
+      if (typeof MutationObserver === "undefined") return;
+      var queued = false;
+      var obs = new MutationObserver(function () {
+        if (queued) return;
+        queued = true;
+        Promise.resolve().then(function () {
+          queued = false;
+          obs.disconnect();
+          localizeTree(document.body);
+          localizeDocumentTitle();
+          obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS });
+        });
+      });
+      obs.observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: I18N_ATTRS });
+    }
     let EMBEDDED_RAW = readEmbeddedRaw();
     let MY_DATA = null;      // 적용된 대시보드(embedded 또는 api/load)
     let MY_PROFILE = null;   // 내 익명 프로필(my_profile)
@@ -4850,40 +6474,51 @@
       return (list || []).map(function (v) { return (map && map[v]) || humanizeVal(v); }).join(" / ");
     }
 
+    /* v1.7.6 — 변경 요청 문구 조각을 라운지 언어(APP_LANG)로 만든다. ko 는 원문 그대로. */
+    function peL(s) { return trText(s); }
+    function peListText(list, map) {
+      const sep = APP_LANG === "ko" ? " / " : ", ";
+      return (list || []).map(function (v) { return peL((map && map[v]) || humanizeVal(v)); }).join(sep);
+    }
+    function peItem(label, value) {
+      return APP_LANG === "ko" ? (label + " " + value) : (peL(label) + ": " + value);
+    }
+
     /* 바뀐 항목만 골라 요청 문구 조각으로 만든다. */
     function peChangeItems() {
       const base = peBaseDraft();
       const d = peEnsureDraft();
       const items = [];
+      const EMPTY = APP_LANG === "ko" ? "비우기" : peL("비우기");
       const colorChanged = d.color !== base.color;
       const consChanged = d.consonant !== base.consonant;
-      if (colorChanged && consChanged) items.push("캐릭터 " + PICKLE_COLOR_META[d.color].label + "·" + d.consonant);
-      else if (colorChanged) items.push("캐릭터 색 " + PICKLE_COLOR_META[d.color].label);
-      else if (consChanged) items.push("캐릭터 자음 " + d.consonant);
+      if (colorChanged && consChanged) items.push(peItem("캐릭터", peL(PICKLE_COLOR_META[d.color].label) + "·" + d.consonant));
+      else if (colorChanged) items.push(peItem("캐릭터 색", peL(PICKLE_COLOR_META[d.color].label)));
+      else if (consChanged) items.push(peItem("캐릭터 자음", d.consonant));
 
       const bio = String(d.one_line_bio || "").trim();
-      if (bio !== String(base.one_line_bio || "").trim()) items.push("한 줄 소개 " + (bio || "비우기"));
-      if (d.region !== base.region) items.push("활동 지역 " + (d.region ? regionLabelOf(d.region) : "비우기"));
-      if (String(d.height_cm) !== String(base.height_cm)) items.push("키 " + (d.height_cm ? d.height_cm + "cm" : "비우기"));
-      if (d.job_category !== base.job_category) items.push("직군 " + (d.job_category ? (PE_JOB_LABELS[d.job_category] || humanizeVal(d.job_category)) : "비우기"));
-      if (d.smoking !== base.smoking) items.push("흡연 " + (d.smoking || "비우기"));
-      if (d.drinking !== base.drinking) items.push("음주 " + (d.drinking ? (PE_DRINKING_LABELS[d.drinking] || d.drinking) : "비우기"));
+      if (bio !== String(base.one_line_bio || "").trim()) items.push(peItem("한 줄 소개", bio || EMPTY));
+      if (d.region !== base.region) items.push(peItem("활동 지역", d.region ? peL(regionLabelOf(d.region)) : EMPTY));
+      if (String(d.height_cm) !== String(base.height_cm)) items.push(peItem("키", d.height_cm ? d.height_cm + "cm" : EMPTY));
+      if (d.job_category !== base.job_category) items.push(peItem("직군", d.job_category ? peL(PE_JOB_LABELS[d.job_category] || humanizeVal(d.job_category)) : EMPTY));
+      if (d.smoking !== base.smoking) items.push(peItem("흡연", d.smoking ? peL(d.smoking) : EMPTY));
+      if (d.drinking !== base.drinking) items.push(peItem("음주", d.drinking ? peL(PE_DRINKING_LABELS[d.drinking] || d.drinking) : EMPTY));
       if (peJoinLabels(d.weekend_style, PE_WEEKEND_STYLE_LABELS) !== peJoinLabels(base.weekend_style, PE_WEEKEND_STYLE_LABELS)) {
-        items.push("주말 스타일 " + (d.weekend_style.length ? peJoinLabels(d.weekend_style, PE_WEEKEND_STYLE_LABELS) : "비우기"));
+        items.push(peItem("주말 스타일", d.weekend_style.length ? peListText(d.weekend_style, PE_WEEKEND_STYLE_LABELS) : EMPTY));
       }
-      if (d.weekend_energy !== base.weekend_energy) items.push("주말 에너지 " + (d.weekend_energy ? (PE_WEEKEND_ENERGY_LABELS[d.weekend_energy] || humanizeVal(d.weekend_energy)) : "비우기"));
-      if (d.contact_frequency !== base.contact_frequency) items.push("연락 템포 " + (d.contact_frequency ? (PE_CONTACT_LABELS[d.contact_frequency] || humanizeVal(d.contact_frequency)) : "비우기"));
-      if (d.meeting_goal !== base.meeting_goal) items.push("만남 목표 " + (d.meeting_goal ? (PE_GOAL_LABELS[d.meeting_goal] || humanizeVal(d.meeting_goal)) : "비우기"));
-      if (d.conflict_style !== base.conflict_style) items.push("갈등 방식 " + (d.conflict_style ? (PE_CONFLICT_LABELS[d.conflict_style] || humanizeVal(d.conflict_style)) : "비우기"));
+      if (d.weekend_energy !== base.weekend_energy) items.push(peItem("주말 에너지", d.weekend_energy ? peL(PE_WEEKEND_ENERGY_LABELS[d.weekend_energy] || humanizeVal(d.weekend_energy)) : EMPTY));
+      if (d.contact_frequency !== base.contact_frequency) items.push(peItem("연락 템포", d.contact_frequency ? peL(PE_CONTACT_LABELS[d.contact_frequency] || humanizeVal(d.contact_frequency)) : EMPTY));
+      if (d.meeting_goal !== base.meeting_goal) items.push(peItem("만남 목표", d.meeting_goal ? peL(PE_GOAL_LABELS[d.meeting_goal] || humanizeVal(d.meeting_goal)) : EMPTY));
+      if (d.conflict_style !== base.conflict_style) items.push(peItem("갈등 방식", d.conflict_style ? peL(PE_CONFLICT_LABELS[d.conflict_style] || humanizeVal(d.conflict_style)) : EMPTY));
       if (String(d.min_birth_year) !== String(base.min_birth_year) || String(d.max_birth_year) !== String(base.max_birth_year)) {
         let range = "";
         if (d.min_birth_year && d.max_birth_year) range = d.min_birth_year + "~" + d.max_birth_year + "년생";
         else if (d.min_birth_year) range = d.min_birth_year + "년생 이상";
         else if (d.max_birth_year) range = d.max_birth_year + "년생 이하";
-        items.push("희망 나이 범위 " + (range || "비우기"));
+        items.push(peItem("희망 나이 범위", range ? peL(range) : EMPTY));
       }
       if (peJoinLabels(d.dealbreakers, PE_DEALBREAKER_LABELS) !== peJoinLabels(base.dealbreakers, PE_DEALBREAKER_LABELS)) {
-        items.push("절대 조건 " + (d.dealbreakers.length ? peJoinLabels(d.dealbreakers, PE_DEALBREAKER_LABELS) : "비우기"));
+        items.push(peItem("절대 조건", d.dealbreakers.length ? peListText(d.dealbreakers, PE_DEALBREAKER_LABELS) : EMPTY));
       }
       return items;
     }
@@ -4891,7 +6526,7 @@
     const PE_REQUEST_PREFIX = "비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신): ";
     function peRequestText() {
       const items = peChangeItems();
-      return items.length ? PE_REQUEST_PREFIX + items.join(", ") : "";
+      return items.length ? peL(PE_REQUEST_PREFIX) + items.join(", ") : "";
     }
 
     /* ── 캐릭터 시트 ─────────────────────────────────────────────── */
@@ -5815,13 +7450,13 @@
 
     function relayTextOf(rec) {
       const head = rec.decision === "accepted"
-        ? "비서팅에서 내가 고른 후보 수락 결정을 반영해줘."
-        : "비서팅에서 내가 고른 후보 패스 결정을 반영해줘.";
+        ? trText("비서팅에서 내가 고른 후보 수락 결정을 반영해줘.")
+        : trText("비서팅에서 내가 고른 후보 패스 결정을 반영해줘.");
       const lines = [head];
       const meta = [];
-      if (rec.id) meta.push("후보 " + rec.id);
-      if (rec.match_id) meta.push("방 " + rec.match_id);
-      if (rec.decision === "accepted" && rec.contact_email) meta.push("이메일 " + rec.contact_email);
+      if (rec.id) meta.push(trText("후보 " + rec.id));
+      if (rec.match_id) meta.push(trText("방 " + rec.match_id));
+      if (rec.decision === "accepted" && rec.contact_email) meta.push(trText("이메일 " + rec.contact_email));
       if (meta.length) lines.push("(" + meta.join(" · ") + ")");
       return lines.join("\n");
     }
@@ -7100,7 +8735,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.5";
+    const APP_SKILL_VERSION = "1.7.6";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 
@@ -7116,7 +8751,7 @@
 
     function skillUpdateRequestText() {
       const ver = LATEST_SKILL_VERSION_SEEN ? " (v" + LATEST_SKILL_VERSION_SEEN + ")" : "";
-      return "비서팅 스킬·라운지 템플릿을 최신 버전" + ver + "으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!";
+      return trText("비서팅 스킬·라운지 템플릿을 최신 버전" + ver + "으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!");
     }
 
     function copySkillUpdateRequest() {
@@ -7160,7 +8795,8 @@
             const numEl = document.getElementById("latest-ver-num");
             if (numEl) numEl.textContent = LATEST_SKILL_VERSION_SEEN;
             const notesEl = document.getElementById("latest-ver-notes");
-            if (notesEl && data.update_notes) notesEl.textContent = data.update_notes;
+            /* v1.7.6 — 서버 update_notes 는 한국어라, ko 일 때만 넣는다. 다른 언어는 번역된 기본 안내를 둔다. */
+            if (notesEl && data.update_notes && APP_LANG === "ko") notesEl.textContent = data.update_notes;
             const banner = document.getElementById("skill-update-banner");
             if (banner) banner.style.display = "block";
             return;
@@ -7523,6 +9159,7 @@
       checkSkillUpdate();
     }
     function bootTemplate() {
+      initI18n(); /* v1.7.6 — 화면 글자를 라운지 언어(APP_LANG)로 바꾼다(ko 면 그대로) */
       probeLoungeBg();
       recoverRecentDecision();
       peInitMode(); /* v1.7.4 — USE_API=false 일 때만 편집 버튼 표시 */

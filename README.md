@@ -4,12 +4,20 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.5**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.6**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
-- 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장
+- 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장 · **4개 국어(ko·en·es·ja)**: [`template/en/index.html`](./template/en/index.html) · [`template/es/index.html`](./template/es/index.html) · [`template/ja/index.html`](./template/ja/index.html) (빌드: `python3 scripts/build_i18n_templates.py`)
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.6 변경 (2026-12-26)
+
+- **라운지 템플릿 4개 국어 공식 지원** — 단일 원본 `template/index.html` 안에 4개 국어 사전 `I18N = { ko, en, es, ja }` 를 넣고, 화면 글자(헤더·잠금 화면·3탭·업데이트 배너·5성급 라운지 상태·후보 카드·수락/이메일 시트·AI 비서 캐릭터·내 익명 프로필·프로필 편집 시트·토스트)를 고른 언어로 바꿔 그립니다. **API 필드명·enum 코드·지역 코드(`kr-seoul-gangnam` 등)는 번역하지 않습니다.** 변경 요청 문구·업데이트 요청 문구·복사용 결정 문장도 그 언어로 만들어집니다.
+- **언어별 정적 파일 자동 생성** — `scripts/build_i18n_templates.py` 가 원본에서 [`template/en/index.html`](./template/en/index.html) · [`template/es/index.html`](./template/es/index.html) · [`template/ja/index.html`](./template/ja/index.html) 을 만듭니다(`DEFAULT_APP_LANG`·`<html lang>`·`<title>` 3곳만 치환, `--check`로 동기화 확인). 외국어 사용자는 즉흥 번역 없이 자기 언어 파일을 그대로 내려받아 씁니다(`AGENT_GUIDE.md` 4-5절).
+- **실행 시 언어** — URL `?lang=en|es|ja|ko` → `DEFAULT_APP_LANG`(언어 파일) → `ko`. `USE_API=true`(피클 미니앱 모드)는 `?lang` 이 없으면 기존처럼 한국어 그대로입니다.
+- **레이아웃 방어 CSS** — 영어·스페인어 버튼·탭·배지·하단 2열 버튼이 390px에서 줄바꿈돼도 겹침·가로 스크롤이 생기지 않게 했습니다(4개 언어 390×844 검증: 가로 넘침 0 · JS 오류 0).
+- 버전 1.7.6: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html` + `template/{en,es,ja}/index.html`·`scripts/build_i18n_templates.py`·`README.md`.
 
 ## v1.7.5 변경 (2026-12-26)
 
