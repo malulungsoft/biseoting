@@ -104,9 +104,48 @@
   .vault-note{font-size:12.5px;color:var(--muted);margin-top:10px}
 
   /* ── 내 프로필 ─────────────────────────────────────── */
-  .kv{display:grid;grid-template-columns:86px 1fr;gap:6px 10px;font-size:13.5px;margin-top:10px}
+  /* ── 5성급 프라이빗 라운지 ─────────────────────────── */
+  .lounge-card{position:relative;background:var(--card);border:1px solid #E6D3AE;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-bottom:14px}
+  .lounge-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 13px;border-bottom:1px solid #EADFC8;background:linear-gradient(180deg,#FFFBF1,#FFFDF9)}
+  .lounge-sum{display:flex;align-items:center;gap:7px;min-width:0;flex:1 1 auto;font-size:12.5px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+  .lounge-sum .live{flex:none;width:7px;height:7px;border-radius:50%;background:#C8393F;box-shadow:0 0 0 3px rgba(200,57,63,.14)}
+  .lounge-sum b{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .lounge-count{flex:0 0 auto;font-size:11.5px;font-weight:700;color:#8A6A1E;white-space:nowrap}
+  .lounge-stage{position:relative;width:100%;height:0;padding-bottom:56.25%;overflow:hidden;background:radial-gradient(120% 100% at 50% 0%, #FBEFD8 0%, #F0DDBD 46%, #D9C098 100%)}
+  .lounge-stage.is-nobg::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 42% at 50% 42%, rgba(255,255,255,.55), transparent 72%), repeating-linear-gradient(135deg, rgba(176,141,87,.08) 0 2px, transparent 2px 22px)}
+  .lounge-bgimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+  .lounge-stage::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg, rgba(43,38,34,.08), rgba(43,38,34,0) 28%, rgba(43,38,34,0) 72%, rgba(43,38,34,.10));z-index:1}
+  .lseat{position:absolute;width:9%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;z-index:2}
+  .lseat-chip{font-size:9.5px;font-weight:800;line-height:1;padding:3px 6px;border-radius:999px;background:#FFFDF9;color:#2B2622;border:1px solid #E6D3AE;white-space:nowrap;margin-bottom:2px;box-shadow:0 2px 6px rgba(60,42,20,.18)}
+  .lseat-chip.gold{background:#FFF3D0;border-color:#E3C275;color:#7A5A22}
+  .lseat-chip.ok{background:#E6F0EA;border-color:#BFD8C9;color:#3E7A5C}
+  .lseat-chip.muted{background:#F1EADF;border-color:#E0D4C0;color:#8B7C6A}
+  .lseat-chip.me{background:#2B2622;border-color:#2B2622;color:#FFFDF9}
+  .lseat-fig{position:relative;display:block;width:100%;height:0;padding-bottom:95.6%}
+  .lseat-pin{position:absolute;left:0;top:0;display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;border:2px solid #FFFDF9;box-sizing:border-box;font-weight:800;font-size:10px;box-shadow:0 5px 12px rgba(60,42,20,.24)}
+  .lseat-sprite{position:absolute;left:0;top:0;width:100%;height:auto;display:block;image-rendering:pixelated}
+  .lseat-fig.has-sprite .lseat-pin{display:none}
+  .lseat-cons{position:absolute;right:-4px;bottom:-2px;min-width:15px;height:15px;padding:0 3px;border-radius:999px;background:#FFFDF9;border:1.5px solid #E6D3AE;box-sizing:border-box;font-size:9px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center}
+  .lounge-cap{display:flex;flex-direction:column;gap:3px;padding:9px 12px 10px;border-top:1px solid #EADFC8}
+  .lounge-cap p{margin:0;font-size:12px;font-weight:600;line-height:1.4;color:var(--ink)}
+  .lounge-privacy{font-size:10.5px;color:var(--muted)}
+
+  /* ── 내 프로필 ─────────────────────────────────────── */
+  .kv{display:grid;grid-template-columns:104px 1fr;gap:6px 10px;font-size:13.5px;margin-top:8px;align-items:baseline}
   .kv dt{color:var(--muted)}
   .kv dd{margin:0}
+  .kv dd.todo{color:#A9998A;background:#FAF6EE;border:1px dashed #E3D8C4;border-radius:8px;padding:1px 7px;font-size:12px;justify-self:start}
+  .char-card{display:flex;align-items:center;gap:14px}
+  .char-avatar{flex:none;width:58px;height:58px;border-radius:20px;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 -6px 12px rgba(60,42,20,.08)}
+  .char-avatar span{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.02em}
+  .char-info{min-width:0}
+  .char-name{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-top:2px}
+  .char-tag{font-size:11px;font-weight:700;color:var(--muted);background:#F1EADF;border-radius:999px;padding:2px 8px;vertical-align:2px;margin-left:4px}
+  .char-desc{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+  .me-sec{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .me-sec h3{font-size:13.5px;margin:0;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
+  .me-soft-note{margin-top:12px;font-size:12.5px;color:#8B7C6A;background:#FBF6EC;border:1px solid #EADFC8;border-radius:12px;padding:8px 11px}
+  .card p.me-hint{margin:0 0 12px;font-size:13px;color:var(--ink);background:#FBF6EC;border:1px solid #EADFC8;border-radius:12px;padding:10px 12px}
 
   /* ── 모달 / 시트 ───────────────────────────────────── */
   .overlay{position:fixed;inset:0;background:rgba(30,22,14,.45);display:flex;align-items:flex-end;justify-content:center;padding:0;z-index:50}
@@ -173,6 +212,7 @@
 
   <!-- ── 오늘의 리포트 ───────────────────────────────── -->
   <section id="view-report" role="tabpanel" aria-labelledby="tab-report">
+    <div id="lounge-box"></div>
     <div class="card" id="howto-card">
       <div class="eyebrow">비서팅은 이렇게 진행돼요</div>
       <ol class="steps">
@@ -238,7 +278,7 @@
 
 <script>
 /* ═══════════════════════════════════════════════════════════════════════════
-   비서팅 크로스 에이전트 라운지 템플릿 (v1.7.0 · cross-1.0)
+   비서팅 크로스 에이전트 라운지 템플릿 (v1.7.1 · cross-1.0)
    ─ 단일 HTML · 외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작
    ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
    ─ 🔴 agent_token(비밀 토큰)은 이 파일에 절대 넣지 않는다.
@@ -273,11 +313,13 @@ window.BISEOTING_DATA = {
   updated_at: "2026-12-25T12:00:00+09:00",
   my_profile: {
     handle: "차분한고양이_7k2m",
+    agent_color: "lavender",
+    agent_consonant: "ㄱ",
     ai_review: "조용한 카페와 전시회를 좋아하고, 연락은 여유롭게 자주 나누는 편이에요.",
     ai_tags: ["#전시_공연", "#비흡연", "#진지한_연애"],
     basic: { gender: "F", birth_year: 1992, height_cm: 164, region: "kr-seoul", job_category: "IT_디자인" },
-    lifestyle: { smoking: "비흡연", drinking: "가끔(월1~2회)", weekend_style: ["전시_공연", "카페_산책"] },
-    dating_values: { contact_frequency: "하루_몇번_여유롭게", meeting_goal: "진지한_연애", conflict_style: "잠시_생각후_대화" },
+    lifestyle: { smoking: "비흡연", drinking: "가끔(월1~2회)", weekend_style: ["전시_공연", "카페_산책"], weekend_energy: "하루는_집_충전" },
+    dating_values: { contact_frequency: "하루_몇번_여유롭게", meeting_goal: "진지한_연애", conflict_style: "잠시_생각후_대화", intro_tags: ["#주말엔_전시", "#비흡연"] },
     preferences: { target_gender: "M", age_range: { min_birth_year: 1985, max_birth_year: 1995 }, preferred_regions: ["kr-seoul", "kr-gyeonggi"], dealbreakers: ["흡연_불가"] }
   },
   candidates: [
@@ -379,6 +421,68 @@ window.BISEOTING_DATA = {
     if (REGION_LABELS[c]) return REGION_LABELS[c];
     var slug = c.indexOf("-") >= 0 ? c.slice(c.indexOf("-") + 1) : c;
     return slug.replace(/-/g, " ").replace(/\b[a-z]/g, function (m) { return m.toUpperCase(); });
+  }
+
+  /* ── v1.7.1 — 내 AI 비서 캐릭터(색·자음) · 5성급 프라이빗 라운지 ── */
+  var AGENT_COLORS = {
+    rose: { label: "로즈", ink: "#C9314F", dot: "#F18BA8" },
+    sky: { label: "스카이", ink: "#2C6FA6", dot: "#8FC3EE" },
+    mint: { label: "민트", ink: "#0F7B5C", dot: "#8FD9BE" },
+    lavender: { label: "라벤더", ink: "#6B4FA8", dot: "#B9A6E8" },
+    peach: { label: "피치", ink: "#B4562A", dot: "#F6B08C" },
+    cream: { label: "크림", ink: "#8A6A1E", dot: "#EBD49A" }
+  };
+  var AGENT_COLOR_ORDER = ["rose", "sky", "mint", "lavender", "peach", "cream"];
+  var AGENT_CONSONANTS = ["ㄱ", "ㄴ", "ㄷ", "ㄹ", "ㅁ", "ㅂ", "ㅅ", "ㅇ", "ㅈ", "ㅊ", "ㅋ", "ㅌ", "ㅍ", "ㅎ"];
+  var LOUNGE_CDN = "https://biseoting.my/demo/lounge/";
+  /* 상대 좌석 — 미니앱 라운지 좌표(1672×941)를 %로 옮김. 최대 6곳 */
+  var LOUNGE_SEATS = [
+    { x: 63.9, y: 59.1 }, { x: 30.7, y: 57.0 }, { x: 21.7, y: 26.7 },
+    { x: 75.7, y: 24.0 }, { x: 57.9, y: 3.8 }, { x: 88.0, y: 50.0 }
+  ];
+  var LOUNGE_ME_SEAT = { x: 47, y: 40 };
+  var PROFILE_TODO = "미입력 · 비서에게 알려 주세요";
+
+  function agentCharHash(value) {
+    var s = String(value == null ? "" : value), h = 2166136261;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return Math.abs(h | 0);
+  }
+  function normAgentColor(v) { var c = String(v == null ? "" : v).trim().toLowerCase(); return AGENT_COLORS[c] ? c : ""; }
+  function normAgentConsonant(v) { var c = String(v == null ? "" : v).trim(); return AGENT_CONSONANTS.indexOf(c) >= 0 ? c : ""; }
+  /* 내 캐릭터: my_profile.agent_color·agent_consonant(없으면 데이터 루트) 우선,
+     미설정이면 handle에서 고정된 기본값을 고른다(피클 미니앱과 같은 해시 방식). */
+  function myAgentCharacter(d, p) {
+    var rawColor = (p && p.agent_color) || (d && d.agent_color) || "";
+    var rawCons = (p && p.agent_consonant) || (d && d.agent_consonant) || "";
+    var color = normAgentColor(rawColor), cons = normAgentConsonant(rawCons);
+    var seed = String((p && (p.handle || p.id)) || (d && d.member_key) || "biseoting_me");
+    var isDefault = !color && !cons;
+    if (!color) color = AGENT_COLOR_ORDER[agentCharHash(seed) % AGENT_COLOR_ORDER.length];
+    if (!cons) cons = AGENT_CONSONANTS[agentCharHash(seed + "#consonant") % AGENT_CONSONANTS.length];
+    return { color: color, consonant: cons, isDefault: isDefault };
+  }
+  /* 상대 캐릭터: 서버가 준 값 우선, 없으면 id/handle에서 고정값 */
+  function candidateCharacter(c, i) {
+    var seed = String((c && (c.id || c.handle)) || ("cand" + i));
+    return {
+      color: normAgentColor(c && c.agent_color) || AGENT_COLOR_ORDER[agentCharHash(seed) % AGENT_COLOR_ORDER.length],
+      consonant: normAgentConsonant(c && c.agent_consonant) || AGENT_CONSONANTS[agentCharHash(seed + "#consonant") % AGENT_CONSONANTS.length]
+    };
+  }
+  function humanizeVal(v) { return String(v == null ? "" : v).replace(/_/g, " ").trim(); }
+  function listValText(arr) {
+    if (!Array.isArray(arr)) return "";
+    return arr.filter(function (x) { return x != null && String(x).trim() !== ""; }).map(humanizeVal).join(", ");
+  }
+  function genderText(g) { return g === "F" ? "여성" : g === "M" ? "남성" : ""; }
+  function ageRangeText(ar) {
+    if (!ar || typeof ar !== "object") return "";
+    var lo = ar.min_birth_year, hi = ar.max_birth_year;
+    if (lo && hi) return lo + "년생 ~ " + hi + "년생";
+    if (lo) return lo + "년생 이상";
+    if (hi) return hi + "년생 이하";
+    return "";
   }
 
   /* ── 작은 유틸 ─────────────────────────────────────── */
@@ -664,6 +768,16 @@ window.BISEOTING_DATA = {
     list.innerHTML = matched.map(vaultCard).join("");
   }
 
+  /* ── 내 프로필: AI 비서 캐릭터 카드 + 4개 섹션(빈 항목도 숨기지 않는다) ── */
+  function profileKvSection(title, rows) {
+    return '<div class="me-sec"><h3>' + esc(title) + '</h3><dl class="kv">' +
+      rows.map(function (r) {
+        return "<dt>" + esc(r[0]) + "</dt>" + (r[1]
+          ? "<dd>" + esc(r[1]) + "</dd>"
+          : '<dd class="todo">' + PROFILE_TODO + "</dd>");
+      }).join("") + "</dl></div>";
+  }
+
   function renderMe() {
     var d = state.dashboard;
     var box = $("me-card");
@@ -671,33 +785,155 @@ window.BISEOTING_DATA = {
       box.innerHTML = '<div class="card empty">아직 내 익명 프로필이 없어요.<br>비서에게 “비서팅 프로필 알려줘”라고 말하면 여기에 보여요.</div>';
       return;
     }
-    var p = d.my_profile, b = p.basic || {}, l = p.lifestyle || {}, v = p.dating_values || {};
+    var p = d.my_profile, b = p.basic || {}, l = p.lifestyle || {}, v = p.dating_values || {}, w = p.preferences || {};
     var tags = Array.isArray(p.ai_tags) && p.ai_tags.length
       ? '<div class="tags">' + p.ai_tags.map(function (t) { return '<span class="tag">' + esc(t) + "</span>"; }).join("") + "</div>" : "";
-    var rows = [];
-    if (b.gender) rows.push(["성별", b.gender === "F" ? "여성" : "남성"]);
-    if (b.birth_year) rows.push(["출생연도", b.birth_year + "년생"]);
-    if (b.height_cm) rows.push(["키", b.height_cm + "cm"]);
-    if (b.region) rows.push(["활동 지역", regionLabel(b.region)]);
-    if (b.job_category) rows.push(["직군", String(b.job_category).replace(/_/g, " ")]);
-    var prefs = (p.preferences && Array.isArray(p.preferences.preferred_regions)) ? p.preferences.preferred_regions : [];
-    if (prefs.length) rows.push(["선호 지역", prefs.map(regionLabel).join(", ")]);
-    if (l.smoking) rows.push(["흡연", l.smoking]);
-    if (l.drinking) rows.push(["음주", l.drinking]);
-    if (Array.isArray(l.weekend_style) && l.weekend_style.length) rows.push(["주말", l.weekend_style.join(", ").replace(/_/g, " ")]);
-    if (v.contact_frequency) rows.push(["연락", String(v.contact_frequency).replace(/_/g, " ")]);
-    if (v.meeting_goal) rows.push(["만남 목표", String(v.meeting_goal).replace(/_/g, " ")]);
-    if (v.conflict_style) rows.push(["갈등", String(v.conflict_style).replace(/_/g, " ")]);
-    box.innerHTML = '<div class="card"><div class="eyebrow">내 익명 프로필</div>' +
+
+    var ch = myAgentCharacter(d, p), cm = AGENT_COLORS[ch.color] || AGENT_COLORS.sky;
+    var charCard = '<div class="card char-card">' +
+      '<div class="char-avatar" style="background:' + cm.dot + '"><span style="color:' + cm.ink + '">' + esc(ch.consonant) + "</span></div>" +
+      '<div class="char-info"><div class="eyebrow">내 AI 비서 캐릭터</div>' +
+      '<div class="char-name">' + esc(cm.label) + " · " + esc(ch.consonant) + (ch.isDefault ? ' <span class="char-tag">기본값</span>' : "") + "</div>" +
+      '<div class="char-desc">' + (ch.isDefault ? "아직 안 골랐어요. " : "") + "비서에게 색·자음 바꿔 달라고 말할 수 있어요.</div></div></div>";
+
+    var basic = [
+      ["성별", genderText(b.gender)],
+      ["출생연도", b.birth_year ? b.birth_year + "년생" : ""],
+      ["활동 지역", b.region ? regionLabel(b.region) : ""],
+      ["키", b.height_cm ? b.height_cm + "cm" : ""],
+      ["직군", b.job_category ? humanizeVal(b.job_category) : ""]
+    ];
+    var lifestyle = [
+      ["흡연", l.smoking ? humanizeVal(l.smoking) : ""],
+      ["음주", l.drinking ? humanizeVal(l.drinking) : ""],
+      ["주말 스타일", listValText(l.weekend_style)],
+      ["주말 에너지", l.weekend_energy ? humanizeVal(l.weekend_energy) : ""]
+    ];
+    var dating = [
+      ["연락 템포", v.contact_frequency ? humanizeVal(v.contact_frequency) : ""],
+      ["만남 목표", v.meeting_goal ? humanizeVal(v.meeting_goal) : ""],
+      ["갈등 방식", v.conflict_style ? humanizeVal(v.conflict_style) : ""],
+      ["소개 태그", listValText(v.intro_tags)]
+    ];
+    var prefRegions = Array.isArray(w.preferred_regions) ? w.preferred_regions : [];
+    var wishes = [
+      ["상대 성별", genderText(w.target_gender)],
+      ["희망 나이 범위", ageRangeText(w.age_range)],
+      ["선호 지역", prefRegions.length ? prefRegions.map(regionLabel).join(", ") : ""],
+      ["절대 조건", listValText(w.dealbreakers)]
+    ];
+    var hasMissing = [].concat(basic, lifestyle, dating, wishes).some(function (r) { return !r[1]; });
+
+    box.innerHTML = charCard +
+      '<div class="card"><div class="eyebrow">내 익명 프로필</div>' +
       '<h2>' + esc(p.handle || "내 익명 프로필") + "</h2>" +
       (p.ai_review ? '<p style="color:var(--ink);font-size:14px">“' + esc(p.ai_review) + "”</p>" : "") +
       tags +
-      (rows.length ? '<dl class="kv">' + rows.map(function (r) { return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(r[1]) + "</dd>"; }).join("") + "</dl>" : "") +
+      (hasMissing ? '<div class="me-soft-note">아직 안 알려줬어요 — 비워 둔 항목은 비서에게 말하면 채워져요.</div>' : "") +
+      profileKvSection("기본 정보", basic) +
+      profileKvSection("생활 리듬", lifestyle) +
+      profileKvSection("연애관·연락 템포", dating) +
+      profileKvSection("희망 조건", wishes) +
       '</div>' +
-      '<div class="card"><p style="margin:0" class="small">사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.<br><br>그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.</p></div>';
+      '<div class="card"><p class="me-hint">비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.</p>' +
+      '<p style="margin:0" class="small">사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.<br><br>그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.</p></div>';
+  }
+
+  /* ── 오늘의 리포트 상단: 5성급 프라이빗 라운지 카드 ── */
+  function loungeChipHtml(c) {
+    if (c.status === "pending_confirm") {
+      var sc = (typeof c.score === "number" && isFinite(c.score)) ? Math.round(c.score) : null;
+      return '<span class="lseat-chip gold">' + (sc != null ? "! " + sc + "점" : "결정 대기") + "</span>";
+    }
+    if (c.status === "matched") return '<span class="lseat-chip ok">성사</span>';
+    if (c.status === "passed") return '<span class="lseat-chip muted">지나갔어요</span>';
+    return '<span class="lseat-chip">대화 중</span>';
+  }
+  function loungeFigHtml(color, cons) {
+    var cm = AGENT_COLORS[color] || AGENT_COLORS.sky;
+    return '<span class="lseat-fig">' +
+      '<span class="lseat-pin" style="background:' + cm.dot + ';color:' + cm.ink + '">' + esc(cons) + "</span>" +
+      '<img class="lseat-sprite" src="' + LOUNGE_CDN + color + '.png" alt="" draggable="false">' +
+      '<span class="lseat-cons" style="border-color:' + cm.dot + ';color:' + cm.ink + '">' + esc(cons) + "</span>" +
+      "</span>";
+  }
+  /* 외부 이미지가 막힌 환경: 깨진 아이콘은 숨기고 그라데이션 배경 + 원형 배지로 폴백 */
+  function wireLoungeImages(root) {
+    var imgs = root.querySelectorAll("img.lounge-bgimg, img.lseat-sprite");
+    for (var i = 0; i < imgs.length; i++) {
+      (function (img) {
+        var isBg = img.className.indexOf("lounge-bgimg") >= 0;
+        var onOk = function () {
+          if (!isBg && img.parentNode) img.parentNode.classList.add("has-sprite");
+        };
+        var onFail = function () {
+          img.style.display = "none";
+          if (isBg && img.parentNode) img.parentNode.classList.add("is-nobg");
+        };
+        img.addEventListener("load", onOk);
+        img.addEventListener("error", onFail);
+        if (img.complete) { if (img.naturalWidth > 0) onOk(); else onFail(); }
+      })(imgs[i]);
+    }
+  }
+  function renderLounge() {
+    var box = $("lounge-box");
+    if (!box) return;
+    var d = state.dashboard;
+    if (!d || d.started === false) { box.innerHTML = ""; return; }
+    var cands = Array.isArray(d.candidates) ? d.candidates.slice() : [];
+    var rank = { matched: 3, pending_confirm: 2, agent_chatting: 1, passed: 0 };
+    cands.sort(function (a, b) {
+      var ra = rank[a.status] == null ? 1 : rank[a.status], rb = rank[b.status] == null ? 1 : rank[b.status];
+      if (ra !== rb) return rb - ra;
+      return String(b.date || "").localeCompare(String(a.date || ""));
+    });
+    var shown = cands.slice(0, LOUNGE_SEATS.length);
+    var counts = { pending: 0, chatting: 0, matched: 0, passed: 0 };
+    cands.forEach(function (c) {
+      if (c.status === "pending_confirm") counts.pending++;
+      else if (c.status === "matched") counts.matched++;
+      else if (c.status === "passed") counts.passed++;
+      else counts.chatting++;
+    });
+    var liveRooms = counts.chatting + counts.pending;
+    var sumText;
+    if (!cands.length) sumText = "대화 대기 중";
+    else if (counts.pending) sumText = "답할 차례 " + counts.pending + "곳";
+    else if (liveRooms) sumText = "방 " + liveRooms + "곳 진행 중";
+    else if (counts.matched) sumText = "성사 " + counts.matched + "곳";
+    else sumText = "대화 대기 중";
+
+    var me = myAgentCharacter(d, d.my_profile);
+    var seatsHtml = '<div class="lseat is-me" style="left:' + LOUNGE_ME_SEAT.x + '%;bottom:' + LOUNGE_ME_SEAT.y + '%">' +
+      '<span class="lseat-chip me">나</span>' + loungeFigHtml(me.color, me.consonant) + "</div>";
+    shown.forEach(function (c, i) {
+      var pos = LOUNGE_SEATS[i];
+      var cc = candidateCharacter(c, i);
+      seatsHtml += '<div class="lseat" style="left:' + pos.x + '%;bottom:' + pos.y + '%">' +
+        loungeChipHtml(c) + loungeFigHtml(cc.color, cc.consonant) + "</div>";
+    });
+
+    var cap;
+    if (counts.pending) cap = "마음에 드는 분이 있으면 아래 카드에서 ‘만나볼래요’를 눌러 주세요.";
+    else if (counts.chatting) cap = "비서들끼리 먼저 대화를 나누고 있어요. 리포트가 오면 아래 카드에 보여요.";
+    else if (counts.matched) cap = "성사된 분은 ‘성사 보관함’에서 연락처를 볼 수 있어요.";
+    else cap = "내 AI 비서가 라운지 중앙에서 새 후보를 기다리고 있어요.";
+
+    box.innerHTML = '<section class="lounge-card" aria-label="5성급 프라이빗 라운지">' +
+      '<div class="lounge-top"><div class="lounge-sum"><i class="live"></i><b>5성급 프라이빗 라운지</b></div>' +
+      '<span class="lounge-count">' + esc(sumText) + "</span></div>" +
+      '<div class="lounge-stage">' +
+        '<img class="lounge-bgimg" src="' + LOUNGE_CDN + 'bg.webp" alt="" draggable="false">' +
+        seatsHtml +
+      "</div>" +
+      '<div class="lounge-cap"><p>' + esc(cap) + '</p><span class="lounge-privacy">내 방의 상대만 보여요 · 다른 손님은 익명</span></div>' +
+      "</section>";
+    wireLoungeImages(box);
   }
 
   function renderAll() {
+    renderLounge();
     renderReport();
     renderVault();
     renderMe();

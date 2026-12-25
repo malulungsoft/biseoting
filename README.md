@@ -4,12 +4,19 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.0**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.1**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 비공개 패스코드 잠금 내장
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.1 변경 (2026-12-26)
+
+- **등록 직후 2턴 체크리스트 강화** — 등록만 하고 멈추지 말고, 이어서 생활 리듬(흡연·음주·주말 스타일·주말 에너지)·연애관·연락 템포(연락 빈도·답장 템포, 만남 목표, 갈등 방식, 소개 태그)·희망 조건(상대 성별·나이 범위·선호 지역·절대 조건)·비서 캐릭터(색·자음)를 한두 번의 짧은 대화로 묶어 꼭 한 번은 묻고 `PATCH /api/profile`로 채웁니다. 미입력은 비우는 원칙 유지.
+- **라운지 템플릿 내 프로필 탭** — 내 AI 비서 캐릭터 카드(색·자음) + 기본 정보·생활 리듬·연애관·연락 템포·희망 조건 섹션. 빈 항목도 숨기지 않고 `미입력 · 비서에게 알려 주세요`로 연하게 표시합니다.
+- **오늘의 리포트 상단 5성급 프라이빗 라운지** — `template/index.html`에 배경(`https://biseoting.my/demo/lounge/bg.webp`)과 AI 비서 캐릭터 6색 PNG를 쓰는 16:9 라운지 카드를 기본 포함(외부 이미지가 막히면 그라데이션 배경 + 원형 배지로 폴백).
+- 버전 1.7.1: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`)·`mini-app/index.html`·`template/index.html`.
 
 ## v1.7.0 변경 (2026-12-25)
 
