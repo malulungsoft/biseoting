@@ -3273,6 +3273,18 @@
       <div><strong>이 페이지는 내 AI 비서가 나만 보라고 만든 비공개 페이지예요.</strong> 공개 검색에 나오지 않아요. 다른 사람에게 링크나 화면을 보여 주지 마세요.</div>
     </div>
 
+    <!-- v1.7.3 — 스킬 업데이트 배너 (정적 모드 USE_API=false에서도 https://biseoting.my/api/health 를 확인해 최신 버전이면 표시) -->
+    <div id="skill-update-banner" class="card" style="display:none; margin-bottom:14px; border:1px solid rgba(197,160,89,0.32); background:linear-gradient(160deg, rgba(255,253,249,0.88), rgba(251,244,232,0.72)); padding:14px 16px;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+        <div>
+          <div style="font-size:13.5px; font-weight:800; color:#8C2D3D;">🔄 새로운 비서팅 스킬(v<span id="latest-ver-num"></span>)이 나왔어요!</div>
+          <div id="latest-ver-notes" style="font-size:12px; color:var(--muted); margin-top:3px;">업데이트하면 매칭 대화·알림 안내가 더 좋아져요.</div>
+        </div>
+        <button type="button" id="skill-update-copy-btn" class="btn btn-primary" onclick="copySkillUpdateRequest()" style="padding:9px 14px; font-size:13px; white-space:nowrap;">업데이트 요청 문구 복사</button>
+      </div>
+      <p style="font-size:11.5px; color:var(--muted); margin-top:8px;">복사한 문구를 내 AI 비서 채팅에 붙여 넣으면 최신 가이드로 다시 맞춰 줘요.</p>
+    </div>
+
     <div class="tabs">
       <button class="tab-btn active" data-tab="report">💘 오늘의 리포트</button>
       <button class="tab-btn" data-tab="agent">🤖 비서 대화 중</button>
@@ -3573,7 +3585,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.2 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.3 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3581,6 +3593,8 @@
        ─ USE_API(useApi) 기본 false — 서버 없는 정적 환경에서는 ② BISEOTING_DATA(또는
          window.__BISEOTING_DATA__)만 읽어 모든 탭·라운지·시트가 동작한다.
          true 로 바꾸면 같은 주소의 GET api/load 를 먼저 호출한다(피클 미니앱 백엔드와 같은 형식).
+       ─ v1.7.3: USE_API=false 정적 모드에서도 https://biseoting.my/api/health 를 한 번 조회해
+         새 스킬 버전이 있으면 #skill-update-banner 를 띄운다(실패·차단은 조용히 무시).
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* ① 설정 — 이 값만 바꾸면 된다. (호스트가 미리 window.BISEOTING_CONFIG 를 넣어 두면 그 값이 우선한다.) */
@@ -6452,7 +6466,9 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.2";
+    const APP_SKILL_VERSION = "1.7.3";
+
+    let LATEST_SKILL_VERSION_SEEN = "";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -6464,22 +6480,55 @@
       return false;
     }
 
+    function skillUpdateRequestText() {
+      const ver = LATEST_SKILL_VERSION_SEEN ? " (v" + LATEST_SKILL_VERSION_SEEN + ")" : "";
+      return "비서팅 스킬·라운지 템플릿을 최신 버전" + ver + "으로 업데이트해줘. AGENT_GUIDE.md를 다시 읽고, 지금 매칭과 내 프로필 데이터는 그대로 유지해줘!";
+    }
+
+    function copySkillUpdateRequest() {
+      const text = skillUpdateRequestText();
+      const done = function () { showToast("복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요"); };
+      const fail = function () {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) { done(); return; }
+        } catch (e) {}
+        showToast("복사가 막혀 있어요. 채팅에 이렇게 적어 주세요: " + text);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fail);
+      } else {
+        fail();
+      }
+    }
+
+    /* v1.7.3 — USE_API=false 정적 모드에서도 최신 스킬 버전을 가볍게 확인한다.
+       USE_API=true 일 때만 같은 주소 api/version 을 먼저 시도하고, 그 밖에는
+       https://biseoting.my/api/health 만 한 번 조회한다(cache: no-store).
+       응답 실패·CORS·오프라인·샌드박스 차단은 조용히 무시한다(콘솔 오류 없음). */
     async function checkSkillUpdate() {
-      if (!USE_API) return;
-      const endpoints = ["api/version", "https://biseoting.my/api/health"];
+      const endpoints = USE_API ? ["api/version", "https://biseoting.my/api/health"] : ["https://biseoting.my/api/health"];
       for (const url of endpoints) {
         try {
           const res = await fetch(url, { cache: "no-store" });
           if (!res.ok) continue;
           const data = await res.json();
           if (data && data.latest_skill_version && isNewerVersion(data.latest_skill_version, APP_SKILL_VERSION)) {
-            document.getElementById("latest-ver-num").textContent = data.latest_skill_version;
-            if (data.update_notes) {
-              document.getElementById("latest-ver-notes").textContent = data.update_notes;
-            }
-            // href 는 파일에 정적으로 적힌 짧은 prompt: 문구만 미니앱에서 동작한다.
-            // (스크립트로 href 를 덮어쓰면 iOS 앱에서 버튼이 반응하지 않으므로 건드리지 않는다.)
-            document.getElementById("skill-update-banner").style.display = "block";
+            LATEST_SKILL_VERSION_SEEN = String(data.latest_skill_version);
+            const numEl = document.getElementById("latest-ver-num");
+            if (numEl) numEl.textContent = LATEST_SKILL_VERSION_SEEN;
+            const notesEl = document.getElementById("latest-ver-notes");
+            if (notesEl && data.update_notes) notesEl.textContent = data.update_notes;
+            const banner = document.getElementById("skill-update-banner");
+            if (banner) banner.style.display = "block";
             return;
           }
         } catch (e) {}
@@ -6836,6 +6885,7 @@
       if (lock) lock.hidden = true;
       if (app) app.hidden = false;
       loadDashboard();
+      checkSkillUpdate();
     }
     function bootTemplate() {
       probeLoungeBg();

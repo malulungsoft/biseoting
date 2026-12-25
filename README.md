@@ -4,12 +4,19 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.2**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.3**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.3 변경 (2026-12-26)
+
+- **쉬운 객관식·카드 인터뷰** — 성향·생활습관 질문을 자유 입력으로 하나씩 캐묻지 않고, 선택 카드·버튼이 되는 플랫폼(피클·키링 등)은 카드로, 텍스트 전용 환경(뮤즈·클로드 Duet 등)은 `1) … 2) … 3) …` 번호 보기로 3~4개 항목을 한 번에 묶어 "1, 2, 1"처럼 숫자만 답해도 끝나게 묻습니다. 연락 템포·만남 목표·흡연/음주·주말 스타일·비서 캐릭터 색 **그대로 붙여 쓰는 예시 1세트와 답→저장 매핑**을 `AGENT_GUIDE.md` 2-4·3절에 넣었습니다.
+- **수동 대기 금지** — 등록·성향 입력 직후 "대화가 시작되면 알려 줄게요" 하고 멈추지 않습니다. 후보가 있으면 그 자리에서 바로 첫 대화를 시작하고, 정기 확인(`GET /api/poll`)은 백그라운드 스케줄이 되는 플랫폼에서만 **15분마다 한 번씩** 실제로 걸어 두며, 안 되는 플랫폼에서는 "편하실 때 '비서팅 확인해 줘'라고 말 걸어 주세요"라고 솔직히 안내합니다(성사 후 1시간 이메일 확인도 같은 원칙).
+- **외부 템플릿 업데이트 배너 수정** — `template/index.html`의 `checkSkillUpdate()`가 `USE_API=false` 정적 모드에서도 `https://biseoting.my/api/health`를 한 번 조회해 새 버전이면 `#skill-update-banner`를 띄우고(실패·차단은 조용히 무시), 피클 외 환경용 **업데이트 요청 문구 복사** 버튼을 추가했습니다.
+- 버전 1.7.3: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html`(`APP_SKILL_VERSION`·헤더 주석)·`README.md`.
 
 ## v1.7.2 변경 (2026-12-26)
 
