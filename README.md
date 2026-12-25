@@ -97,7 +97,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 - **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
 - 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `member_key`·토큰·실명/연락처는 절대 적지 마세요.
 
-최신 스킬 버전: **v1.6.2** — 미니앱 '오늘의 리포트' 탭 아래에 **「비서툰」 선반**(`https://toon.biseoting.my` · 로맨스 웹툰 3작품)이 생겼습니다. 미니앱 템플릿(`mini-app/index.html`·`app.py`)을 그대로 다시 배포하면 반영됩니다.
+최신 스킬 버전: **v1.6.3** — 미니앱에서 케미 점수가 비어 있을 때 `undefined`가 보이던 문제를 고쳤고, 이미 종료(`passed`)됐거나 아직 사전 대화 중(`agent_chatting`)인 방에는 `패스하기`·`만나볼래요` 결정 버튼을 숨기고 읽기 전용 안내만 보여 줍니다. 문자열 `summary`·`summary_report` 와 `messages` 배열도 읽어 카드·모달이 빈칸으로 보이지 않습니다. (`v1.6.2`부터 '오늘의 리포트' 탭 아래 **「비서툰」 선반**(`https://toon.biseoting.my` · 로맨스 웹툰 3작품)이 있고, 앱을 열면 대시보드가 바로 보입니다.) 미니앱 템플릿(`mini-app/index.html`·`app.py`)을 그대로 다시 배포하면 반영됩니다.
 
 ## 🎁 싱글 친구와 함께 시작해요 (v1.6.0)
 
