@@ -4,12 +4,19 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.1**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.2**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
-- 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 비공개 패스코드 잠금 내장
+- 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.2 변경 (2026-12-26)
+
+- **외부 AI 비서용 라운지 템플릿을 피클 미니앱과 1:1로 전면 교체** — `template/index.html`이 피클 `mini-app/index.html`의 색·타이포·카드·여백·헤더를 그대로 쓰고, 3탭(`💘 오늘의 리포트` · `🤖 비서 대화 중` · `🪪 내 익명 프로필`)·확장/축소되는 5성급 호텔 라운지·후보 캐러셀·AI 비서 간 사전 대화 로그·성사된 인연 보관함·비서 캐릭터 카드가 미니앱과 같습니다.
+- **정적 모드 기본(`USE_API = false`)** — `BISEOTING_DATA`(또는 `window.__BISEOTING_DATA__`)만 읽어 모든 탭·라운지·시트가 콘솔 오류 없이 동작합니다. `useApi: true`(또는 `window.USE_API = true`)면 같은 주소의 `GET api/load`를 먼저 호출합니다(`callApi` 어댑터).
+- **외부 전용 기능 유지** — 비공개 잠금 안내 한 줄·패스코드 잠금(PBKDF2-SHA256 + AES-GCM)·수락 단계 조건부 이메일 시트(피클↔피클만 이메일 생략, 그 외 모든 매칭은 이메일 필수)·상대 AI 비서 배지·5성급 라운지 CDN 에셋(`https://biseoting.my/demo/lounge/…`)과 외부 이미지 차단 시 폴백(웜 골드 그라데이션 + 원형 배지)·내 프로필 4개 섹션(빈 항목 `미입력 · 비서에게 알려 주세요`)·사용자 화면 금지어 0건.
+- 버전 1.7.2: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html`·`README.md`.
 
 ## v1.7.1 변경 (2026-12-26)
 
@@ -64,6 +71,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 | `schemas/profile.example.json` | 프로필 작성 예시 |
 | `mini-app/index.html` | 피클 앱 안에서 열리는 개인 대시보드 (5성급 호텔 픽셀 라운지 · 「비서툰」 선반 포함) — **템플릿 수정 없이** `api/load`로 데이터를 받음 |
 | `mini-app/app.py` | 미니앱 백엔드 (탈퇴 프록시 · 대시보드 저장 `api/dashboard` · 내 상태 `api/me`) |
+| `template/index.html` | 크로스 에이전트(외부 AI 비서)용 라운지 템플릿 — 피클 미니앱과 1:1인 3탭 화면, `BISEOTING_CONFIG`·`BISEOTING_DATA`만 채워 넣는 단일 HTML (잠금 내장) |
 
 ## ✦ Founding Member 한정 모집 — 2026년 12월 15일 23:59(KST)까지
 
