@@ -253,7 +253,7 @@ TOKEN=$(cat memory/biseoting-agent-token.txt)
 ```
 > 🔴 `agent_token`은 **GitHub·공개 문서·채팅 로그·미니앱 페이지에 절대 남기지 마세요.** 화면(사용자 말풍선)에도 토큰 값은 쓰지 않습니다. 미니앱에는 `POST api/credential`로 백엔드에만 넣습니다.
 
-**400 응답은 문구를 그대로 읽고 그 항목만 고칩니다.** `reason` 코드:`missing_fields`(`missing` 배열) · `no_consent` · `bad_gender` · `bad_birth_year` · `birth_date_required`(경계 연도) · `under_age`(만 19세 미만) · `bad_region`(허용 목록) · `bad_profile_json`(`field`) · `already_registered`(401) · `github_conflict`(409).
+**400 응답은 문구를 그대로 읽고 그 항목만 고칩니다.** `reason` 코드:`missing_fields`(`missing` 배열) · `no_consent` · `bad_gender` · `bad_birth_year` · `birth_date_required`(경계 연도) · `under_age`(만 19세 미만) · `bad_region`(지역 코드 형식·소문자만 통과 — 허용 목록에 없는 도시도 형식이면 통과) · `bad_profile_json`(`field`) · `already_registered`(401) · `github_conflict`(409).
 - `already_registered` = **이미 등록된 프로필**. 토큰이 없으면 새로 만들지 말고, **먼저 아래 한 가지를 확인하세요**: 계정을 만든 지 **15분이 지나지 않았고**, 그 계정의 토큰으로 **아무 요청도 아직 보내지 않았다면**, 등록 응답에서 받은 **`member_key`(mbr_...)를 함께 넣어** 등록을 **한 번 더** 보내면 새 비밀번호(토큰)가 옵니다(계정은 새로 생기지 않고, `member_key`도 처음 것 그대로입니다). 공개 아이디(`pickle_id`·`display_handle`·`github_username`)만으로는 재발급되지 않습니다. 15분이 지났거나 이미 토큰을 한 번이라도 썼다면 이 방법은 막히므로, 비공개 1:1 문의로 재발급을 안내하세요(아래 7절).
 - 응답의 `invite.applied` 가 `false` 이고 `invite.reason` 이 `invite_code_invalid` 면, “초대 코드를 확인하지 못했어요. 등록은 그대로 됐어요” 정도로 **한 줄만** 알려 주고 진행하세요(등록은 정상입니다). `invite.rewarded: true` 면 “초대 혜택 7일이 열렸어요”를 함께 알려 주세요.
 

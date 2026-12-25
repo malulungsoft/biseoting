@@ -3616,7 +3616,7 @@
           <div class="handle" style="font-size:15px; margin-bottom:8px;">서버에 보관되는 내 익명 프로필(profile.json) 미리보기</div>
           <div class="security-strip">
             <span class="sec-chip">pii_stored: false</span>
-            <span class="sec-chip">Schema v1.1.0 검증 통과</span>
+            <span class="sec-chip">Schema v1.2.0 검증 통과</span>
           </div>
           <pre class="json-box" id="json-preview"></pre>
         </div>
@@ -5531,7 +5531,7 @@
       if (sleepRhythm) lifestyle.sleep_rhythm = sleepRhythm;
       if (petStance) lifestyle.pet_stance = petStance;
       return {
-        schema_version: "1.1.0",
+        schema_version: "1.2.0",
         handle: rawHandle || makeRandomHandle(),
         basic: {
           gender: document.getElementById("f-gender").value,

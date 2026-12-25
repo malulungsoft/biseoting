@@ -261,11 +261,11 @@ window.BISEOTING_CONFIG = {
   //   relayUrl: "api/decision" (같은 주소) 또는 전체 URL 이면 → POST {id, member_key, match_id, decision, contact_email} 를 보내고 성공 시 "전달됐어요"
   relayUrl: "",
   // 잠금(비공개 페이지): true 면 페이지를 열 때 비밀번호(패스코드)를 먼저 묻는다.
-  //   이때 BISEOTING_DATA 는 반드시 { locked:true, kdf:"PBKDF2-SHA256", iter, salt, iv, ct } 암호문이어야 한다(TEMPLATE_NOTES.md 참고).
+  //   이때 BISEOTING_DATA 는 반드시 { locked:true, kdf:"PBKDF2-SHA256", iter, salt, iv, ct } 암호문이어야 한다(AGENT_GUIDE.md 4-3절·lockEnabled 설명 참고).
   lockEnabled: false
 };
 
-/* ② 데이터 — 에이전트가 갱신하는 대시보드 JSON. (모양은 TEMPLATE_NOTES.md의 '데이터 계약' 참고)
+/* ② 데이터 — 에이전트가 갱신하는 대시보드 JSON. (모양은 AGENT_GUIDE.md 4-3절 '저장과 데이터 모양' 참고)
    lockEnabled:true 이면 아래를 {locked:true, ...} 암호문으로 바꾼다. 평문+잠금 조합은 금지. */
 window.BISEOTING_DATA = {
   started: true,
