@@ -4,12 +4,18 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.4**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.5**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.5 변경 (2026-12-26)
+
+- **외부 라운지 하단 안내 카드 → 버튼 2개** — `template/index.html`의 `내 익명 프로필` 탭 맨 아래 안내 상자(정적 모드 `USE_API=false`)의 옛 한 줄 문구를 **`✏️ 연락 템포·성향 고치기`**(→ 프로필 편집 시트 오픈 + `연애관·연락 템포` 섹션의 연락 템포 첫 칩으로 스크롤·포커스) · **`🎨 캐릭터 바꾸기`**(→ 캐릭터 시트 오픈) 버튼 2개로 바꿨습니다. 바로 아래 `🔒 보안을 위해 …` 안내는 그대로입니다. `USE_API=true`(피클 미니앱 모드)는 기존 문구 그대로입니다.
+- **프로필 편집 시트 2열 입력칸 정렬** — `키 (cm)`/`직군`, `최소`/`최대 출생연도` 라벨과 입력칸 높이(44px · `box-sizing:border-box` · `appearance:none` · 그리드 `align-items:end`)를 통일해 윗선·아랫선을 픽셀 단위로 맞췄습니다.
+- 버전 1.7.5: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html`(`APP_SKILL_VERSION`·헤더 주석)·`README.md`.
 
 ## v1.7.4 변경 (2026-12-26)
 

@@ -3238,6 +3238,13 @@
     }
     .pe-open-btn:active { transform: translateY(1px); }
     .pe-open-btn.pe-small { width: auto; margin: 0; padding: 6px 11px; font-size: 11.5px; border-radius: 999px; white-space: nowrap; flex: none; }
+    /* v1.7.5 — 내 익명 프로필 하단 안내 카드의 빠른 편집 버튼 2개 (USE_API=false 정적 모드 전용) */
+    .me-quick-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0 0 10px; }
+    .me-quick-actions .pe-open-btn {
+      display: flex; align-items: center; justify-content: center; gap: 3px;
+      width: 100%; min-width: 0; margin: 0; padding: 10px 6px;
+      font-size: 11.5px; line-height: 1.35; white-space: normal; word-break: keep-all;
+    }
     .pe-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
     .pe-card-head .section-label { margin-top: 0; }
     .kv .kv-todo-btn {
@@ -3327,7 +3334,21 @@
     .pe-field:first-of-type { margin-top: 0; }
     .pe-field > label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
     .pe-field .pe-chg { font-size: 10px; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; padding: 1px 6px; letter-spacing: 0; }
-    .pe-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pe-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: end; }
+    /* v1.7.5 — 2열 그리드(키·직군 / 최소·최대 출생연도) 정렬 보정: 라벨·높이를 픽셀 단위로 통일 */
+    #profile-edit-modal .pe-row2 > .pe-field { margin-top: 0; }
+    #profile-edit-modal .pe-row2 .pe-field > label { display: block; line-height: 1.3; margin: 0 0 6px; }
+    #profile-edit-modal .pe-row2 input[type="number"],
+    #profile-edit-modal .pe-row2 select {
+      display: block; width: 100%; height: 44px; box-sizing: border-box; margin: 0; vertical-align: middle;
+      padding: 0 12px; line-height: 1.35;
+      -webkit-appearance: none; appearance: none;
+    }
+    #profile-edit-modal .pe-row2 select {
+      padding-right: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23A88540' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat; background-position: right 12px center; background-size: 10px 6px;
+    }
     .pe-chips { display: flex; flex-wrap: wrap; gap: 6px; }
     .pe-chip {
       border: 1px solid var(--border); background: var(--bg); color: var(--text);
@@ -3762,7 +3783,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.4 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.5 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3775,6 +3796,8 @@
        ─ v1.7.4: USE_API=false 정적 모드의 '내 익명 프로필' 탭에서 캐릭터(6색·자음)와 성향을
          직접 탭해 고르고, 바뀐 항목만 모은 '변경 요청 문구'를 원탭 복사(PATCH /api/profile 반영 후
          라운지 갱신)할 수 있다. 토큰·member_key 는 넣지 않고 API 도 직접 부르지 않는다.
+       ─ v1.7.5: 그 하단 안내 상자의 옛 문구를 '연락 템포·성향 고치기'·'캐릭터 바꾸기'
+         버튼 2개로 바꿔 누르면 바로 편집 시트(연락 템포 항목 포커스)가 열린다(정적 모드 전용).
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* ① 설정 — 이 값만 바꾸면 된다. (호스트가 미리 window.BISEOTING_CONFIG 를 넣어 두면 그 값이 우선한다.) */
@@ -4733,7 +4756,12 @@
           profileKvSection("희망 조건", wishes) +
         "</div>" +
         '<div class="card">' +
-          '<p class="me-hint">비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.</p>' +
+          (USE_API
+            ? '<p class="me-hint">비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.</p>'
+            : '<div class="me-quick-actions">' +
+                '<button type="button" class="pe-open-btn" id="me-quick-profile-btn" onclick="openProfileEdit(\'contact_frequency\')">✏️ 연락 템포·성향 고치기</button>' +
+                '<button type="button" class="pe-open-btn" id="me-quick-char-btn" onclick="openCharEdit()">🎨 캐릭터 바꾸기</button>' +
+              '</div>') +
           (USE_API ? "" : '<p class="pc-note pe-secure-line">🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.</p>') +
           '<p class="pc-note" style="margin:0">사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.<br><br>그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.</p>' +
         "</div>";
@@ -4958,7 +4986,7 @@
       if (!body) return;
       const d = peEnsureDraft();
       const chips = function (key, options, labels, multi, max) {
-        return '<div class="pe-chips">' + options.map(function (v) {
+        return '<div class="pe-chips" id="pe-grp-' + key + '">' + options.map(function (v) {
           const on = Array.isArray(d[key]) ? d[key].indexOf(v) >= 0 : d[key] === v;
           return peChip(labels[v] || v, key, v, on, multi, max);
         }).join("") + '</div>';
@@ -5137,7 +5165,9 @@
         const el = document.getElementById(key) || document.querySelector('.pe-chip[data-key="' + focusKey + '"]');
         if (el) {
           try { el.scrollIntoView({ block: "center" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
-          if (el.focus && el.tagName !== "DIV") { try { el.focus({ preventScroll: true }); } catch (e3) {} }
+          /* v1.7.5 — 칩 묶음(DIV)이면 그 안의 첫 버튼에 포커스를 준다(연락 템포 첫 칩 등). */
+          const focusEl = (el.tagName === "DIV") ? (el.querySelector("button, input, select, textarea") || el) : el;
+          if (focusEl.focus && focusEl.tagName !== "DIV") { try { focusEl.focus({ preventScroll: true }); } catch (e3) {} }
         }
       }
     }
@@ -7070,7 +7100,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.4";
+    const APP_SKILL_VERSION = "1.7.5";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 
