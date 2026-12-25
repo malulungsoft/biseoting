@@ -3220,6 +3220,123 @@
       .relay-info { color: #E3C795; }
     }
 
+    /* ══ v1.7.4 — 외부 정적 라운지(USE_API=false) 전용: 내 프로필 편집 시트 · 변경 요청 문구 원탭 복사 ══ */
+    .pe-open-btn {
+      display: block;
+      width: 100%;
+      border: 1px solid var(--border);
+      background: linear-gradient(180deg, #FFFDF7, #FBF1DE);
+      color: #7B5A12;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 800;
+      padding: 10px 12px;
+      border-radius: 11px;
+      cursor: pointer;
+      margin: 0 0 2px;
+      text-align: center;
+    }
+    .pe-open-btn:active { transform: translateY(1px); }
+    .pe-open-btn.pe-small { width: auto; margin: 0; padding: 6px 11px; font-size: 11.5px; border-radius: 999px; white-space: nowrap; flex: none; }
+    .pe-card-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+    .pe-card-head .section-label { margin-top: 0; }
+    .kv .kv-todo-btn {
+      color: #A9998A; background: rgba(255, 252, 247, 0.6);
+      border: 1px dashed rgba(197, 160, 89, 0.4); border-radius: 8px;
+      padding: 1px 8px; font-family: inherit; font-size: 11.5px; line-height: 1.5; cursor: pointer;
+    }
+    .kv .kv-todo-btn::after { content: " ›"; font-weight: 800; }
+    .pe-secure-line { margin: 0 0 8px; }
+
+    /* 편집 시트 — 머리·스크롤 본문·하단 복사 바 고정 */
+    .pe-backdrop { z-index: 86; }
+    .pe-sheet {
+      display: flex; flex-direction: column; overflow: hidden;
+      max-width: 460px; max-height: 88vh; padding: 0;
+      background: var(--bg);
+    }
+    .pe-head {
+      flex: none; margin: 0; padding: 15px 18px 11px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .pe-head .handle { font-size: 16px; line-height: 1.35; padding-right: 8px; }
+    .pe-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 14px 18px 16px; -webkit-overflow-scrolling: touch; }
+    .pe-foot {
+      flex: none; padding: 10px 18px calc(12px + env(safe-area-inset-bottom));
+      border-top: 1px solid var(--border);
+      background: linear-gradient(180deg, rgba(255, 253, 249, 0.92), rgba(250, 246, 240, 0.98));
+    }
+    .pe-preview {
+      border-radius: 12px; background: rgba(255, 250, 242, 0.85); border: 1px solid rgba(197, 160, 89, 0.3);
+      padding: 8px 11px; font-size: 12px; line-height: 1.5; color: #6B5330;
+    }
+    .pe-preview-k { display: block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.04em; color: var(--gold-deep); margin-bottom: 2px; }
+    .pe-preview-text { display: block; max-height: 76px; overflow-y: auto; word-break: break-word; user-select: text; -webkit-user-select: text; }
+    .pe-preview.is-empty .pe-preview-text { color: var(--muted); }
+    .pe-foot-row { display: flex; align-items: stretch; gap: 8px; margin-top: 8px; }
+    .pe-reset {
+      flex: none; border: 1px solid var(--border); background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 11px; font-weight: 700; padding: 8px 10px; border-radius: 10px; cursor: pointer; white-space: nowrap;
+    }
+    .pe-copy { flex: 1; padding: 11px 12px; font-size: 13.5px; min-width: 0; }
+    .pe-secure { margin: 8px 0 0; font-size: 10.5px; line-height: 1.5; color: var(--muted); }
+
+    /* 캐릭터 시트 */
+    .pe-char-stage {
+      display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 14px;
+      background: linear-gradient(135deg, #FFFAF1, #FDF2E3); border: 1px solid #EDDFC8; margin-bottom: 12px;
+    }
+    .pe-char-av {
+      position: relative; width: 68px; height: 68px; flex: none; display: grid; place-items: center;
+      border-radius: 18px; background: radial-gradient(circle at 50% 38%, #FFFFFF 0%, #FFF6E6 62%, #F6E7CD 100%); border: 1px solid #E7D6BB;
+    }
+    .pe-char-av img { width: 54px; height: auto; display: block; }
+    .pe-char-av .pe-fb { display: none; width: 46px; height: 46px; border-radius: 50%; align-items: center; justify-content: center; font-size: 22px; font-weight: 800; }
+    .pe-char-av.no-spr img { display: none; }
+    .pe-char-av.no-spr .pe-fb { display: flex; }
+    .pe-char-av .pe-cons {
+      position: absolute; right: -6px; bottom: -6px; min-width: 24px; height: 24px; padding: 0 5px;
+      border-radius: 9px; background: #FFFDF8; border: 1.5px solid #D8BA73; color: #7B5A12;
+      font-size: 13px; font-weight: 800; line-height: 21px; text-align: center; box-shadow: 0 2px 6px rgba(90, 64, 20, 0.16);
+    }
+    .pe-char-name { font-size: 15px; font-weight: 800; letter-spacing: -0.01em; }
+    .pe-char-sub { font-size: 11.5px; color: var(--muted); margin-top: 3px; line-height: 1.45; }
+    .pe-label { font-size: 11px; font-weight: 800; color: var(--muted); margin: 0 0 6px; letter-spacing: 0.01em; }
+    .pe-colors { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 12px; }
+    .pe-colors .pc-color { padding: 6px 2px 5px; }
+    .pe-colors .pc-color .pe-sw { position: relative; width: 30px; height: 30px; border-radius: 50%; display: block; overflow: hidden; }
+    .pe-colors .pc-color .pe-sw img { position: absolute; left: 50%; top: 50%; width: 34px; height: auto; transform: translate(-50%, -50%); }
+    .pe-cons-row { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; margin-bottom: 4px; }
+    .pe-cons-row .pc-con { padding: 8px 0; font-size: 14px; }
+    @media (prefers-color-scheme: dark) {
+      .pe-open-btn { background: linear-gradient(180deg, rgba(90, 74, 54, 0.75), rgba(72, 58, 42, 0.8)); border-color: rgba(197, 160, 89, 0.45); color: #E8D2A8; }
+      .pe-foot { background: linear-gradient(180deg, rgba(44, 36, 30, 0.92), rgba(33, 27, 23, 0.98)); }
+      .pe-preview { background: rgba(52, 43, 36, 0.55); border-color: rgba(197, 160, 89, 0.24); color: #E3C795; }
+      .kv .kv-todo-btn { background: rgba(52, 43, 36, 0.5); border-color: rgba(197, 160, 89, 0.3); color: #9C8D7C; }
+      .pe-char-stage { background: linear-gradient(135deg, #241f19, #1d1a16); border-color: #3a3227; }
+      .pe-char-av { background: radial-gradient(circle at 50% 38%, #3a3027 0%, #2b241d 62%, #221c17 100%); border-color: #4a3d2d; }
+      .pe-char-av .pe-cons { background: #2b241d; border-color: #8a6a2f; color: #E8D2A8; }
+    }
+
+    /* 프로필 시트 본문 */
+    .pe-sec { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--border-soft); }
+    .pe-sec:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+    .pe-sec h4 { display: flex; align-items: center; gap: 7px; margin: 0 0 8px; font-size: 11px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold-deep); }
+    .pe-sec h4 .pe-opt { font-size: 10.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); }
+    .pe-field { margin-top: 10px; }
+    .pe-field:first-of-type { margin-top: 0; }
+    .pe-field > label { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .pe-field .pe-chg { font-size: 10px; font-weight: 800; color: var(--accent-text); background: var(--accent-soft); border-radius: 999px; padding: 1px 6px; letter-spacing: 0; }
+    .pe-row2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    .pe-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .pe-chip {
+      border: 1px solid var(--border); background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 12.5px; font-weight: 600; padding: 7px 11px; border-radius: 999px; cursor: pointer; line-height: 1.3;
+    }
+    .pe-chip.sel { background: var(--accent-soft); border-color: var(--accent); color: var(--accent-text); font-weight: 700; }
+    .pe-bio-count { text-align: right; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+    .pe-hint-1line { margin: 0 0 10px; font-size: 11.5px; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+
   </style>
 </head>
 <body>
@@ -3481,6 +3598,7 @@
             <div class="pc-desc" id="pc-desc">라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.</div>
           </div>
         </div>
+        <button type="button" class="pe-open-btn" id="char-edit-btn" onclick="openCharEdit()" style="display:none;">🎨 캐릭터 바꾸기</button>
         <p class="pc-note">컬러·자음은 상대에게 보이는 익명 표식이에요. 실명·연락처는 담기지 않습니다.</p>
       </div>
       <div id="profile-body"></div>
@@ -3581,11 +3699,70 @@
       <p class="lf-priv"><span aria-hidden="true">🔒</span><span>내 AI 비서가 직접 만난 방만 보여드려요 · 다른 손님의 닉네임·점수, 대화 원문은 비공개</span></p>
     </div>
   </div>
+  <!-- v1.7.4 — 캐릭터 편집 시트 (USE_API=false 정적 모드 전용 · 바로 저장하지 않고 변경 요청 문구를 복사) -->
+  <div class="modal-backdrop pe-backdrop" id="char-edit-modal" onclick="if(event.target===this) closeCharEdit()">
+    <div class="modal-sheet pe-sheet" role="dialog" aria-modal="true" aria-labelledby="pe-char-title">
+      <div class="modal-top pe-head">
+        <div class="handle" id="pe-char-title">🎭 내 AI 비서 캐릭터 바꾸기</div>
+        <button type="button" class="modal-close" onclick="closeCharEdit()" aria-label="닫기">✕</button>
+      </div>
+      <div class="pe-scroll">
+        <div class="pe-char-stage">
+          <div class="pe-char-av" id="pe-char-av">
+            <img id="pe-char-img" alt="내 AI 비서 캐릭터 미리보기" draggable="false" onerror="peCharImgFail(this)">
+            <span class="pe-fb" id="pe-char-fb" aria-hidden="true">ㅅ</span>
+            <span class="pe-cons" id="pe-char-cons">ㅅ</span>
+          </div>
+          <div style="min-width:0">
+            <div class="pe-char-name" id="pe-char-name">스카이 · ㅅ</div>
+            <div class="pe-char-sub">라운지·후보 카드에 이 색과 자음으로 표시돼요.</div>
+          </div>
+        </div>
+        <p class="pe-label">컬러 (파스텔 6종)</p>
+        <div class="pe-colors" id="pe-char-colors"></div>
+        <p class="pe-label">자음 (이름표)</p>
+        <div class="pe-cons-row" id="pe-char-cons-row"></div>
+      </div>
+      <div class="pe-foot">
+        <div class="pe-preview is-empty">
+          <span class="pe-preview-k">변경 요청 문구 미리보기</span>
+          <span class="pe-preview-text" id="pe-char-preview"></span>
+        </div>
+        <div class="pe-foot-row">
+          <button type="button" class="pe-reset" onclick="peResetDraft()">초기화(현재 값으로)</button>
+          <button type="button" class="btn btn-primary pe-copy" onclick="peCopyRequest()">변경 요청 문구 복사</button>
+        </div>
+        <p class="pe-secure">🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- v1.7.4 — 프로필 편집 시트 (USE_API=false 정적 모드 전용) -->
+  <div class="modal-backdrop pe-backdrop" id="profile-edit-modal" onclick="if(event.target===this) closeProfileEdit()">
+    <div class="modal-sheet pe-sheet" role="dialog" aria-modal="true" aria-labelledby="pe-profile-title">
+      <div class="modal-top pe-head">
+        <div class="handle" id="pe-profile-title">✏️ 내 익명 프로필 고치기</div>
+        <button type="button" class="modal-close" onclick="closeProfileEdit()" aria-label="닫기">✕</button>
+      </div>
+      <div class="pe-scroll" id="pe-profile-body"></div>
+      <div class="pe-foot">
+        <div class="pe-preview is-empty">
+          <span class="pe-preview-k">변경 요청 문구 미리보기</span>
+          <span class="pe-preview-text" id="pe-profile-preview"></span>
+        </div>
+        <div class="pe-foot-row">
+          <button type="button" class="pe-reset" onclick="peResetDraft()">초기화(현재 값으로)</button>
+          <button type="button" class="btn btn-primary pe-copy" onclick="peCopyRequest()">변경 요청 문구 복사</button>
+        </div>
+        <p class="pe-secure">🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.</p>
+      </div>
+    </div>
+  </div>
   <div class="toast" id="toast">저장되었어요</div>
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.3 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.4 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3595,6 +3772,9 @@
          true 로 바꾸면 같은 주소의 GET api/load 를 먼저 호출한다(피클 미니앱 백엔드와 같은 형식).
        ─ v1.7.3: USE_API=false 정적 모드에서도 https://biseoting.my/api/health 를 한 번 조회해
          새 스킬 버전이 있으면 #skill-update-banner 를 띄운다(실패·차단은 조용히 무시).
+       ─ v1.7.4: USE_API=false 정적 모드의 '내 익명 프로필' 탭에서 캐릭터(6색·자음)와 성향을
+         직접 탭해 고르고, 바뀐 항목만 모은 '변경 요청 문구'를 원탭 복사(PATCH /api/profile 반영 후
+         라운지 갱신)할 수 있다. 토큰·member_key 는 넣지 않고 API 도 직접 부르지 않는다.
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* ① 설정 — 이 값만 바꾸면 된다. (호스트가 미리 window.BISEOTING_CONFIG 를 넣어 두면 그 값이 우선한다.) */
@@ -4454,12 +4634,17 @@
       if (hi) return hi + "년생 이하";
       return "";
     }
+    /* v1.7.4 — rows: [라벨, 값, 편집 키?]. USE_API=false 정적 모드에서 빈 항목 칩을 누르면
+       해당 편집 칸(openProfileEdit(key))으로 바로 이동한다. USE_API=true 는 기존 읽기 전용 그대로. */
     function profileKvSection(title, rows) {
       return '<div class="me-sec"><h3>' + esc(title) + '</h3><dl class="kv">' +
         rows.map(function (r) {
-          return "<dt>" + esc(r[0]) + "</dt>" + (r[1]
-            ? "<dd>" + esc(r[1]) + "</dd>"
-            : '<dd class="todo">' + PROFILE_TODO + "</dd>");
+          const val = r[1], key = r[2] || "";
+          if (val) return "<dt>" + esc(r[0]) + "</dt><dd>" + esc(val) + "</dd>";
+          if (!USE_API && key) {
+            return "<dt>" + esc(r[0]) + "</dt><dd class=\"todo pe-todo\"><button type=\"button\" class=\"kv-todo-btn\" onclick=\"openProfileEdit('" + key + "')\">" + PROFILE_TODO + "</button></dd>";
+          }
+          return "<dt>" + esc(r[0]) + '</dt><dd class="todo">' + PROFILE_TODO + "</dd>";
         }).join("") + "</dl></div>";
     }
     function charImgFail(img) {
@@ -4484,7 +4669,8 @@
         stateEl.className = "pc-state" + (ch.isDefault ? " default" : "");
       }
       const desc = document.getElementById("pc-desc");
-      if (desc) desc.textContent = (ch.isDefault ? "아직 안 골랐어요. " : "") + "라운지·후보 카드에 이 색과 자음으로 표시돼요. 비서에게 색·자음 바꿔 달라고 말할 수 있어요.";
+      if (desc) desc.textContent = (ch.isDefault ? "아직 안 골랐어요. " : "") + "라운지·후보 카드에 이 색과 자음으로 표시돼요. " +
+        (USE_API ? "비서에게 색·자음 바꿔 달라고 말할 수 있어요." : "‘캐릭터 바꾸기’를 눌러 직접 골라 보세요.");
     }
     function renderProfileTab() {
       renderCharCard();
@@ -4506,37 +4692,41 @@
       const basic = [
         ["성별", genderText(b.gender)],
         ["출생연도", b.birth_year ? b.birth_year + "년생" : ""],
-        ["활동 지역", b.region ? regionLabelOf(b.region) : ""],
-        ["키", b.height_cm ? b.height_cm + "cm" : ""],
-        ["직군", b.job_category ? humanizeVal(b.job_category) : ""]
+        ["활동 지역", b.region ? regionLabelOf(b.region) : "", "region"],
+        ["키", b.height_cm ? b.height_cm + "cm" : "", "height_cm"],
+        ["직군", b.job_category ? humanizeVal(b.job_category) : "", "job_category"]
       ];
       const lifestyle = [
-        ["흡연", l.smoking ? humanizeVal(l.smoking) : ""],
-        ["음주", l.drinking ? humanizeVal(l.drinking) : ""],
-        ["주말 스타일", listValText(l.weekend_style)],
-        ["주말 에너지", l.weekend_energy ? humanizeVal(l.weekend_energy) : ""]
+        ["흡연", l.smoking ? humanizeVal(l.smoking) : "", "smoking"],
+        ["음주", l.drinking ? humanizeVal(l.drinking) : "", "drinking"],
+        ["주말 스타일", listValText(l.weekend_style), "weekend_style"],
+        ["주말 에너지", l.weekend_energy ? humanizeVal(l.weekend_energy) : "", "weekend_energy"]
       ];
       const dating = [
-        ["연락 템포", v.contact_frequency ? humanizeVal(v.contact_frequency) : ""],
-        ["만남 목표", v.meeting_goal ? humanizeVal(v.meeting_goal) : ""],
-        ["갈등 방식", v.conflict_style ? humanizeVal(v.conflict_style) : ""],
+        ["연락 템포", v.contact_frequency ? humanizeVal(v.contact_frequency) : "", "contact_frequency"],
+        ["만남 목표", v.meeting_goal ? humanizeVal(v.meeting_goal) : "", "meeting_goal"],
+        ["갈등 방식", v.conflict_style ? humanizeVal(v.conflict_style) : "", "conflict_style"],
+        ["한 줄 소개", v.one_line_bio ? String(v.one_line_bio) : "", "one_line_bio"],
         ["소개 태그", listValText(v.intro_tags)]
       ];
       const prefRegions = Array.isArray(w.preferred_regions) ? w.preferred_regions : [];
       const wishes = [
         ["상대 성별", genderText(w.target_gender)],
-        ["희망 나이 범위", ageRangeText(w.age_range)],
+        ["희망 나이 범위", ageRangeText(w.age_range), "age_range"],
         ["선호 지역", prefRegions.length ? prefRegions.map(regionLabelOf).join(", ") : ""],
-        ["절대 조건", listValText(w.dealbreakers)]
+        ["절대 조건", listValText(w.dealbreakers), "dealbreakers"]
       ];
       const hasMissing = [].concat(basic, lifestyle, dating, wishes).some(function (r) { return !r[1]; });
       box.innerHTML =
         '<div class="card">' +
-          '<div class="section-label" style="margin-top:0">내 익명 프로필</div>' +
+          (USE_API
+            ? '<div class="section-label" style="margin-top:0">내 익명 프로필</div>'
+            : '<div class="pe-card-head"><div class="section-label" style="margin-top:0">내 익명 프로필</div>' +
+              '<button type="button" class="pe-open-btn pe-small" id="profile-edit-btn" onclick="openProfileEdit()">✏️ 프로필 고치기</button></div>') +
           '<div class="handle" style="font-size:20px;line-height:1.3">' + esc(p.handle || "내 익명 프로필") + "</div>" +
           (p.ai_review ? '<p class="me-review">“' + esc(p.ai_review) + "”</p>" : "") +
           tags +
-          (hasMissing ? '<div class="me-soft-note">아직 안 알려줬어요 — 비워 둔 항목은 비서에게 말하면 채워져요.</div>' : "") +
+          (hasMissing ? '<div class="me-soft-note">아직 안 알려줬어요 — ' + (USE_API ? "비워 둔 항목은 비서에게 말하면 채워져요." : "비워 둔 항목을 누르면 여기서 직접 고를 수 있어요.") + '</div>' : "") +
           profileKvSection("기본 정보", basic) +
           profileKvSection("생활 리듬", lifestyle) +
           profileKvSection("연애관·연락 템포", dating) +
@@ -4544,9 +4734,423 @@
         "</div>" +
         '<div class="card">' +
           '<p class="me-hint">비서에게 ‘연락 템포·성향 채워줘’ 또는 ‘비서 캐릭터 바꿔줘’라고 말하면 바로 반영돼요.</p>' +
+          (USE_API ? "" : '<p class="pc-note pe-secure-line">🔒 보안을 위해 페이지에서 바로 저장하지 않아요. 복사해서 내 AI 비서 채팅에 붙여 넣으면 바로 반영돼요.</p>') +
           '<p class="pc-note" style="margin:0">사진·실명·전화번호는 받지도, 저장하지도 않아요. 이 프로필은 상대 후보의 AI 비서에게만 전달돼요.<br><br>그만 두고 싶을 때는 비서에게 “비서팅 그만할래”라고 말해 주세요. 등록된 정보가 바로 지워져요.</p>' +
         "</div>";
     }
+    /* ══════════════════════════════════════════════════════════════════════
+       v1.7.4 — 내 프로필 편집 시트 → 변경 요청 문구 원탭 복사 (USE_API=false 정적 모드 전용)
+       · USE_API=true(피클 미니앱 모드)에서는 쓰지 않는다 — 기존 동작을 그대로 둔다.
+       · 보안 원칙: agent_token·member_key 를 페이지에 넣지 않고 PATCH /api/profile 를 직접
+         호출하지 않는다. 바뀐 항목만 모아 요청 문구로 만들어 내 AI 비서 채팅에 붙여 넣게 한다.
+         예: 비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신): 캐릭터 민트·ㅁ, 주말 에너지 하루는 집에서 충전, 연락 템포 수시로 연락
+       ══════════════════════════════════════════════════════════════════════ */
+    const PE_JOB_LABELS = {
+      IT_기획_PM: "IT 기획·PM", IT_개발: "IT 개발", IT_디자인: "IT 디자인", 전문직: "전문직",
+      대기업_사무: "대기업·사무", 스타트업_사업: "스타트업·사업", 공공_연구: "공공·연구",
+      자영업_프리랜서: "자영업·프리랜서", 기타: "기타"
+    };
+    const PE_WEEKEND_STYLE_LABELS = {
+      카페_산책: "카페·산책", 운동_액티비티: "운동·액티비티", 전시_공연: "전시·공연",
+      맛집_요리: "맛집·요리", 집콕_독서_게임: "집콕·독서·게임", 여행_드라이브: "여행·드라이브",
+      사이드프로젝트: "사이드프로젝트"
+    };
+    const PE_WEEKEND_ENERGY_LABELS = {
+      바깥_데이트_선호: "바깥 데이트 선호", 하루는_집_충전: "하루는 집에서 충전", 유연하게_조율: "유연하게 조율"
+    };
+    const PE_CONTACT_LABELS = {
+      수시로_연락: "수시로 연락", 하루_몇번_여유롭게: "하루 몇 번 여유롭게", 만날때_집중: "만날 때 집중"
+    };
+    const PE_GOAL_LABELS = { 가볍게_알아가기: "가볍게 알아가기", 진지한_연애: "진지한 연애" };
+    const PE_CONFLICT_LABELS = { 바로_대화: "바로 대화", 잠시_생각후_대화: "잠시 생각 후 대화", 유연하게_조율: "유연하게 조율" };
+    const PE_DEALBREAKER_LABELS = { 흡연_불가: "흡연 불가", 과음_불가: "과음 불가", 장거리_불가: "장거리 불가", 연락두절_불가: "연락두절 불가" };
+    const PE_DRINKING_LABELS = { 비음주: "비음주", "가끔(월1~2회)": "가끔(월 1~2회)", "주1~2회": "주 1~2회", "주3회이상": "주 3회 이상" };
+    const PE_SMOKING_OPTIONS = ["비흡연", "전자담배", "흡연"];
+    const PE_DRINKING_OPTIONS = ["비음주", "가끔(월1~2회)", "주1~2회", "주3회이상"];
+    const PE_REGION_GROUPS = [
+      { label: "한국 — 수도권", items: [["kr-seoul-gangnam", "서울 강남권"], ["kr-seoul-gangbuk", "서울 강북권"], ["kr-seoul", "서울 (구분 없이)"], ["kr-gyeonggi-south", "경기 남부"], ["kr-gyeonggi-north", "경기 북부"], ["kr-gyeonggi", "경기 (구분 없이)"], ["kr-incheon", "인천"], ["kr-suwon", "수원"], ["kr-seongnam", "성남"], ["kr-goyang", "고양"], ["kr-yongin", "용인"]] },
+      { label: "한국 — 그 밖", items: [["kr-busan", "부산"], ["kr-daegu", "대구"], ["kr-daejeon", "대전"], ["kr-gwangju", "광주"], ["kr-ulsan", "울산"], ["kr-jeju", "제주"], ["kr-other", "한국 그 밖"]] },
+      { label: "일본", items: [["jp-tokyo", "도쿄"], ["jp-osaka", "오사카"], ["jp-yokohama", "요코하마"], ["jp-nagoya", "나고야"], ["jp-kyoto", "교토"], ["jp-fukuoka", "후쿠오카"], ["jp-sapporo", "삿포로"], ["jp-kobe", "고베"]] },
+      { label: "아시아", items: [["cn-beijing", "베이징"], ["cn-shanghai", "상하이"], ["cn-shenzhen", "선전"], ["tw-taipei", "타이베이"], ["hk-hong-kong", "홍콩"], ["sg-singapore", "싱가포르"], ["th-bangkok", "방콕"], ["vn-ho-chi-minh", "호찌민"], ["my-kuala-lumpur", "쿠알라룸푸르"], ["ph-manila", "마닐라"], ["id-jakarta", "자카르타"], ["in-mumbai", "뭄바이"], ["ae-dubai", "두바이"], ["il-tel-aviv", "텔아비브"]] },
+      { label: "북미", items: [["us-new-york", "뉴욕"], ["us-los-angeles", "로스앤젤레스"], ["us-san-francisco", "샌프란시스코"], ["us-seattle", "시애틀"], ["us-chicago", "시카고"], ["us-boston", "보스턴"], ["us-austin", "오스틴"], ["us-washington", "워싱턴 D.C."], ["ca-toronto", "토론토"], ["ca-vancouver", "밴쿠버"]] },
+      { label: "유럽", items: [["gb-london", "런던"], ["fr-paris", "파리"], ["de-berlin", "베를린"], ["de-munich", "뮌헨"], ["es-madrid", "마드리드"], ["es-barcelona", "바르셀로나"], ["nl-amsterdam", "암스테르담"], ["it-milan", "밀라노"]] },
+      { label: "오세아니아", items: [["au-sydney", "시드니"], ["au-melbourne", "멜버른"]] }
+    ];
+
+    let PE_DRAFT = null;
+
+    function peClone(o) { return JSON.parse(JSON.stringify(o)); }
+
+    /* 현재 저장된 값(기준) — 초기화 버튼과 바뀐 항목 비교에 쓴다. */
+    function peBaseDraft() {
+      const p = MY_PROFILE || {};
+      const b = p.basic || {}, l = p.lifestyle || {}, v = p.dating_values || {}, w = p.preferences || {};
+      const ch = myAgentCharacter();
+      const ar = w.age_range || {};
+      return {
+        color: ch.color,
+        consonant: ch.consonant,
+        one_line_bio: v.one_line_bio ? String(v.one_line_bio) : "",
+        region: b.region ? String(b.region) : "",
+        height_cm: b.height_cm ? String(b.height_cm) : "",
+        job_category: b.job_category ? String(b.job_category) : "",
+        smoking: l.smoking ? String(l.smoking) : "",
+        drinking: l.drinking ? String(l.drinking) : "",
+        weekend_style: Array.isArray(l.weekend_style) ? l.weekend_style.slice(0, 3) : [],
+        weekend_energy: l.weekend_energy ? String(l.weekend_energy) : "",
+        contact_frequency: v.contact_frequency ? String(v.contact_frequency) : "",
+        meeting_goal: v.meeting_goal ? String(v.meeting_goal) : "",
+        conflict_style: v.conflict_style ? String(v.conflict_style) : "",
+        min_birth_year: ar.min_birth_year ? String(ar.min_birth_year) : "",
+        max_birth_year: ar.max_birth_year ? String(ar.max_birth_year) : "",
+        dealbreakers: Array.isArray(w.dealbreakers) ? w.dealbreakers.slice(0, 5) : []
+      };
+    }
+    function peEnsureDraft() {
+      if (!PE_DRAFT) PE_DRAFT = peClone(peBaseDraft());
+      return PE_DRAFT;
+    }
+    function peResetDraft() {
+      PE_DRAFT = peClone(peBaseDraft());
+      if (document.getElementById("profile-edit-modal") && document.getElementById("profile-edit-modal").classList.contains("open")) peRenderProfileSheet();
+      peRenderCharSheet();
+      peRefreshBars();
+      showToast("현재 값으로 되돌렸어요.");
+    }
+
+    function peJoinLabels(list, map) {
+      return (list || []).map(function (v) { return (map && map[v]) || humanizeVal(v); }).join(" / ");
+    }
+
+    /* 바뀐 항목만 골라 요청 문구 조각으로 만든다. */
+    function peChangeItems() {
+      const base = peBaseDraft();
+      const d = peEnsureDraft();
+      const items = [];
+      const colorChanged = d.color !== base.color;
+      const consChanged = d.consonant !== base.consonant;
+      if (colorChanged && consChanged) items.push("캐릭터 " + PICKLE_COLOR_META[d.color].label + "·" + d.consonant);
+      else if (colorChanged) items.push("캐릭터 색 " + PICKLE_COLOR_META[d.color].label);
+      else if (consChanged) items.push("캐릭터 자음 " + d.consonant);
+
+      const bio = String(d.one_line_bio || "").trim();
+      if (bio !== String(base.one_line_bio || "").trim()) items.push("한 줄 소개 " + (bio || "비우기"));
+      if (d.region !== base.region) items.push("활동 지역 " + (d.region ? regionLabelOf(d.region) : "비우기"));
+      if (String(d.height_cm) !== String(base.height_cm)) items.push("키 " + (d.height_cm ? d.height_cm + "cm" : "비우기"));
+      if (d.job_category !== base.job_category) items.push("직군 " + (d.job_category ? (PE_JOB_LABELS[d.job_category] || humanizeVal(d.job_category)) : "비우기"));
+      if (d.smoking !== base.smoking) items.push("흡연 " + (d.smoking || "비우기"));
+      if (d.drinking !== base.drinking) items.push("음주 " + (d.drinking ? (PE_DRINKING_LABELS[d.drinking] || d.drinking) : "비우기"));
+      if (peJoinLabels(d.weekend_style, PE_WEEKEND_STYLE_LABELS) !== peJoinLabels(base.weekend_style, PE_WEEKEND_STYLE_LABELS)) {
+        items.push("주말 스타일 " + (d.weekend_style.length ? peJoinLabels(d.weekend_style, PE_WEEKEND_STYLE_LABELS) : "비우기"));
+      }
+      if (d.weekend_energy !== base.weekend_energy) items.push("주말 에너지 " + (d.weekend_energy ? (PE_WEEKEND_ENERGY_LABELS[d.weekend_energy] || humanizeVal(d.weekend_energy)) : "비우기"));
+      if (d.contact_frequency !== base.contact_frequency) items.push("연락 템포 " + (d.contact_frequency ? (PE_CONTACT_LABELS[d.contact_frequency] || humanizeVal(d.contact_frequency)) : "비우기"));
+      if (d.meeting_goal !== base.meeting_goal) items.push("만남 목표 " + (d.meeting_goal ? (PE_GOAL_LABELS[d.meeting_goal] || humanizeVal(d.meeting_goal)) : "비우기"));
+      if (d.conflict_style !== base.conflict_style) items.push("갈등 방식 " + (d.conflict_style ? (PE_CONFLICT_LABELS[d.conflict_style] || humanizeVal(d.conflict_style)) : "비우기"));
+      if (String(d.min_birth_year) !== String(base.min_birth_year) || String(d.max_birth_year) !== String(base.max_birth_year)) {
+        let range = "";
+        if (d.min_birth_year && d.max_birth_year) range = d.min_birth_year + "~" + d.max_birth_year + "년생";
+        else if (d.min_birth_year) range = d.min_birth_year + "년생 이상";
+        else if (d.max_birth_year) range = d.max_birth_year + "년생 이하";
+        items.push("희망 나이 범위 " + (range || "비우기"));
+      }
+      if (peJoinLabels(d.dealbreakers, PE_DEALBREAKER_LABELS) !== peJoinLabels(base.dealbreakers, PE_DEALBREAKER_LABELS)) {
+        items.push("절대 조건 " + (d.dealbreakers.length ? peJoinLabels(d.dealbreakers, PE_DEALBREAKER_LABELS) : "비우기"));
+      }
+      return items;
+    }
+
+    const PE_REQUEST_PREFIX = "비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신): ";
+    function peRequestText() {
+      const items = peChangeItems();
+      return items.length ? PE_REQUEST_PREFIX + items.join(", ") : "";
+    }
+
+    /* ── 캐릭터 시트 ─────────────────────────────────────────────── */
+    function peCharImgFail(img) { if (img && img.parentNode) img.parentNode.classList.add("no-spr"); }
+
+    function peRenderCharSheet() {
+      const colorsEl = document.getElementById("pe-char-colors");
+      if (colorsEl) {
+        colorsEl.innerHTML = PICKLE_COLORS.map(function (c) {
+          const meta = PICKLE_COLOR_META[c];
+          return '<button type="button" class="pc-color" data-color="' + c + '" onclick="pePickColor(\'' + c + '\')" aria-label="' + escAttr(meta.label) + '">' +
+            '<span class="pe-sw" style="background:' + meta.dot + '"><img src="' + PICKLE_SPRITES[c] + '" alt="" draggable="false" onerror="this.style.display=\'none\'"></span>' +
+            '<span>' + esc(meta.label) + '</span></button>';
+        }).join("");
+      }
+      const consEl = document.getElementById("pe-char-cons-row");
+      if (consEl) {
+        consEl.innerHTML = PICKLE_CONSONANTS.map(function (c) {
+          return '<button type="button" class="pc-con" data-cons="' + c + '" onclick="pePickConsonant(\'' + c + '\')" aria-label="자음 ' + c + '">' + c + '</button>';
+        }).join("");
+      }
+      peRefreshCharPreview();
+    }
+
+    function peRefreshCharPreview() {
+      if (!PE_DRAFT) return;
+      const d = PE_DRAFT;
+      const cm = PICKLE_COLOR_META[d.color] || PICKLE_COLOR_META.sky;
+      const img = document.getElementById("pe-char-img");
+      const av = document.getElementById("pe-char-av");
+      if (img && img.getAttribute("src") !== spriteOf(d.color)) {
+        if (av) av.classList.remove("no-spr");
+        img.src = spriteOf(d.color);
+      }
+      const fb = document.getElementById("pe-char-fb");
+      if (fb) { fb.textContent = d.consonant; fb.style.background = cm.dot; fb.style.color = cm.ink; }
+      const cons = document.getElementById("pe-char-cons");
+      if (cons) cons.textContent = d.consonant;
+      const name = document.getElementById("pe-char-name");
+      if (name) name.textContent = cm.label + " · " + d.consonant;
+      const colorsEl = document.getElementById("pe-char-colors");
+      if (colorsEl) colorsEl.querySelectorAll(".pc-color").forEach(function (b) { b.classList.toggle("sel", b.getAttribute("data-color") === d.color); });
+      const consEl = document.getElementById("pe-char-cons-row");
+      if (consEl) consEl.querySelectorAll(".pc-con").forEach(function (b) { b.classList.toggle("sel", b.getAttribute("data-cons") === d.consonant); });
+    }
+
+    function pePickColor(c) { peEnsureDraft().color = normColor(c) || "sky"; peRefreshCharPreview(); peRefreshBars(); }
+    function pePickConsonant(c) { peEnsureDraft().consonant = normConsonant(c) || "ㅅ"; peRefreshCharPreview(); peRefreshBars(); }
+
+    /* ── 프로필 시트 ─────────────────────────────────────────────── */
+    function peRegionOptions(selected) {
+      let html = '<option value="">선택 안 함</option>';
+      let found = !selected;
+      PE_REGION_GROUPS.forEach(function (g) {
+        html += '<optgroup label="' + escAttr(g.label) + '">';
+        g.items.forEach(function (it) {
+          const on = selected === it[0];
+          if (on) found = true;
+          html += '<option value="' + escAttr(it[0]) + '"' + (on ? " selected" : "") + '>' + esc(it[1]) + '</option>';
+        });
+        html += '</optgroup>';
+      });
+      if (!found) html += '<option value="' + escAttr(selected) + '" selected>' + esc(regionLabelOf(selected)) + ' (현재)</option>';
+      return html;
+    }
+    function peYearOptions(selected) {
+      let html = selected ? "" : '<option value="">선택 안 함</option>';
+      for (let y = 2006; y >= 1940; y--) {
+        html += '<option value="' + y + '"' + (String(selected) === String(y) ? " selected" : "") + '>' + y + '년생</option>';
+      }
+      return html;
+    }
+    function peOptions(list, labelMap, selected) {
+      let html = '<option value="">선택 안 함</option>';
+      let found = !selected;
+      list.forEach(function (v) {
+        const on = selected === v;
+        if (on) found = true;
+        html += '<option value="' + escAttr(v) + '"' + (on ? " selected" : "") + '>' + esc(labelMap[v] || v) + '</option>';
+      });
+      if (!found) html += '<option value="' + escAttr(selected) + '" selected>' + esc(humanizeVal(selected)) + ' (현재)</option>';
+      return html;
+    }
+    function peChip(label, key, val, selected, multi, max) {
+      return '<button type="button" class="pe-chip' + (selected ? " sel" : "") + '" data-key="' + escAttr(key) + '" data-val="' + escAttr(val) + '"' +
+        (multi ? ' data-multi="1" data-max="' + max + '"' : "") +
+        ' aria-pressed="' + (selected ? "true" : "false") + '">' + esc(label) + '</button>';
+    }
+
+    function peRenderProfileSheet() {
+      const body = document.getElementById("pe-profile-body");
+      if (!body) return;
+      const d = peEnsureDraft();
+      const chips = function (key, options, labels, multi, max) {
+        return '<div class="pe-chips">' + options.map(function (v) {
+          const on = Array.isArray(d[key]) ? d[key].indexOf(v) >= 0 : d[key] === v;
+          return peChip(labels[v] || v, key, v, on, multi, max);
+        }).join("") + '</div>';
+      };
+      let html = "";
+
+      /* 한 줄 소개(선택 입력) */
+      html += '<section class="pe-sec">' +
+        '<h4>한 줄 소개 <span class="pe-opt">선택 · 80자 이내</span></h4>' +
+        '<textarea id="pe-f-bio" rows="2" maxlength="80" placeholder="예: 주말엔 조용한 카페에서 수다 떠는 시간을 좋아해요" oninput="peOnBioInput(this)">' + esc(d.one_line_bio) + '</textarea>' +
+        '<div class="pe-bio-count"><span id="pe-bio-count">' + String(d.one_line_bio || "").length + '</span>/80</div>' +
+        '</section>';
+
+      /* 기본 */
+      html += '<section class="pe-sec"><h4>기본 정보</h4>' +
+        '<div class="pe-field"><label for="pe-f-region">활동 지역</label>' +
+          '<select id="pe-f-region" onchange="peSet(\'region\', this.value)">' + peRegionOptions(d.region) + '</select></div>' +
+        '<div class="pe-row2">' +
+          '<div class="pe-field"><label for="pe-f-height">키 (cm)</label>' +
+            '<input id="pe-f-height" type="number" inputmode="numeric" min="130" max="220" placeholder="예: 176" value="' + escAttr(d.height_cm) + '" oninput="peOnHeightInput(this)"></div>' +
+          '<div class="pe-field"><label for="pe-f-job">직군</label>' +
+            '<select id="pe-f-job" onchange="peSet(\'job_category\', this.value)">' + peOptions(Object.keys(PE_JOB_LABELS), PE_JOB_LABELS, d.job_category) + '</select></div>' +
+        '</div></section>';
+
+      /* 생활 리듬 */
+      html += '<section class="pe-sec"><h4>생활 리듬</h4>' +
+        '<div class="pe-field"><label>흡연</label>' + chips("smoking", PE_SMOKING_OPTIONS, {}, false) + '</div>' +
+        '<div class="pe-field"><label>음주</label>' + chips("drinking", PE_DRINKING_OPTIONS, PE_DRINKING_LABELS, false) + '</div>' +
+        '<div class="pe-field"><label>주말 스타일 <span class="pe-opt">최대 3개</span></label>' + chips("weekend_style", Object.keys(PE_WEEKEND_STYLE_LABELS), PE_WEEKEND_STYLE_LABELS, true, 3) + '</div>' +
+        '<div class="pe-field"><label>주말 에너지</label>' + chips("weekend_energy", Object.keys(PE_WEEKEND_ENERGY_LABELS), PE_WEEKEND_ENERGY_LABELS, false) + '</div>' +
+        '</section>';
+
+      /* 연애관·연락 템포 */
+      html += '<section class="pe-sec"><h4>연애관·연락 템포</h4>' +
+        '<div class="pe-field"><label>연락 템포</label>' + chips("contact_frequency", Object.keys(PE_CONTACT_LABELS), PE_CONTACT_LABELS, false) + '</div>' +
+        '<div class="pe-field"><label>만남 목표</label>' + chips("meeting_goal", Object.keys(PE_GOAL_LABELS), PE_GOAL_LABELS, false) + '</div>' +
+        '<div class="pe-field"><label>갈등 방식</label>' + chips("conflict_style", Object.keys(PE_CONFLICT_LABELS), PE_CONFLICT_LABELS, false) + '</div>' +
+        '</section>';
+
+      /* 희망 조건 */
+      html += '<section class="pe-sec"><h4>희망 조건</h4>' +
+        '<div class="pe-row2">' +
+          '<div class="pe-field"><label for="pe-f-min">최소 출생연도</label><select id="pe-f-min" onchange="peSetAge(\'min\', this.value)">' + peYearOptions(d.min_birth_year) + '</select></div>' +
+          '<div class="pe-field"><label for="pe-f-max">최대 출생연도</label><select id="pe-f-max" onchange="peSetAge(\'max\', this.value)">' + peYearOptions(d.max_birth_year) + '</select></div>' +
+        '</div>' +
+        '<div class="pe-field"><label>절대 조건 <span class="pe-opt">최대 5개</span></label>' + chips("dealbreakers", Object.keys(PE_DEALBREAKER_LABELS), PE_DEALBREAKER_LABELS, true, 5) + '</div>' +
+        '</section>';
+
+      body.innerHTML = html;
+    }
+
+    function peOnBioInput(el) {
+      const d = peEnsureDraft();
+      d.one_line_bio = String(el.value || "").replace(/[<>]/g, "").slice(0, 80);
+      const c = document.getElementById("pe-bio-count");
+      if (c) c.textContent = String(d.one_line_bio.length);
+      peRefreshBars();
+    }
+    function peOnHeightInput(el) {
+      const d = peEnsureDraft();
+      d.height_cm = String(el.value || "").replace(/[^0-9]/g, "").slice(0, 3);
+      peRefreshBars();
+    }
+    function peSet(key, value) { peEnsureDraft()[key] = value; peRefreshBars(); }
+    function peSetAge(which, value) {
+      const d = peEnsureDraft();
+      if (which === "min") d.min_birth_year = value; else d.max_birth_year = value;
+      if (d.min_birth_year && d.max_birth_year && Number(d.min_birth_year) > Number(d.max_birth_year)) {
+        if (which === "min") d.max_birth_year = d.min_birth_year; else d.min_birth_year = d.max_birth_year;
+        const other = document.getElementById(which === "min" ? "pe-f-max" : "pe-f-min");
+        if (other) other.value = which === "min" ? d.max_birth_year : d.min_birth_year;
+      }
+      peRefreshBars();
+    }
+
+    function peSyncChips(key) {
+      const d = peEnsureDraft();
+      document.querySelectorAll('.pe-chip[data-key="' + key + '"]').forEach(function (b) {
+        const v = b.getAttribute("data-val");
+        const on = Array.isArray(d[key]) ? d[key].indexOf(v) >= 0 : d[key] === v;
+        b.classList.toggle("sel", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+
+    function peChipClick(ev) {
+      let btn = ev.target;
+      while (btn && btn !== ev.currentTarget && !(btn.classList && btn.classList.contains("pe-chip"))) btn = btn.parentNode;
+      if (!btn || !btn.classList || !btn.classList.contains("pe-chip")) return;
+      const key = btn.getAttribute("data-key");
+      const val = btn.getAttribute("data-val");
+      const multi = btn.getAttribute("data-multi") === "1";
+      const max = parseInt(btn.getAttribute("data-max") || "0", 10);
+      const d = peEnsureDraft();
+      if (multi) {
+        const cur = Array.isArray(d[key]) ? d[key].slice() : [];
+        const idx = cur.indexOf(val);
+        if (idx >= 0) {
+          if (key === "weekend_style" && cur.length <= 1 && peBaseDraft().weekend_style.length > 0) {
+            showToast("주말 스타일은 1개 이상 골라 주세요.");
+            return;
+          }
+          cur.splice(idx, 1);
+        } else {
+          if (max && cur.length >= max) { showToast("최대 " + max + "개까지 고를 수 있어요."); return; }
+          cur.push(val);
+        }
+        d[key] = cur;
+      } else {
+        d[key] = val;
+      }
+      peSyncChips(key);
+      peRefreshBars();
+    }
+
+    /* ── 하단 미리보기·복사 바 ───────────────────────────────────── */
+    function peRefreshBars() {
+      const text = peRequestText();
+      document.querySelectorAll(".pe-preview").forEach(function (box) {
+        const t = box.querySelector(".pe-preview-text");
+        if (t) t.textContent = text || "아직 바꾼 항목이 없어요. 항목을 눌러 바꾸면 여기에 요청 문구가 만들어져요.";
+        box.classList.toggle("is-empty", !text);
+      });
+      peRefreshCharPreview();
+    }
+
+    function peCopyRequest() {
+      const d = peEnsureDraft();
+      if (d.height_cm) {
+        const h = parseInt(d.height_cm, 10);
+        if (!(h >= 130 && h <= 220)) { showToast("키는 130~220cm 사이로 입력해 주세요."); return; }
+      }
+      const text = peRequestText();
+      if (!text) { showToast("바꾼 항목이 없어요. 항목을 먼저 골라 주세요."); return; }
+      const okMsg = "복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요";
+      const fallback = function () {
+        if (copyTextFallback(text)) { showToast(okMsg); return; }
+        showToast("복사가 막혀 있어요. 미리보기 문구를 길게 눌러 복사해 주세요.");
+      };
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function () { showToast(okMsg); }, fallback);
+          return;
+        }
+      } catch (e) {}
+      fallback();
+    }
+
+    function openCharEdit() {
+      if (USE_API) return;
+      peEnsureDraft();
+      peRenderCharSheet();
+      const m = document.getElementById("char-edit-modal");
+      if (m) m.classList.add("open");
+      peRefreshBars();
+    }
+    function closeCharEdit() { const m = document.getElementById("char-edit-modal"); if (m) m.classList.remove("open"); }
+
+    function openProfileEdit(focusKey) {
+      if (USE_API) return;
+      if (!MY_PROFILE) { showToast("아직 내 익명 프로필이 없어요. 비서에게 ‘비서팅 프로필 알려줘’라고 말해 보세요."); return; }
+      peEnsureDraft();
+      peRenderProfileSheet();
+      const m = document.getElementById("profile-edit-modal");
+      if (m) m.classList.add("open");
+      peRefreshBars();
+      if (focusKey) {
+        const map = {
+          one_line_bio: "pe-f-bio", region: "pe-f-region", height_cm: "pe-f-height", job_category: "pe-f-job",
+          smoking: "pe-grp-smoking", drinking: "pe-grp-drinking", weekend_style: "pe-grp-weekend_style",
+          weekend_energy: "pe-grp-weekend_energy", contact_frequency: "pe-grp-contact_frequency",
+          meeting_goal: "pe-grp-meeting_goal", conflict_style: "pe-grp-conflict_style",
+          age_range: "pe-f-min", dealbreakers: "pe-grp-dealbreakers"
+        };
+        const key = map[focusKey] || focusKey;
+        const el = document.getElementById(key) || document.querySelector('.pe-chip[data-key="' + focusKey + '"]');
+        if (el) {
+          try { el.scrollIntoView({ block: "center" }); } catch (e) { try { el.scrollIntoView(); } catch (e2) {} }
+          if (el.focus && el.tagName !== "DIV") { try { el.focus({ preventScroll: true }); } catch (e3) {} }
+        }
+      }
+    }
+    function closeProfileEdit() { const m = document.getElementById("profile-edit-modal"); if (m) m.classList.remove("open"); }
+
+    /* USE_API=false 정적 모드에서만 편집 버튼을 보여 준다(피클 미니앱 모드는 기존 그대로). */
+    function peInitMode() {
+      const cbtn = document.getElementById("char-edit-btn");
+      if (cbtn) cbtn.style.display = USE_API ? "none" : "";
+      const pbody = document.getElementById("pe-profile-body");
+      if (pbody) pbody.addEventListener("click", peChipClick);
+    }
+
     function updateStatusLine() {
       const chip = document.getElementById("status-chip");
       if (!chip) return;
@@ -6466,7 +7070,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.3";
+    const APP_SKILL_VERSION = "1.7.4";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 
@@ -6645,6 +7249,7 @@
       try { if (mk) localStorage.setItem("biseoting_member_key", String(mk)); } catch (e) {}
       if (BISEOTING_CFG.ownerName) document.title = BISEOTING_CFG.ownerName + "님의 비서팅 라운지";
       ensureMyChar();
+      PE_DRAFT = null; /* v1.7.4 — 대시보드가 바뀌면 편집 초안도 새 현재 값에서 다시 시작한다 */
       SORTED_CANDIDATES = buildSortedCandidates();
       renderCarousel();
       renderList({ reset: true });
@@ -6890,6 +7495,8 @@
     function bootTemplate() {
       probeLoungeBg();
       recoverRecentDecision();
+      peInitMode(); /* v1.7.4 — USE_API=false 일 때만 편집 버튼 표시 */
+      document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { closeCharEdit(); closeProfileEdit(); } });
       const emailInput = document.getElementById("email-input");
       if (emailInput) emailInput.addEventListener("keydown", function (ev) { if (ev.key === "Enter") confirmEmailAccept(); });
       if (BISEOTING_CFG.lockEnabled) {

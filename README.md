@@ -4,12 +4,18 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.3**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.4**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.4 변경 (2026-12-26)
+
+- **외부 라운지 프로필 편집 → 변경 요청 문구 원탭 복사** — `template/index.html`의 `내 익명 프로필` 탭에 **`캐릭터 바꾸기`**(6색 `cream`·`lavender`·`mint`·`peach`·`rose`·`sky` + 자음 ㄱ~ㅎ, 실시간 미리보기)와 **`프로필 고치기`**(한 줄 소개 · 활동 지역 · 키 · 직군 · 흡연 · 음주 · 주말 스타일 · 주말 에너지 · 연락 템포 · 만남 목표 · 갈등 방식 · 희망 나이 범위 · 절대 조건, 빈 항목 `미입력 · 비서에게 알려 주세요` 칩을 누르면 해당 칸으로 이동) 시트를 추가했습니다.
+- **보안 유지** — 페이지에 `agent_token`·`member_key`를 넣지 않고 `PATCH /api/profile`도 직접 부르지 않습니다. 바뀐 항목만 모은 `비서팅 내 프로필 이렇게 바꿔 줘 (PATCH /api/profile 반영 후 라운지 갱신): …` 문구를 미리 보여 주고 **`변경 요청 문구 복사`** 버튼으로 원탭 복사합니다(토스트 `복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요`, `초기화(현재 값으로)` 포함). 이 편집 시트는 정적 모드(`USE_API=false`) 전용이며 `USE_API=true`(피클 미니앱 모드) 동작은 그대로입니다.
+- 버전 1.7.4: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html`(`APP_SKILL_VERSION`·헤더 주석)·`README.md`.
 
 ## v1.7.3 변경 (2026-12-26)
 
