@@ -3858,7 +3858,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.6 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.7 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3876,6 +3876,7 @@
        ─ v1.7.6: 4개 국어(ko·en·es·ja) 공식 지원 — 위쪽 I18N 사전과 localizeTree() 가 화면 글자를
          고른 언어로 바꾼다. ?lang=en|es|ja 또는 빌드 스크립트가 만든 template/{en,es,ja}/index.html 로 쓴다.
          API 필드명·enum 코드·지역 코드(kr-seoul-gangnam 등)는 번역하지 않는다.
+       ─ v1.7.7: 등록 토큰 저장 실패 방지(문서·서버) 버전 — 화면·동작 변경 없음, 버전 표기만 1.7.7.
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* v1.7.6 — 라운지 기본 언어. 빌드 스크립트(scripts/build_i18n_templates.py)가 en / es / ja 로 치환한다. */
@@ -8735,7 +8736,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.6";
+    const APP_SKILL_VERSION = "1.7.7";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 

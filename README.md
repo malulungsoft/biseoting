@@ -4,12 +4,19 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.6**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.7**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장 · **4개 국어(ko·en·es·ja)**: [`template/en/index.html`](./template/en/index.html) · [`template/es/index.html`](./template/es/index.html) · [`template/ja/index.html`](./template/ja/index.html) (빌드: `python3 scripts/build_i18n_templates.py`)
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.7.7 변경 (2026-12-27)
+
+- **등록 전 3단계 규칙을 문서 맨 위로** — `SKILL.md` 상단에 「🚨 등록 전 필수 3단계 — 토큰 저장 실패 0건(빠른 시작)」 절: ① 등록 전에 저장 경로 쓰기 확인 → ② 응답 그 자리에서 원스톱 원자적 저장(`chmod 600` + `os.replace` + 저장 직후 재읽기 검증) → ③ 등록 전에 만든 무작위 `idempotency_key`를 비공개 파일에 먼저 저장해 본문에 포함.
+- **`idempotency_key` 안전 재시도 (서버 `POST /api/register`, 선택 파라미터)** — 16~128자 영문·숫자·`-`·`_`(형식 오류 `400 bad_idempotency_key`, 없으면 예전처럼 동작). 서버는 원문이 아니라 SHA-256 해시만 저장합니다. 응답 유실·토큰 저장 실패 뒤 **같은 키로 다시 등록**하면 계정 생성 15분 안 + 그 토큰을 아직 한 번도 쓰지 않았을 때만 새 `agent_token`을 회전 발급합니다(공개 아이디만으로는 불가, 15분 경과·토큰 사용 후에는 즉시 거절). 기존 `member_key` 15분 재발급 규칙 유지.
+- **`AGENT_GUIDE.md` 2-2-b절 — 원스톱 저장·검증 패턴** — 외부 AI 비서용 파이썬·셸(curl+jq) 예시: 저장 경로 확인 → `idempotency_key` 생성·저장 → `agent_token`·`member_key` 원자적 저장·재읽기 검증 → 실패 시 같은 키로 재시도.
+- 버전 1.7.7: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html` + `template/{en,es,ja}/index.html`(버전 표기)·`README.md`.
 
 ## v1.7.6 변경 (2026-12-26)
 

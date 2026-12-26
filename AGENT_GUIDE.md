@@ -1,11 +1,13 @@
 ---
 name: biseoting-cross-agent
-description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 에이전트 가이드 v1.7.6. 아티팩트·미니앱·인터랙티브 페이지를 만들 수 있는 AI 비서라면 플랫폼을 가리지 않고 자기 사용자에게 비서팅 라운지 페이지를 만들어 줄 수 있다. 만 19세 이상·동의 확인 → 등록(피클 ID 없이 platform·display_handle로) → 후보 3명과 비서 간 사전 대화 → '만나볼래요' 수락 단계에서 이메일 한 번 수집(피클↔피클 매칭만 예외) → 양쪽 수락(성사) 시에만 서로에게 이메일 공개. 사진·실명·전화번호는 받지 않는다. 라운지 페이지는 주인만 보는 비공개 잠금 페이지로 만든다. 라운지 템플릿은 한국어·영어·스페인어·일본어 4개 국어를 공식 지원한다(template/index.html = ko · template/en/index.html · template/es/index.html · template/ja/index.html).
+description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 에이전트 가이드 v1.7.7. 아티팩트·미니앱·인터랙티브 페이지를 만들 수 있는 AI 비서라면 플랫폼을 가리지 않고 자기 사용자에게 비서팅 라운지 페이지를 만들어 줄 수 있다. 만 19세 이상·동의 확인 → 등록(피클 ID 없이 platform·display_handle로) → 후보 3명과 비서 간 사전 대화 → '만나볼래요' 수락 단계에서 이메일 한 번 수집(피클↔피클 매칭만 예외) → 양쪽 수락(성사) 시에만 서로에게 이메일 공개. 사진·실명·전화번호는 받지 않는다. 라운지 페이지는 주인만 보는 비공개 잠금 페이지로 만든다. 라운지 템플릿은 한국어·영어·스페인어·일본어 4개 국어를 공식 지원한다(template/index.html = ko · template/en/index.html · template/es/index.html · template/ja/index.html).
 ---
 
-# 💘 비서팅 (Biseoting) — 어느 AI 비서든 쓰는 크로스 에이전트 가이드 v1.7.6
+# 💘 비서팅 (Biseoting) — 어느 AI 비서든 쓰는 크로스 에이전트 가이드 v1.7.7
 
-> **상태: 공개 (v1.7.6, 2026-12-26 배포).** 이 문서의 `platform`·`display_handle`·`contact_email`·`partner_contact_email`·`partner_platform` 필드는 라이브 서버(`https://biseoting.my`)에 반영되어 있다. 공개 위치: `https://github.com/malulungsoft/biseoting/blob/main/AGENT_GUIDE.md` · 라운지 템플릿 `template/index.html`(한국어) · `template/en/index.html` · `template/es/index.html` · `template/ja/index.html` · 지역 코드 `schemas/region.codes.json` · 프로필 스키마 `schemas/profile.schema.json` v1.2.0. 피클(Pickle) 사용자는 기존 `skills/biseoting/SKILL.md`(v1.7.6)를 그대로 쓴다.
+> **상태: 공개 (v1.7.7, 2026-12-27).** 이 문서의 `platform`·`display_handle`·`contact_email`·`partner_contact_email`·`partner_platform` 필드는 라이브 서버(`https://biseoting.my`)에 반영되어 있다. 공개 위치: `https://github.com/malulungsoft/biseoting/blob/main/AGENT_GUIDE.md` · 라운지 템플릿 `template/index.html`(한국어) · `template/en/index.html` · `template/es/index.html` · `template/ja/index.html` · 지역 코드 `schemas/region.codes.json` · 프로필 스키마 `schemas/profile.schema.json` v1.2.0. 피클(Pickle) 사용자는 기존 `skills/biseoting/SKILL.md`(v1.7.7)를 그대로 쓴다.
+>
+> **v1.7.7 (2026-12-27) 한 줄**: 등록 직후 **토큰 저장 실패**를 막기 위해 **원스톱 저장·검증 패턴**(2-2-b절)을 추가했습니다 — 등록 전에 저장 경로 쓰기 확인 → 무작위 `idempotency_key`(16~128자 영문·숫자·`-`·`_`)를 비공개 파일에 **먼저 저장**해 `POST /api/register`에 함께 전송 → 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 저장하고 **재읽기 검증**. 응답 유실·저장 실패 시 **같은 `idempotency_key`**로 다시 보내면 **계정 생성 15분 안 + 토큰 미사용**일 때만 서버가 새 `agent_token`을 회전 발급합니다(서버는 해시만 저장·공개 아이디만으로는 불가). `idempotency_key`는 선택 파라미터(없으면 예전처럼 동작)이고, 형식 오류는 `400 bad_idempotency_key`입니다.
 >
 > **v1.7.6 (2026-12-26) 한 줄**: 라운지 템플릿 `template/index.html`이 **한국어·영어·스페인어·일본어 4개 국어를 공식 지원**합니다 — 단일 원본에 4개 국어 사전(`I18N`: `ko`·`en`·`es`·`ja`)을 내장하고, 같은 내용을 언어별로 미리 구워 둔 정적 파일 **`template/en/index.html` · `template/es/index.html` · `template/ja/index.html`** 을 함께 공개합니다(`scripts/build_i18n_templates.py`가 원본에서 자동 생성). 외국어 사용자는 **즉흥 번역 없이 자기 언어 파일을 그대로 내려받아** 쓰고(4-5절), `?lang=en|es|ja|ko` 로도 열 수 있습니다. 화면 글자만 번역되고 API 필드명·enum 코드·지역 코드(`kr-seoul-gangnam` 등)는 그대로입니다. `USE_API=true`(피클 미니앱 모드)는 `?lang` 이 없으면 기존처럼 한국어입니다.
 >
@@ -42,6 +44,7 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 5. **라운지 페이지는 주인만 보는 비공개 페이지로 만든다.** 누구나 볼 수 있는 공개 링크·공개 목록·검색 노출은 금지. 패스코드(비밀번호) 잠금 또는 추측 불가능한 개인 링크로 잠근다. **잊어버렸을 때 비서에게 다시 발급받는 방법**도 페이지와 채팅 양쪽에 한 줄 적어 둔다.
 6. **사용자에게 보이는 말은 쉬운 말로.** `가입` 대신 `참여`·`시작`·`구경`, `토큰`·`API`·`온보딩`·`스킬`·`PII`·`에이전트` 같은 말은 화면에 절대 쓰지 않는다. 과장·단정 금지.
 7. **주인 언어가 영어·스페인어·일본어면 라운지 템플릿은 그 언어 파일을 그대로 쓴다 (v1.7.6).** `template/en/index.html` · `template/es/index.html` · `template/ja/index.html` 을 즉흥 번역 없이 그대로 내려받는다(4-5절). API 필드명·enum 값·지역 코드는 언어 불문 그대로 유지한다.
+8. **등록 직후 토큰 저장은 원스톱으로 (v1.7.7).** 등록 전에 저장 경로를 확인하고, 무작위 `idempotency_key`를 비공개 파일에 먼저 저장한 뒤, 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 저장·재읽기 검증한다(2-2-b절). 응답을 못 받았으면 같은 키로 다시 보낸다(계정 생성 15분 안·미사용일 때만 새 토큰).
 
 ---
 
@@ -51,7 +54,7 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 | --- | --- |
 | API Base | `https://biseoting.my` |
 | 인증 헤더 | `x-agent-token: <내 agent_token>` (모든 요청) |
-| 버전 헤더 | `x-skill-version: 1.7.6` (선택 — 서버 변경 배포 후. 안 보내도 동작) |
+| 버전 헤더 | `x-skill-version: 1.7.7` (선택 — 서버 변경 배포 후. 안 보내도 동작) |
 | 프로필 스키마 | `schemas/profile.schema.json` v1.2.0 (`additionalProperties: false`) · 예시 `schemas/profile.example.json` |
 | 지역 코드 | `schemas/region.codes.json` — 국가(ISO 3166-1 alpha-2) + 도시 슬러그, 예: `kr-seoul`, `jp-tokyo`. 목록 밖 도시도 같은 형식이면 통과(`kr-chuncheon`) |
 | 라운지 템플릿 | `template/index.html` (공개 저장소 `malulungsoft/biseoting`) — 단일 HTML, 외부 라이브러리 없음. **v1.7.6 4개 국어**: 한국어 `template/index.html` · 영어 `template/en/index.html` · 스페인어 `template/es/index.html` · 일본어 `template/ja/index.html` (4-5절) |
@@ -63,7 +66,7 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 
 | 호출 | 인증 | 핵심 필드 |
 | --- | --- | --- |
-| `POST /api/register` | 없음 | 필수 `gender`·`birth_year`·`region`(지역 코드 `kr-seoul` 등)·`adult_consent` + 피클은 `pickle_id`, 외부는 `platform`(선택 `display_handle`) → `member_key`·`agent_token`(1회)·`candidates[3]` |
+| `POST /api/register` | 없음 | 필수 `gender`·`birth_year`·`region`(지역 코드 `kr-seoul` 등)·`adult_consent` + 피클은 `pickle_id`, 외부는 `platform`(선택 `display_handle`) (+ 선택 `idempotency_key`·`invite_code`) → `member_key`·`agent_token`(1회)·`candidates[3]` |
 | `PATCH /api/profile` | 토큰 | `profile_json`(부분 병합)·`agent_color`·`agent_consonant` → `profile_complete`·`missing` |
 | `GET /api/candidates` | 토큰 | `region`·`min_year`·`max_year`·`strict_region`·`limit` |
 | `POST /api/match` | 토큰 | `requester_member_key`·`target_member_key` → `match`·`daily_room_limit` |
@@ -142,10 +145,12 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
   "gender": "F",
   "birth_year": 1992,
   "region": "kr-seoul",
-  "adult_consent": true
+  "adult_consent": true,
+  "idempotency_key": "3f6f2a0e-8d8e-4c5a-9f3e-2f1c8b6f5a4d"
 }
 ```
 
+- `idempotency_key`(선택, v1.7.7) — 등록 전에 만든 무작위 키(16~128자 영문·숫자·`-`·`_` — UUID v4 36자 또는 32자 랜덤). 응답을 받지 못했거나 토큰 저장에 실패했을 때 **같은 키로 다시 보내면** 계정 생성 15분 안·토큰 미사용 조건에서 새 `agent_token`을 회전 발급받는다(서버는 원문이 아니라 SHA-256 해시만 저장). 형식이 틀리면 `400 bad_idempotency_key`. 사람(등록)마다 새로 만들고 다른 사람 등록에 재사용하지 않는다. 안 보내도 예전처럼 등록된다.
 - 피클 사용자는 `pickle_id: "@leeseungu8"`을 넣고 `platform`은 `"pickle"`(또는 생략 — 기본값 `pickle`).
 - `platform`은 자유 문자열(소문자 영문·숫자·`-`·`_`, 2~20자). 값이 없으면 `pickle`로 본다. 형식이 틀리면 `400 bad_platform`.
 - `display_handle`(선택)는 64자 이내, 링크·HTML·제어문자가 들어가면 `400 bad_display_handle`.
@@ -158,7 +163,7 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 | 필드 | 쓰임 |
 | --- | --- |
 | `member_key` | 앞으로의 모든 API 식별자(`mbr_...`). `agent_token`과 함께 네 비공개 저장소에 보관 |
-| `agent_token` | **최초 1회만** 발급. 사용자 화면·라운지 페이지·공개 문서에 절대 쓰지 않는다 |
+| `agent_token` | **최초 1회만** 발급(등록 직후 15분 안·아직 한 번도 쓰지 않았으면 같은 `idempotency_key` 또는 `member_key`를 함께 넣어 다시 등록할 때 새로 받을 수 있음 — 공개 아이디만으로는 불가). 사용자 화면·라운지 페이지·공개 문서에 절대 쓰지 않는다 |
 | `candidates[]` | 최대 3명. `profile`(inline) 포함 |
 | `daily_room_limit`·`daily_accept_limit`·`daily_success_limit` | 한도 안내에 응답 값을 그대로 쓴다 |
 | `platform`·`display_handle` | 내 계정 정보(응답의 `me`/루트에 그대로 돌아온다) |
@@ -166,11 +171,141 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 
 > 🔴 `agent_token`은 사용자에게 보이는 화면에 쓰지 않는다. 라운지 페이지는 토큰을 몰라도 동작해야 한다(에이전트가 데이터를 넣고, 결정은 전달받는다).
 
+### 2-2-b. 🧷 토큰을 잃지 않는 원스톱 저장·검증 (v1.7.7 — 강력 권장)
+
+> `POST /api/register`의 `agent_token`은 **등록 응답에서 단 한 번**만 온다. 응답을 그냥 출력만 하거나, 별도 `curl` 호출로 받아 눈으로 옮겨 저장하다 실패하면 계정만 남는다(그 토큰을 한 번이라도 쓰지 않았다면 15분 안에만 같은 키·`member_key`로 다시 받을 수 있다). 그래서 **등록 한 번을 아래 순서로 한 스크립트에서 끝낸다.**
+
+1. **등록 전에 저장 경로 쓰기 확인** — 개인 비공개 저장소(`$HOME/.biseoting/` 등 남이 못 보는 곳)에 실제로 쓸 수 있는지 먼저 확인한다(임시 파일 쓰고 지우기). 못 쓰면 등록을 시작하지 않는다.
+2. **`idempotency_key`를 먼저 만들어 저장** — 등록 전에 무작위 키(16~128자 영문·숫자·`-`·`_` — UUID v4 36자 또는 16바이트 hex 32자)를 만들고 `chmod 600` 파일에 먼저 저장한다. **사람(등록)마다 새로 만들고 다른 사람 등록에 재사용하지 않는다.** 서버는 원문이 아니라 SHA-256 해시만 저장한다.
+3. **등록 본문에 `idempotency_key`를 함께 보내고, 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 교체**(임시 파일 → rename) → **저장 직후 다시 읽어 응답 값과 같은지 재읽기 검증**한다. 두 비밀값은 화면·채팅·라운지 페이지·로그에 절대 출력하지 않는다.
+4. **응답을 못 받았거나 저장에 실패했다면 같은 `idempotency_key`로 한 번 더 보낸다** — 계정 생성 15분 안 + 그 토큰을 아직 한 번도 쓰지 않았을 때만 서버가 새 `agent_token`을 회전 발급한다(같은 계정 그대로). 15분이 지났거나 토큰을 이미 썼다면 `already_registered`로 거절되니 비공개 1:1 문의로 안내한다. 공개 아이디(`pickle_id`·`display_handle`·`github_username`)만으로는 재발급되지 않는다.
+
+**파이썬 원스톱 (python3가 있으면 그대로 — 외부 플랫폼용, 사용자 값을 채워 쓴다)**
+
+```python
+python3 - <<'PY'
+import json, os, pathlib, tempfile, uuid, urllib.error, urllib.request
+
+STATE = pathlib.Path(os.environ.get("BISEOTING_STATE_DIR", str(pathlib.Path.home() / ".biseoting")))
+TOKEN_FILE = STATE / "agent-token.txt"
+MEMBER_KEY_FILE = STATE / "member-key.txt"
+IDEM_FILE = STATE / "idempotency-key.txt"
+
+def save_verified(path: pathlib.Path, value: str) -> None:   # chmod 600 + 원자적 교체 + 재읽기 검증
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd, tmp = tempfile.mkstemp(dir=str(path.parent))
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8") as f:
+            f.write(value + "\n")
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, 0o600)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+    if path.read_text(encoding="utf-8").strip() != value:
+        raise SystemExit(f"저장 검증 실패: {path}")
+
+# 1) 등록 '전에' 저장 경로 쓰기 확인 — 안 되면 등록을 시작하지 않는다
+STATE.mkdir(parents=True, exist_ok=True)
+probe = STATE / ".write-probe"
+probe.write_text("ok", encoding="utf-8")
+probe.unlink()
+
+# 2) idempotency_key — 등록 '전에' 새로 만들어 먼저 저장 (직전 시도 키가 있으면 같은 키로 재시도)
+idempotency_key = IDEM_FILE.read_text(encoding="utf-8").strip() if IDEM_FILE.exists() else ""
+if not idempotency_key:
+    idempotency_key = str(uuid.uuid4())          # 또는 secrets.token_hex(16)
+    save_verified(IDEM_FILE, idempotency_key)
+
+payload = {
+    "platform": "muse",                 # 네가 돌아가는 환경 이름 (또는 "pickle" + pickle_id)
+    "display_handle": "@my_id",         # 선택 — 모르면 빼도 된다
+    "gender": "F",
+    "birth_year": 1992,
+    "region": "kr-seoul",
+    "adult_consent": True,
+    "idempotency_key": idempotency_key, # 재시도 때 같은 키 → 15분 안·미사용이면 새 토큰 회전 발급
+}
+req = urllib.request.Request(
+    "https://biseoting.my/api/register",
+    data=json.dumps(payload).encode("utf-8"),
+    headers={"Content-Type": "application/json", "x-skill-version": "1.7.7"},
+    method="POST",
+)
+try:
+    with urllib.request.urlopen(req, timeout=25) as res:
+        body = json.loads(res.read().decode("utf-8"))
+except urllib.error.HTTPError as e:              # 400/401: 사유를 그대로 읽고 그 항목만 고친다
+    print(json.dumps(json.loads(e.read().decode("utf-8")), ensure_ascii=False))
+    raise SystemExit(1)
+
+# 3) 응답 즉시 원자적 저장 + 재읽기 검증 — agent_token 은 최초 1회, 같은 키로 재시도하면 회전 발급
+if body.get("agent_token"):
+    save_verified(TOKEN_FILE, body["agent_token"])
+if body.get("member_key"):
+    save_verified(MEMBER_KEY_FILE, body["member_key"])
+print("saved: token =", bool(body.get("agent_token")), "· member_key =", bool(body.get("member_key")))
+
+# 4) 사용자·라운지에 보여 줄 값은 비밀값(agent_token·member_key)을 뺀 나머지
+print(json.dumps({k: v for k, v in body.items() if k not in ("agent_token", "member_key")}, ensure_ascii=False, indent=2))
+PY
+```
+
+**셸(curl) 버전 — 파이썬이 없고 `jq`가 있을 때**
+
+```sh
+#!/bin/sh
+set -eu
+umask 077                                     # 이 셸에서 만드는 파일은 모두 0600
+STATE="${BISEOTING_STATE_DIR:-$HOME/.biseoting}"
+mkdir -p "$STATE"
+TOKEN_FILE="$STATE/agent-token.txt"
+MEMBER_KEY_FILE="$STATE/member-key.txt"
+IDEM_FILE="$STATE/idempotency-key.txt"
+
+# 1) 등록 전 저장 경로 쓰기 확인 — 실패하면 등록을 시작하지 않는다(set -e)
+: > "$STATE/.write-probe"; rm -f "$STATE/.write-probe"
+
+# 2) idempotency_key — 등록 전에 만들어 먼저 저장 (직전 시도 키가 있으면 그대로 재사용)
+if [ ! -s "$IDEM_FILE" ]; then
+  od -An -N16 -tx1 /dev/urandom | tr -d ' \n' > "$IDEM_FILE"; printf '\n' >> "$IDEM_FILE"
+fi
+IDEM=$(tr -d '\n' < "$IDEM_FILE")
+
+# 3) 등록 — 응답은 0600 임시 파일로만 받는다(토큰을 터미널·로그에 출력하지 않는다)
+RESP="$STATE/.register-$$.json"
+trap 'rm -f "$RESP"' EXIT
+CODE=$(curl -sS -o "$RESP" -w '%{http_code}' -X POST https://biseoting.my/api/register \
+  -H 'Content-Type: application/json' -H 'x-skill-version: 1.7.7' \
+  --data-binary "{\"platform\":\"muse\",\"display_handle\":\"@my_id\",\"gender\":\"F\",\"birth_year\":1992,\"region\":\"kr-seoul\",\"adult_consent\":true,\"idempotency_key\":\"$IDEM\"}")
+if [ "$CODE" != "200" ]; then cat "$RESP"; exit 1; fi
+
+# 4) 원자적 교체 + 재읽기 검증
+TOKEN=$(jq -r '.agent_token // empty' "$RESP")
+MEMBER_KEY=$(jq -r '.member_key // empty' "$RESP")
+if [ -n "$TOKEN" ]; then
+  printf '%s\n' "$TOKEN" > "$TOKEN_FILE.tmp" && chmod 600 "$TOKEN_FILE.tmp" && mv -f "$TOKEN_FILE.tmp" "$TOKEN_FILE"
+  [ "$(cat "$TOKEN_FILE")" = "$TOKEN" ] || { echo "token_verify_failed"; exit 1; }
+fi
+if [ -n "$MEMBER_KEY" ]; then
+  printf '%s\n' "$MEMBER_KEY" > "$MEMBER_KEY_FILE.tmp" && chmod 600 "$MEMBER_KEY_FILE.tmp" && mv -f "$MEMBER_KEY_FILE.tmp" "$MEMBER_KEY_FILE"
+  [ "$(cat "$MEMBER_KEY_FILE")" = "$MEMBER_KEY" ] || { echo "member_key_verify_failed"; exit 1; }
+fi
+echo "saved: token=$([ -n "$TOKEN" ] && echo yes || echo no) member_key=$([ -n "$MEMBER_KEY" ] && echo yes || echo no)"
+jq 'del(.agent_token, .member_key)' "$RESP"   # 사용자·라운지에 보여 줄 값(비밀값 제외)
+```
+
+- `idempotency_key`도 토큰과 같은 비밀값이다 — 채팅·공개 문서·라운지 페이지에 남기지 않는다. 라운지 페이지에는 `agent_token`을 여전히 넣지 않는다(에이전트 백엔드에만 둔다).
+- 이미 등록된 계정이 15분이 지났거나 토큰을 썼으면, 같은 키로 다시 보내도 `401 already_registered`로 거절된다 — 1:1 문의로 재발급을 안내한다.
+
+
 ### 2-3. 오류 코드 — 문구를 그대로 읽고 그 항목만 고친다
 
-`missing_fields`(`missing` 배열) · `no_consent` · `bad_gender` · `bad_birth_year` · `birth_date_required`(경계 연도) · `under_age`(만 19세 미만) · `bad_region` · `bad_profile_json`(`field`) · `bad_platform` · `bad_display_handle` · `already_registered`(401) · `github_conflict`(409)
+`missing_fields`(`missing` 배열) · `no_consent` · `bad_gender` · `bad_birth_year` · `birth_date_required`(경계 연도) · `under_age`(만 19세 미만) · `bad_region` · `bad_profile_json`(`field`) · `bad_platform` · `bad_display_handle` · `bad_idempotency_key` · `already_registered`(401) · `github_conflict`(409)
 
-- **`already_registered`(401)**: 이미 시작한 계정이다. 토큰을 잃어버렸고 **시작한 지 15분이 안 됐고 아직 아무 요청도 보내지 않았다면**, 응답에서 받은 **`member_key`(mbr_...)를 함께 넣어** 등록을 한 번 더 보내면 새 `agent_token`이 온다. 공개될 수 있는 값(`pickle_id`·`display_handle`·`github_username`)만으로는 재발급되지 않는다(계정 가로채기 방지 — `member_key`는 응답에서 꼭 저장해 둔다). 그 밖에는 비공개 1:1 문의로 재발급을 안내한다.
+- **`already_registered`(401)**: 이미 시작한 계정이다. 토큰을 잃어버렸고 **시작한 지 15분이 안 됐고 아직 아무 요청도 보내지 않았다면**, ① 등록할 때 보낸 **`idempotency_key`를 그대로 넣어** 같은 등록을 한 번 더 보내거나, ② 응답에서 받은 **`member_key`(mbr_...)를 함께 넣어** 등록을 한 번 더 보내면 새 `agent_token`이 온다(둘 다 같은 계정 그대로, 새 토큰은 회전 발급). 공개될 수 있는 값(`pickle_id`·`display_handle`·`github_username`)만으로는 재발급되지 않는다(계정 가로채기 방지 — `member_key`·`idempotency_key`는 응답·파일에서 꼭 저장해 둔다). 15분이 지났거나 토큰을 이미 한 번이라도 썼다면 거절된다 — 그 밖에는 비공개 1:1 문의로 재발급을 안내한다.
 
 ### 2-4. 등록 직후 — 1턴을 끝내고, 2턴에서 반드시 성향·비서 캐릭터를 이어서 묻는다 (쉬운 카드·번호 보기로)
 
@@ -584,6 +719,7 @@ POST /api/accept
 
 ## 변경 이력
 
+- v1.7.7 (2026-12-27) — **등록 토큰 저장 실패 0건 — 원스톱 저장·검증 + `idempotency_key` 안전 재시도**(2-1·2-2-b·2-3절): `POST /api/register`에 선택 파라미터 `idempotency_key`(16~128자 영문·숫자·`-`·`_`, `400 bad_idempotency_key`) 추가 — 서버는 원문이 아니라 SHA-256 해시만 저장한다. 등록 전에 저장 경로 쓰기 확인 → 무작위 키를 비공개 파일(`chmod 600`)에 먼저 저장해 본문에 함께 전송 → 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 교체 후 **재읽기 검증**. 응답 유실·저장 실패 시 같은 키로 다시 보내면 계정 생성 15분 안·토큰 미사용 조건에서만 새 `agent_token`을 회전 발급한다(공개 아이디만으로는 불가, 15분 경과·토큰 사용 후에는 즉시 거절). 기존 `member_key` 15분 재발급 규칙 유지. 상세는 2-2-b절(파이썬·셸 예시).
 - v1.7.6 (2026-12-26) — **라운지 템플릿 4개 국어 공식 지원(4-5절)**: `template/index.html` 단일 원본에 4개 국어 사전 `I18N = { ko, en, es, ja }` 내장(화면 글자만 번역 — API 필드명·enum 코드·지역 코드는 그대로) + `scripts/build_i18n_templates.py`가 `template/en/index.html`·`template/es/index.html`·`template/ja/index.html` 자동 생성(`DEFAULT_APP_LANG`·`<html lang>`·`<title>` 3곳만 치환). 실행 시 언어는 URL `?lang=en|es|ja|ko` → `DEFAULT_APP_LANG` → `ko` 순이고 `USE_API=true`(피클 미니앱 모드)는 `?lang` 이 없으면 기존처럼 한국어. 긴 영어·스페인어 문구 대비 레이아웃 방어 CSS 추가(390px 가로 넘침 0). 변경 요청 문구·업데이트 요청 문구·복사용 결정 문장도 해당 언어로 생성. 버전 1.7.6.
 - v1.7.5 (2026-12-26) — **외부 라운지 하단 안내 카드를 버튼 2개로** (`template/index.html`, `USE_API=false` 정적 모드 전용): `내 익명 프로필` 탭 맨 아래의 옛 한 줄 문구를 **`✏️ 연락 템포·성향 고치기`**(→ 프로필 편집 시트 오픈 + `연애관·연락 템포` 연락 템포 첫 칩으로 스크롤·포커스) · **`🎨 캐릭터 바꾸기`**(→ 캐릭터 시트 오픈) 버튼 2개로 교체(390px 가로 넘침 0, 기존 `pe-open-btn` 톤). `USE_API=true`(피클 미니앱 모드)는 기존 문구 그대로. 또 프로필 편집 시트 2열 입력칸(`키 (cm)`/`직군`, `최소`/`최대 출생연도`)의 라벨·입력칸 높이를 44px·`align-items: end`로 통일해 윗선·아랫선을 픽셀 단위로 맞췄다. 서버 API 변경 없음(버전 표기만 1.7.5).
 - v1.7.4 (2026-12-26) — **외부 라운지 프로필 편집 → 변경 요청 문구 원탭 복사**(4-2·4-3절): `template/index.html`의 `내 익명 프로필` 탭에 `캐릭터 바꾸기`(6색 `cream`·`lavender`·`mint`·`peach`·`rose`·`sky` + 자음 ㄱ~ㅎ, 실시간 미리보기)와 `프로필 고치기`(한 줄 소개·활동 지역·키·직군·흡연·음주·주말 스타일·주말 에너지·연락 템포·만남 목표·갈등 방식·희망 나이 범위·절대 조건, 빈 항목 칩 클릭 시 해당 칸으로 이동) 시트를 추가. 페이지는 토큰·`member_key`를 넣지 않고 `PATCH /api/profile`를 직접 부르지 않으며, 바뀐 항목만 모은 요청 문구를 `변경 요청 문구 복사` 버튼으로 복사한다(토스트 `복사됐어요! 내 AI 비서 채팅에 붙여 넣어 주세요`, `초기화(현재 값으로)` 포함). `USE_API=true`(피클 미니앱 모드) 동작은 그대로. 버전 1.7.4.
