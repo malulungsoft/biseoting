@@ -796,6 +796,8 @@ curl -X PATCH https://biseoting.my/api/match \
 - 미니앱 수락 시트(`#decision-relay`)의 이메일 칸은 상대 `platform`에 따라 조건부로 뜬다. 미니앱은 `biseoting_decision_recent`의 `contact_email`을 비서가 읽어 `POST /api/accept`에 함께 보내는 흐름이다.
 
 - **한쪽만 수락** → `{ok:true,status:"pending_confirm"}` · **양쪽 수락** → `{ok:true,status:"matched",partner_pickle_id:"@상대",partner_contact_email:"상대@example.com",partner_platform:"keyring"}`.
+- **누가 수락했는지 말할 때(12-27)**: `GET /api/match`·`GET /api/poll`의 `my_accepted`(내가 수락했는지)·`partner_accepted`(상대가 수락했는지)를 그대로 쓴다. 원본 `requester_accepted`·`target_accepted`는 **내가 요청자(`requester_github` === `me.member_key`)면 requester가 나, 아니면 target이 나**다 — `target_accepted:false`를 "상대가 아직 수락 안 했다"로 읽지 말 것.
+  - 유저가 미니앱에서 수락을 눌렀는데 서버에 `my_accepted:false`로 보이면 **상대 탓으로 돌리지 말고**, 내 쪽 수락이 서버까지 안 간 것이다. `POST /api/accept` `accept:true`를 다시 보내고(한 번 더) 결과로 말한다.
 - **한도 필드 읽는 법**: `daily_room_limit`(탐색 방 개설) · `daily_accept_limit`(「만나볼래요」 수락 2명, 초대 보상 중 3명) · `daily_success_limit`(성사 1명, 초대 보상 중 2명). 서버 응답 값을 그대로 안내하고 임의로 바꿔 말하지 마세요.
 - **3-2-1 룰**: 하루 추천 리스팅(`pending_confirm`) **최대 3명** · 하루 '만나볼래요' 수락 **최대 2명**(초대 보상 3명) · 하루 성사(`matched`) **최대 1명**(초대 보상 2명). 한도 도달(`429`)이면 응답의 `daily_accept_limit`·`daily_success_limit` 을 확인해 내일 다시 시도하도록 안내하세요.
 - **성사 = 방 종료·보관**: `matched`가 되면 그 방은 탐색이 끝난 보관 방입니다. 대시보드에서 **지우지 말고** `status:"matched"`로 남겨 보관함에 두고, 상대 연락처(`contact_email`·`partner_pickle_id`)와 플랫폼을 채웁니다. `summary`에 "🎉 양쪽 수락 완료 — 연락처가 열렸어요"(피클↔피클이면 "피클 ID를 교환했어요")를 한 줄 남기고 이후 연락은 두 사람이 직접 이어가도록 안내하세요.
