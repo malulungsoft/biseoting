@@ -3433,6 +3433,46 @@
     html[data-lang="ja"] .kv dt, html[data-lang="ja"] .kv dd,
     html[data-lang="ja"] .steps li > span:last-child, html[data-lang="ja"] .lounge-cap p, html[data-lang="ja"] .lf-news,
     html[data-lang="ja"] .sub-meta, html[data-lang="ja"] .handle { min-width: 0; }
+
+    /* ══ v1.8.0 — 비서팅 1분 설문 (홈/대기 배너 · 연락처 공개 화면 CTA · 설문 페이지 링크) ══ */
+    .survey-banner {
+      margin: 16px 0 0;
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      background: linear-gradient(170deg, rgba(255, 253, 248, 0.92) 0%, rgba(250, 243, 231, 0.78) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 30px -24px rgba(74, 52, 32, 0.45);
+    }
+    .survey-banner-kicker {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+      color: #9C7526; background: rgba(197, 160, 89, 0.14);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+    .survey-banner-title {
+      margin: 9px 0 0; font-family: Hahmlet, Pretendard, Georgia, serif;
+      font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      color: var(--text); word-break: keep-all;
+    }
+    .survey-banner-sub { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    .survey-open-btn { margin-top: 12px; width: 100%; padding: 12px 14px; font-size: 13.5px; display: block; text-align: center; text-decoration: none; }
+    .survey-banner-compact { border: 0; border-top: 1px solid var(--border-soft); border-radius: 0; background: none; box-shadow: none; margin: 4px 0 0; padding: 13px 2px 2px; }
+    .survey-banner-compact .survey-banner-title { font-size: 14.5px; margin: 0 0 9px; }
+    .survey-cta-inline {
+      margin-top: 8px; padding: 11px 12px; border-radius: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.36);
+      background: rgba(255, 252, 246, 0.72);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .survey-cta-text { min-width: 0; flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; }
+    .survey-cta-text b { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all; }
+    .survey-cta-text span { font-size: 11px; color: var(--muted); }
+    .survey-cta-inline .survey-open-btn { margin-top: 0; width: auto; padding: 9px 12px; font-size: 12.5px; white-space: nowrap; flex: none; display: inline-block; }
+    @media (prefers-color-scheme: dark) {
+      .survey-banner { background: linear-gradient(170deg, rgba(52, 43, 36, 0.62), rgba(38, 31, 26, 0.55)); border-color: rgba(197, 160, 89, 0.28); }
+      .survey-cta-inline { background: rgba(52, 43, 36, 0.55); border-color: rgba(197, 160, 89, 0.26); }
+    }
   </style>
 </head>
 <body>
@@ -3591,6 +3631,11 @@
         <p class="archive-sub">성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.</p>
         <div id="archive-list"></div>
         <div class="archive-empty" id="archive-empty" style="display:none;">아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.</div>
+        <!-- 💌 v1.8.0 — 1분 설문 (양쪽 만남 동의 — 연락처 공개 화면 하단) -->
+        <div class="survey-banner survey-banner-compact" id="survey-banner-matched" style="display:none;">
+          <h2 class="survey-banner-title">비서팅 어땠나요? 1분만 답해 주세요</h2>
+          <a class="btn btn-primary survey-open-btn survey-open-link" href="#" target="_blank" rel="noopener">1분 설문 답하기</a>
+        </div>
       </section>
 
       <!-- 📖 v1.6.2 비서툰 — 기다리는 동안 읽는 비서 로맨스 (정적 링크 · 표지 썸네일만) -->
@@ -3642,6 +3687,14 @@
         <div class="emailbox"><strong>이메일은 지금 받지 않아요.</strong> 마음에 드는 상대에게 <strong>만나볼래요</strong>를 누를 때 한 번 여쭤보고, <strong>양쪽이 다 수락했을 때만</strong> 서로에게 보여요. 그 전에는 누구도 볼 수 없어요.</div>
         <div class="howto-status"><span class="sec-chip" id="status-chip">비서팅 참여 중 · 만 19세 이상만 참여할 수 있어요</span></div>
       </div>
+
+      <!-- 💌 v1.8.0 — 1분 설문 배너 (가입 7일 이상 · 양쪽 만남 동의 전 — 홈/대기 화면 하단) -->
+      <section class="survey-banner" id="survey-banner-wait" aria-label="비서팅 1분 설문" style="display:none;">
+        <span class="survey-banner-kicker">1분 설문 · 6문항</span>
+        <h2 class="survey-banner-title">매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요</h2>
+        <p class="survey-banner-sub">짧은 질문 6개면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.</p>
+        <a class="btn btn-primary survey-open-btn survey-open-link" href="#" target="_blank" rel="noopener">1분 설문 답하기</a>
+      </section>
     </section>
 
     <!-- 2. 비서 사전 대화 진행 현황 (리스트 -> 탭 시 상세 모달) -->
@@ -3858,7 +3911,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.7.7 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.8.0 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3877,6 +3930,8 @@
          고른 언어로 바꾼다. ?lang=en|es|ja 또는 빌드 스크립트가 만든 template/{en,es,ja}/index.html 로 쓴다.
          API 필드명·enum 코드·지역 코드(kr-seoul-gangnam 등)는 번역하지 않는다.
        ─ v1.7.7: 등록 토큰 저장 실패 방지(문서·서버) 버전 — 화면·동작 변경 없음, 버전 표기만 1.7.7.
+       ─ v1.8.0: 1분 설문 — BISEOTING_DATA.survey(eligible·submitted·trigger·ticket)가 있으면 홈/대기·연락처 공개 화면 하단에 설문 배너가 뜨고,
+         버튼은 서명 티켓으로 https://biseoting.my/survey?t=…&lang=… 설문 페이지를 연다(라운지에 토큰 없음).
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* v1.7.6 — 라운지 기본 언어. 빌드 스크립트(scripts/build_i18n_templates.py)가 en / es / ja 로 치환한다. */
@@ -4444,6 +4499,13 @@
         "여행 드라이브": "Travel & drives",
         "운동 액티비티": "Sports & activities",
         "전시 공연·카페 산책": "Exhibitions & shows, Cafe & walks",
+        "비서팅 1분 설문": "Biseoting 1-minute survey",
+        "1분 설문 · 6문항": "1-minute survey · 6 questions",
+        "매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요": "While you wait for a match, how has Biseoting been? Tell us in a minute",
+        "짧은 질문 6개면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.": "Six short questions and you're done. Your feedback helps us make Biseoting better.",
+        "비서팅 어땠나요? 1분만 답해 주세요": "How has Biseoting been? Tell us in a minute",
+        "짧은 질문 6개 · 약 1분이면 끝나요": "6 short questions · about a minute",
+        "1분 설문 답하기": "Take the 1-minute survey",
       },
       es: {
         "비서팅": "Biseoting",
@@ -4901,6 +4963,13 @@
         "여행 드라이브": "Viajes y rutas en coche",
         "운동 액티비티": "Deporte y actividades",
         "전시 공연·카페 산책": "Exposiciones y conciertos, Café y paseos",
+        "비서팅 1분 설문": "Encuesta de 1 minuto de Biseoting",
+        "1분 설문 · 6문항": "Encuesta de 1 minuto · 6 preguntas",
+        "매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요": "Mientras esperas un match, ¿qué tal Biseoting? Respóndenos en un minuto",
+        "짧은 질문 6개면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.": "Seis preguntas cortas y listo. Tu opinión nos ayuda a mejorar Biseoting.",
+        "비서팅 어땠나요? 1분만 답해 주세요": "¿Qué tal Biseoting? Respóndenos en un minuto",
+        "짧은 질문 6개 · 약 1분이면 끝나요": "6 preguntas cortas · alrededor de un minuto",
+        "1분 설문 답하기": "Responder la encuesta de 1 minuto",
       },
       ja: {
         "비서팅": "ビソティング",
@@ -5358,6 +5427,13 @@
         "여행 드라이브": "旅行・ドライブ",
         "운동 액티비티": "運動・アクティビティ",
         "전시 공연·카페 산책": "展示・公演、カフェ・散歩",
+        "비서팅 1분 설문": "ビソティング 1分アンケート",
+        "1분 설문 · 6문항": "1分アンケート・6問",
+        "매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요": "マッチを待つ間に、ビソティングはどうでしたか？1分だけお答えください",
+        "짧은 질문 6개면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.": "短い6問で終わります。いただいたご意見は、より良いビソティングづくりの力になります。",
+        "비서팅 어땠나요? 1분만 답해 주세요": "ビソティングはどうでしたか？1分だけお答えください",
+        "짧은 질문 6개 · 약 1분이면 끝나요": "短い6問・約1分で終わります",
+        "1분 설문 답하기": "1分アンケートに答える",
       }
     };
     /* @i18n-dict-end */
@@ -7200,7 +7276,7 @@
           <div class="status-banner accepted matched-banner">
             <span>💘 성사되어 보관 중인 인연이에요. ${who} 로 이어가 보세요.</span>
             <span class="banner-btns">${btns.join("")}</span>
-          </div>`;
+          </div>` + surveyMatchedCtaHtml();
         return;
       }
       // v1.6.3 — 서버가 이미 끝냈거나(passed) 아직 사전 대화 중인(agent_chatting) 방은
@@ -8736,7 +8812,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.7.7";
+    const APP_SKILL_VERSION = "1.8.0";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 
@@ -8902,7 +8978,8 @@
         member_key: raw.member_key || "",
         updated_at: raw.updated_at || "",
         my_profile: raw.my_profile && typeof raw.my_profile === "object" ? raw.my_profile : null,
-        candidates: Array.isArray(raw.candidates) ? raw.candidates : []
+        candidates: Array.isArray(raw.candidates) ? raw.candidates : [],
+        survey: raw.survey && typeof raw.survey === "object" ? raw.survey : null
       };
     }
 
@@ -8922,6 +8999,7 @@
       renderList({ reset: true });
       renderProfileTab();
       updateStatusLine();
+      applySurvey(data && typeof data === "object" ? data : null); /* v1.8.0 — 1분 설문 배너 */
     }
 
     async function loadDashboard() {
@@ -9122,6 +9200,109 @@
         const card = document.getElementById("my-inq-card");
         if (card) card.style.display = "none";
       }
+    }
+
+    /* ══ v1.8.0 — 비서팅 1분 설문 (정적 라운지 · 서명 티켓 링크) ═══════════════
+       · 서버 판정(GET /api/survey · GET /api/poll 의 survey)을 비서가 라운지 데이터에 넣는다:
+           BISEOTING_DATA.survey = { eligible, submitted, trigger, ticket }
+           (survey_eligible · survey_submitted · survey_trigger · survey_ticket 긴 이름도 허용)
+       · 설문 버튼은 https://biseoting.my/survey?t=<ticket>&lang=<APP_LANG> 설문 페이지를 연다.
+         ticket 은 agent_token 이 아니라 설문 전용 서명 열쇠(30일)다 — 라운지 페이지에 토큰은 없다.
+       · 페이지를 열 때 티켓으로 상태를 한 번 더 확인해, 제출이 끝났으면 배너를 숨긴다. */
+    let SURVEY_STATE = { eligible: false, submitted: false, trigger: null, ticket: "" };
+
+    const SURVEY_API_BASE = "https://biseoting.my";
+    const SURVEY_SUBMITTED_KEY_PREFIX = "biseoting_survey_submitted_";
+
+    function readSurveyFromData(data) {
+      const raw = data && typeof data === "object" ? data.survey : null;
+      if (!raw || typeof raw !== "object") return null;
+      const eligible = raw.eligible === true || raw.survey_eligible === true;
+      const submitted = raw.submitted === true || raw.survey_submitted === true;
+      const triggerRaw = raw.trigger || raw.survey_trigger || null;
+      const trigger = triggerRaw === "mutual_accepted" ? "mutual_accepted" : (triggerRaw === "waiting_7d" ? "waiting_7d" : null);
+      const ticketRaw = raw.ticket || raw.survey_ticket || "";
+      const ticket = typeof ticketRaw === "string" ? ticketRaw.trim() : "";
+      return { eligible: eligible, submitted: submitted, trigger: trigger, ticket: ticket };
+    }
+
+    function surveyLocalSubmittedKey() {
+      let mk = "";
+      try { mk = localStorage.getItem("biseoting_member_key") || ""; } catch (e) {}
+      if (!mk && MY_DATA && typeof MY_DATA.member_key === "string") mk = MY_DATA.member_key;
+      if (!mk && MY_PROFILE && typeof MY_PROFILE === "object" && typeof MY_PROFILE.handle === "string") mk = MY_PROFILE.handle;
+      return SURVEY_SUBMITTED_KEY_PREFIX + (mk || "me");
+    }
+
+    function surveyIsLocallySubmitted() {
+      try { return localStorage.getItem(surveyLocalSubmittedKey()) === "1"; } catch (e) { return false; }
+    }
+
+    function surveyUrl() {
+      if (!SURVEY_STATE.ticket) return "";
+      return SURVEY_API_BASE + "/survey?t=" + encodeURIComponent(SURVEY_STATE.ticket) + "&lang=" + encodeURIComponent(APP_LANG || "ko");
+    }
+
+    function surveyMatchedCtaHtml() {
+      if (!(SURVEY_STATE.eligible && !SURVEY_STATE.submitted && !surveyIsLocallySubmitted() && SURVEY_STATE.trigger === "mutual_accepted" && SURVEY_STATE.ticket)) return "";
+      return '<div class="survey-cta-inline" data-survey-cta="1">' +
+        '<div class="survey-cta-text"><b>비서팅 어땠나요? 1분만 답해 주세요</b><span>짧은 질문 6개 · 약 1분이면 끝나요</span></div>' +
+        '<a class="btn btn-primary survey-open-btn survey-open-link" href="' + escAttr(surveyUrl()) + '" target="_blank" rel="noopener">1분 설문 답하기</a>' +
+        '</div>';
+    }
+
+    function renderSurveyEntry() {
+      const eligible = !!(SURVEY_STATE.eligible && !SURVEY_STATE.submitted && !surveyIsLocallySubmitted() && SURVEY_STATE.ticket);
+      const waitEl = document.getElementById("survey-banner-wait");
+      const matchedEl = document.getElementById("survey-banner-matched");
+      if (waitEl) waitEl.style.display = (eligible && SURVEY_STATE.trigger === "waiting_7d") ? "block" : "none";
+      if (matchedEl) matchedEl.style.display = (eligible && SURVEY_STATE.trigger === "mutual_accepted") ? "block" : "none";
+      const url = surveyUrl();
+      const links = document.querySelectorAll(".survey-open-link");
+      for (let i = 0; i < links.length; i += 1) {
+        links[i].setAttribute("href", url || "#");
+      }
+    }
+
+    function refreshSurveyUi() {
+      renderSurveyEntry();
+      try {
+        renderArchive();
+        renderCarousel();
+        if (activeDetailId) openDetail(activeDetailId);
+      } catch (e) {}
+    }
+
+    function applySurvey(data) {
+      const parsed = readSurveyFromData(data);
+      SURVEY_STATE = parsed || { eligible: false, submitted: false, trigger: null, ticket: "" };
+      if (SURVEY_STATE.submitted) {
+        try { localStorage.setItem(surveyLocalSubmittedKey(), "1"); } catch (e) {}
+      }
+      refreshSurveyUi();
+      if (SURVEY_STATE.ticket) refreshSurveyStatus(SURVEY_STATE.ticket);
+    }
+
+    async function refreshSurveyStatus(ticket) {
+      try {
+        const res = await fetch(SURVEY_API_BASE + "/api/survey?t=" + encodeURIComponent(ticket), { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!data || data.ok !== true) return;
+        if (data.survey_submitted === true) {
+          SURVEY_STATE.submitted = true;
+          SURVEY_STATE.eligible = false;
+          SURVEY_STATE.trigger = null;
+          try { localStorage.setItem(surveyLocalSubmittedKey(), "1"); } catch (e) {}
+        } else if (data.survey_eligible === true) {
+          SURVEY_STATE.eligible = true;
+          SURVEY_STATE.trigger = data.survey_trigger === "mutual_accepted" ? "mutual_accepted" : (data.survey_trigger === "waiting_7d" ? "waiting_7d" : null);
+        } else {
+          SURVEY_STATE.eligible = false;
+          SURVEY_STATE.trigger = null;
+        }
+        refreshSurveyUi();
+      } catch (e) {}
     }
 
     /* ══ 시작 — 잠금(패스코드 PBKDF2-SHA256 + AES-GCM) → 데이터 로드 → 렌더 ══ */

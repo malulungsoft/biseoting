@@ -1,4 +1,4 @@
-"""비서팅 미니앱 백엔드 v1.7.7
+"""비서팅 미니앱 백엔드 v1.8.0
 
 역할
   1) 탈퇴 — 미니앱의 '내 프로필 삭제' 버튼이 중계 서버의 프로필·매칭·대화를 즉시 지우도록 프록시한다.
@@ -8,6 +8,8 @@
      api/load 로 받아 그린다. → 비서가 409KB 템플릿을 고칠 필요가 없다(등록·갱신이 빨라진다).
   4) 버전 — 중계 서버 /api/health 의 최신 스킬 버전을 전달한다.
   5) 초대(v1.6.0) — 내 초대 코드·보상 현황·사후 코드 등록·재발급을 중계 서버로 프록시한다.
+     (토큰은 이 백엔드에만 있고 화면·응답에는 절대 싣지 않는다.)
+  6) 1분 설문(v1.8.0) — 설문 노출 상태 조회·1회 제출을 중계 서버(/api/survey)로 프록시한다.
      (토큰은 이 백엔드에만 있고 화면·응답에는 절대 싣지 않는다.)
 
 보안
@@ -27,8 +29,8 @@ from flask import Flask, jsonify, request
 app = Flask(__name__)
 
 API_BASE = "https://biseoting.my"
-APP_SKILL_VERSION = "1.7.7"
-USER_AGENT = "biseoting-miniapp/1.7.7"
+APP_SKILL_VERSION = "1.8.0"
+USER_AGENT = "biseoting-miniapp/1.8.0"
 
 # 미니앱 카드가 가질 수 있는 상태 (그 외 값은 dashboard 저장에서 걸러 낸다)
 ALLOWED_STATUSES = {"agent_chatting", "pending_confirm", "matched", "passed", ""}
@@ -328,6 +330,28 @@ def my_inquiries():
             continue
         inquiries.append({key: row.get(key) for key in _INQUIRY_PUBLIC_FIELDS})
     return jsonify(ok=True, inquiries=inquiries)
+
+
+# ── v1.8.0 1분 설문 — 중계 서버 /api/survey 프록시 ─────────────────────────
+# 화면(index.html)은 설문 상태(노출 여부·제출 여부)를 읽고, 답변을 보낸다.
+# 토큰은 저장된 것만 쓰고 응답에 싣지 않는다. 화면이 보낸 설문 답변 6개만 넘긴다.
+_SURVEY_ANSWER_FIELDS = ("q1", "q2", "q2_other", "q3", "q4", "q5", "q6")
+
+
+@app.get("/api/survey")
+def survey_status():
+    """내 설문 상태 — {ok, survey_eligible, survey_submitted, survey_trigger, survey_submitted_at}."""
+    return _invite_request("/api/survey")
+
+
+@app.post("/api/survey")
+def survey_submit():
+    """설문 1회 제출 — 답변만 중계 서버 POST /api/survey 로 넘긴다."""
+    body = request.get_json(silent=True) or {}
+    if not isinstance(body, dict):
+        return jsonify(ok=False, error="JSON 객체를 보내 주세요."), 400
+    payload = {k: body.get(k) for k in _SURVEY_ANSWER_FIELDS if k in body}
+    return _invite_request("/api/survey", "POST", payload)
 
 
 @app.post("/api/credential")

@@ -4,12 +4,20 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.7.7**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.8.0**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장 · **4개 국어(ko·en·es·ja)**: [`template/en/index.html`](./template/en/index.html) · [`template/es/index.html`](./template/es/index.html) · [`template/ja/index.html`](./template/ja/index.html) (빌드: `python3 scripts/build_i18n_templates.py`)
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.8.0 변경 (2026-12-27)
+
+- **비서팅 1분 설문 (6문항 — 선택 5 + 주관식 1)** — 서버 판정으로 ㉮ **가입 7일 이상**이고 양쪽 만남 동의 전이면 홈/대기 화면 하단에 `매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요`, ㉯ **양쪽 만남 동의(`both_accepted`)**가 됐으면 가입 기간과 무관하게 연락처 공개 화면 하단에 `비서팅 어땠나요? 1분만 답해 주세요` 배너가 보입니다. 한 번이라도 제출하면 **영구 미노출**이고, 제출 직후 `소중한 의견 감사합니다!` 완료 화면이 보입니다. (신규 7일 미만·만남 동의 전은 미노출)
+- **피클 미니앱 (`mini-app/index.html` · `app.py`)** — 홈/대기 화면·연락처 공개 화면 배너 + **설문 모달**(웜 오프화이트·샴페인 골드, 라디오/체크박스/입력창, 필수 검증) + 완료 상태. 제출은 백엔드 프록시 `POST api/survey`(토큰은 백엔드에만 있음), 상태는 `GET api/survey`.
+- **외부 라운지 템플릿 (`template/index.html` + `template/{en,es,ja}/index.html`)** — 라운지 데이터에 `survey: { eligible, submitted, trigger, ticket }`을 넣으면 같은 자리에 설문 배너가 뜨고(4개 국어), 버튼은 서명 티켓으로 여는 **설문 페이지 `https://biseoting.my/survey?t=<ticket>&lang=<언어>`**로 보냅니다. 페이지를 열 때 티켓으로 상태를 한 번 더 확인해 제출이 끝났으면 배너를 숨깁니다. **티켓은 `agent_token` 이 아니라 설문 전용 서명 열쇠(30일 · 프로필 id + 만료만 HMAC)**라 라운지에 토큰을 넣지 않습니다. 비서는 `GET /api/survey`(또는 `GET /api/poll`의 `survey`)에서 `survey_eligible`·`survey_submitted`·`survey_trigger`·`survey_ticket`을 받아 `survey: {eligible, submitted, trigger, ticket}`에 그대로 옮겨 적습니다.
+- **서버 API** — `GET /api/survey`(내 설문 상태) · `POST /api/survey`(1인 1회 제출 · 중복은 `already_submitted:true` · 검증 실패 `400 invalid_answer`+`field` · 대상 아님 `403 not_eligible`) · `GET /api/poll`에 `survey` 추가 · 운영 통계 `GET /api/admin/stats`에 `survey`(응답 수·대상자·응답률·**전환 수(Q1 4·5)**·문항별 분포·한 줄 소감) 추가 · 설문 페이지 `/survey`(4개 국어 · noindex).
+- 버전 1.8.0: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION`·설문 UI)·`template/index.html` + `template/{en,es,ja}/index.html`(설문 배너·i18n·버전 표기)·`scripts/build_i18n_templates.py`·`README.md`.
 
 ## v1.7.7 변경 (2026-12-27)
 

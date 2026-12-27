@@ -3030,6 +3030,85 @@
       .report-overview { background: linear-gradient(170deg, rgba(52, 43, 36, 0.62), rgba(38, 31, 26, 0.55)); border-color: rgba(197, 160, 89, 0.24); }
     }
 
+
+    /* ══ v1.8.0 — 비서팅 1분 설문 (홈/대기 배너 · 연락처 공개 화면 CTA · 설문 모달) ══ */
+    .survey-banner {
+      margin: 16px 0 0;
+      padding: 18px 18px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(197, 160, 89, 0.42);
+      background: linear-gradient(170deg, rgba(255, 253, 248, 0.92) 0%, rgba(250, 243, 231, 0.78) 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 14px 30px -24px rgba(74, 52, 32, 0.45);
+    }
+    .survey-banner-kicker {
+      display: inline-flex; align-items: center;
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 800; letter-spacing: 0.02em;
+      color: #9C7526; background: rgba(197, 160, 89, 0.14);
+      border: 1px solid rgba(197, 160, 89, 0.4);
+    }
+    .survey-banner-title {
+      margin: 9px 0 0; font-family: Hahmlet, Pretendard, Georgia, serif;
+      font-size: 17px; font-weight: 700; line-height: 1.4; letter-spacing: -0.01em;
+      color: var(--text); word-break: keep-all;
+    }
+    .survey-banner-sub { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    .survey-open-btn { margin-top: 12px; width: 100%; padding: 12px 14px; font-size: 13.5px; }
+    .survey-banner-compact { border: 0; border-top: 1px solid var(--border-soft); border-radius: 0; background: none; box-shadow: none; margin: 4px 0 0; padding: 13px 2px 2px; }
+    .survey-banner-compact .survey-banner-title { font-size: 14.5px; margin: 0 0 9px; }
+    .survey-cta-inline {
+      margin-top: 8px; padding: 11px 12px; border-radius: 14px;
+      border: 1px solid rgba(197, 160, 89, 0.36);
+      background: rgba(255, 252, 246, 0.72);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .survey-cta-text { min-width: 0; flex: 1 1 150px; display: flex; flex-direction: column; gap: 2px; }
+    .survey-cta-text b { font-size: 12.5px; font-weight: 800; color: var(--text); line-height: 1.4; word-break: keep-all; }
+    .survey-cta-text span { font-size: 11px; color: var(--muted); }
+    .survey-cta-inline .survey-open-btn { margin-top: 0; width: auto; padding: 9px 12px; font-size: 12.5px; white-space: nowrap; flex: none; }
+    .survey-sheet { max-height: 88vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .survey-intro { margin: 4px 0 14px; font-size: 12.5px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    .sq { margin: 0 0 18px; padding: 0 0 16px; border-bottom: 1px solid var(--border-soft); }
+    .sq:last-of-type { border-bottom: 0; padding-bottom: 2px; }
+    .sq-head { display: flex; align-items: baseline; gap: 7px; margin-bottom: 9px; }
+    .sq-num {
+      flex: none; width: 21px; height: 21px; border-radius: 8px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 11.5px; font-weight: 800; color: var(--accent-text);
+      background: var(--accent-soft); border: 1px solid rgba(140, 45, 61, 0.24);
+    }
+    .sq-title { font-size: 14px; font-weight: 800; line-height: 1.45; letter-spacing: -0.01em; color: var(--text); word-break: keep-all; }
+    .sq-tag { display: inline-block; margin-left: 4px; font-size: 10.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+    .sq-opts { display: flex; flex-direction: column; gap: 7px; }
+    .sq-opt {
+      display: flex; align-items: flex-start; gap: 9px;
+      padding: 10px 12px; border-radius: 13px;
+      border: 1px solid var(--border);
+      background: rgba(255, 253, 249, 0.66);
+      font-size: 13px; line-height: 1.5; color: var(--text);
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+      word-break: keep-all;
+    }
+    .sq-opt input { flex: none; width: 17px; height: 17px; margin: 2px 0 0; accent-color: #8C2D3D; }
+    .sq-opt.checked { border-color: rgba(140, 45, 61, 0.55); background: rgba(140, 45, 61, 0.07); box-shadow: 0 0 0 3px rgba(140, 45, 61, 0.08); }
+    .sq-opt-text { flex: 1; min-width: 0; }
+    .sq-other { margin-top: 7px; }
+    .sq-other input { width: 100%; font-size: 13px; }
+    .sq-text { width: 100%; min-height: 72px; resize: vertical; font-size: 13px; line-height: 1.55; }
+    .sq-missing { border-radius: 13px; box-shadow: 0 0 0 3px rgba(180, 35, 58, 0.16); }
+    .survey-err { min-height: 18px; margin: 8px 0 6px; font-size: 12.5px; font-weight: 700; color: #B4233A; line-height: 1.5; }
+    .survey-submit { width: 100%; padding: 13px 14px; font-size: 14.5px; }
+    .survey-submit:disabled { opacity: 0.6; }
+    .survey-done { text-align: center; padding: 14px 4px 6px; }
+    .survey-done-mark { font-size: 34px; line-height: 1; margin-bottom: 8px; }
+    .survey-done-title { margin: 0 0 6px; font-family: Hahmlet, Pretendard, Georgia, serif; font-size: 19px; font-weight: 700; color: var(--text); }
+    .survey-done-body { margin: 0 auto 16px; max-width: 300px; font-size: 13px; line-height: 1.6; color: var(--muted); word-break: keep-all; }
+    @media (prefers-color-scheme: dark) {
+      .survey-banner { background: linear-gradient(170deg, rgba(52, 43, 36, 0.62), rgba(38, 31, 26, 0.55)); border-color: rgba(197, 160, 89, 0.28); }
+      .survey-cta-inline { background: rgba(52, 43, 36, 0.55); border-color: rgba(197, 160, 89, 0.26); }
+      .sq-opt { background: rgba(52, 43, 36, 0.5); }
+      .sq-opt.checked { background: rgba(210, 120, 134, 0.14); border-color: rgba(210, 120, 134, 0.5); }
+    }
   </style>
 </head>
 <body>
@@ -3163,6 +3242,11 @@
         <p class="archive-sub">성사된 방은 탐색에서 빠지지 않고 이곳에 보관돼요. 상대 이메일·피클 ID·성사 시점·케미 점수·사전 대화 요약을 언제든 다시 볼 수 있습니다.</p>
         <div id="archive-list"></div>
         <div class="archive-empty" id="archive-empty" style="display:none;">아직 성사된 인연이 없어요. 좋은 인연이 성사되면 이곳에 보관돼요.</div>
+        <!-- 💌 v1.8.0 — 1분 설문 (양쪽 만남 동의 — 연락처 공개 화면 하단) -->
+        <div class="survey-banner survey-banner-compact" id="survey-banner-matched" style="display:none;">
+          <h2 class="survey-banner-title">비서팅 어땠나요? 1분만 답해 주세요</h2>
+          <button type="button" class="btn btn-primary survey-open-btn" onclick="openSurveyModal()">1분 설문 답하기</button>
+        </div>
       </section>
 
       <!-- 📖 v1.6.2 비서툰 — 기다리는 동안 읽는 비서 로맨스 (정적 링크 · 표지 썸네일만) -->
@@ -3201,6 +3285,14 @@
             </span>
           </a>
         </div>
+      </section>
+
+      <!-- 💌 v1.8.0 — 1분 설문 배너 (가입 7일 이상 · 양쪽 만남 동의 전 — 홈/대기 화면 하단) -->
+      <section class="survey-banner" id="survey-banner-wait" aria-label="비서팅 1분 설문" style="display:none;">
+        <span class="survey-banner-kicker">1분 설문 · 6문항</span>
+        <h2 class="survey-banner-title">매칭 기다리는 동안, 비서팅 어땠나요? 1분만 답해 주세요</h2>
+        <p class="survey-banner-sub">짧은 질문 6개면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.</p>
+        <button type="button" class="btn btn-primary survey-open-btn" onclick="openSurveyModal()">1분 설문 답하기</button>
       </section>
     </section>
 
@@ -3706,6 +3798,32 @@
       <p class="lf-priv"><span aria-hidden="true">🔒</span><span>내 피클이 직접 만난 방만 보여드려요 · 다른 손님의 닉네임·점수, 대화 원문은 비공개</span></p>
     </div>
   </div>
+  <!-- 💌 v1.8.0 — 비서팅 1분 설문 모달 (홈/대기 배너 · 연락처 공개 화면 CTA가 연다) -->
+  <div class="modal-backdrop survey-backdrop" id="survey-modal" onclick="if(event.target===this) closeSurveyModal()">
+    <div class="modal-sheet survey-sheet" role="dialog" aria-modal="true" aria-labelledby="survey-title">
+      <div class="modal-top">
+        <div class="handle" id="survey-title">💌 비서팅 1분 설문</div>
+        <button type="button" class="modal-close" onclick="closeSurveyModal()" aria-label="닫기">✕</button>
+      </div>
+      <div id="survey-form-view">
+        <p class="survey-intro">약 1분이면 끝나요. 남겨 주신 의견은 더 나은 비서팅을 만드는 데 큰 힘이 돼요.</p>
+        <form id="survey-form" onsubmit="submitSurvey(event)" novalidate>
+          <div id="survey-form-body"></div>
+          <div class="survey-err" id="survey-err" role="alert"></div>
+          <button type="submit" class="btn btn-primary survey-submit" id="survey-submit-btn">설문 제출하기</button>
+        </form>
+      </div>
+      <div id="survey-done-view" style="display:none;">
+        <div class="survey-done">
+          <div class="survey-done-mark" aria-hidden="true">💌</div>
+          <h3 class="survey-done-title">소중한 의견 감사합니다!</h3>
+          <p class="survey-done-body">남겨 주신 한마디가 더 나은 비서팅을 만드는 데 큰 힘이 돼요.</p>
+          <button type="button" class="btn btn-primary" onclick="closeSurveyModal()">닫기</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">저장되었어요</div>
 
   <script>
@@ -4827,7 +4945,7 @@
           <div class="status-banner accepted matched-banner">
             <span>💘 성사되어 보관 중인 인연이에요. ${who} 로 이어가 보세요.</span>
             <span class="banner-btns">${btns.join("")}</span>
-          </div>`;
+          </div>` + surveyMatchedCtaHtml();
         return;
       }
       // v1.6.3 — 서버가 이미 끝냈거나(passed) 아직 사전 대화 중인(agent_chatting) 방은
@@ -6289,7 +6407,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.7.7";
+    const APP_SKILL_VERSION = "1.8.0";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);
@@ -6639,6 +6757,288 @@
       }
     }
 
+    /* ══ v1.8.0 — 비서팅 1분 설문 ══════════════════════════════════════
+       · 노출 여부는 서버 판정(GET /api/survey → 백엔드 api/survey 프록시)을 따른다.
+         - waiting_7d(가입 7일 이상 · 양쪽 만남 동의 전): 홈/대기 화면 하단 배너
+         - mutual_accepted(양쪽 만남 동의): 연락처 공개 화면(보관함 · 상대 상세) 하단 CTA
+         - 이미 제출(submitted): 영구 미노출
+       · 제출은 백엔드 프록시(POST api/survey)로 보낸다(토큰은 백엔드에만 있다). */
+    let SURVEY_STATE = { eligible: false, submitted: false, trigger: null, loaded: false };
+
+    const SURVEY_QUESTIONS = [
+      {
+        key: "q1", kind: "single", required: true,
+        title: "지금까지 비서팅에서 어디까지 진행되셨나요?",
+        options: [
+          "아직 양쪽 만남 동의가 된 상대는 없어요",
+          "연락처는 받았고, 먼저 연락해 볼 예정이에요 / 고민 중이에요",
+          "연락처는 받았지만 연락하진 않았어요",
+          "실제로 대화를 나눠 봤어요",
+          "실제로 만나기까지 했어요!"
+        ]
+      },
+      {
+        key: "q2", kind: "single", required: true, otherChoice: 5,
+        title: "비서팅은 어디서 처음 알게 되셨나요?",
+        options: [
+          "스레드 (@biseoting)",
+          "지인 추천·초대",
+          "커뮤니티 / 소개 사이트 (디스콰이엇, 긱뉴스, 검은망고 등)",
+          "검색 / AI 추천",
+          "기타"
+        ]
+      },
+      {
+        key: "q3", kind: "multi", required: true, noneChoice: 5,
+        title: "비서팅을 쓰면서 좋았던 점은 무엇인가요?",
+        options: [
+          "사진·실명 없이 부담 없이 시작할 수 있었어요",
+          "민감한 조건을 비서가 먼저 물어봐 줬어요",
+          "내가 먼저 어색하게 말 안 걸어도 됐어요",
+          "케미 분석이랑 비서 대화 보는 게 재밌었어요",
+          "딱히 없어요"
+        ]
+      },
+      {
+        key: "q4", kind: "multi", required: true, noneChoice: 6,
+        title: "아쉬웠거나 불편했던 점은 무엇인가요?",
+        options: [
+          "시작·연결 과정이 헷갈렸어요",
+          "원하는 지역·조건의 상대가 적었어요",
+          "매칭·답장이 생각보다 느렸어요",
+          "연락처를 받은 뒤 어떻게 연락하면 좋을지 막막해요",
+          "화면이나 버튼 사용이 불편했어요",
+          "딱히 없어요"
+        ]
+      },
+      {
+        key: "q5", kind: "single", required: true,
+        title: "앞으로 이런 기능이 유료로 나온다면 써 보실 의향이 있나요?",
+        options: [
+          "만남 동의 시 연락처 열람 (건당 9,900원 수준)",
+          "더 많은 탐색·매칭 횟수 (월 1만 원대~)",
+          "둘 다 써 볼 의향 있어요",
+          "금액·조건에 따라 고민해 볼 것 같아요",
+          "유료면 안 쓸 것 같아요"
+        ]
+      },
+      {
+        key: "q6", kind: "text", required: false,
+        title: "비서팅에 바라는 점이나 한 줄 소감을 남겨 주세요!",
+        options: []
+      }
+    ];
+
+    function surveyFormHtml() {
+      return SURVEY_QUESTIONS.map(function (q, qi) {
+        var tag = q.kind === "text"
+          ? "선택"
+          : (q.required ? "필수" : "선택") + " · " + (q.kind === "multi" ? "여러 개 선택 가능" : "하나만");
+        var head = '<div class="sq-head"><span class="sq-num">' + (qi + 1) + '</span>' +
+          '<span class="sq-title">' + esc(q.title) + '<span class="sq-tag">' + esc(tag) + '</span></span></div>';
+        if (q.kind === "text") {
+          return '<div class="sq" data-q="' + q.key + '">' + head +
+            '<textarea class="sq-text" id="survey-q6" name="q6" maxlength="300" rows="3" placeholder="자유롭게 한 줄 남겨 주세요 (선택)"></textarea></div>';
+        }
+        var type = q.kind === "multi" ? "checkbox" : "radio";
+        var opts = q.options.map(function (label, oi) {
+          var val = oi + 1;
+          return '<label class="sq-opt" data-q="' + q.key + '" data-v="' + val + '">' +
+            '<input type="' + type + '" name="' + q.key + '" value="' + val + '" onchange="onSurveyChoiceChange(this)">' +
+            '<span class="sq-opt-text">' + esc(label) + '</span></label>';
+        }).join("");
+        var other = q.otherChoice
+          ? '<div class="sq-other" id="survey-q2-other-wrap" style="display:none;">' +
+              '<input type="text" id="survey-q2-other" maxlength="60" placeholder="어디서 알게 되셨는지 알려 주세요 (선택)" autocomplete="off" />' +
+            '</div>'
+          : "";
+        return '<div class="sq" data-q="' + q.key + '">' + head + '<div class="sq-opts">' + opts + '</div>' + other + '</div>';
+      }).join("");
+    }
+
+    function onSurveyChoiceChange(input) {
+      var q = SURVEY_QUESTIONS.filter(function (x) { return x.key === input.name; })[0];
+      if (!q || !input.form) return;
+      var boxes = Array.prototype.slice.call(input.form.querySelectorAll('input[name="' + input.name + '"]'));
+      if (q.kind === "multi" && q.noneChoice) {
+        /* '딱히 없어요'는 다른 항목과 함께 고를 수 없다. */
+        if (input.checked && Number(input.value) === q.noneChoice) {
+          boxes.forEach(function (b) { if (b !== input) b.checked = false; });
+        } else if (input.checked && Number(input.value) !== q.noneChoice) {
+          var noneBox = boxes.filter(function (b) { return Number(b.value) === q.noneChoice; })[0];
+          if (noneBox) noneBox.checked = false;
+        }
+      }
+      boxes.forEach(function (b) {
+        var wrap = b.closest(".sq-opt");
+        if (wrap) wrap.classList.toggle("checked", !!b.checked);
+      });
+      if (q.otherChoice) {
+        var wrap2 = document.getElementById("survey-q2-other-wrap");
+        if (wrap2) wrap2.style.display = (Number(input.value) === q.otherChoice && input.checked) ? "block" : "none";
+      }
+      var err = document.getElementById("survey-err");
+      if (err) err.textContent = "";
+      var sq = input.closest(".sq");
+      if (sq) sq.classList.remove("sq-missing");
+    }
+
+    function surveyMatchedCtaHtml() {
+      if (!(SURVEY_STATE.eligible && !SURVEY_STATE.submitted && SURVEY_STATE.trigger === "mutual_accepted")) return "";
+      return '<div class="survey-cta-inline" data-survey-cta="1">' +
+        '<div class="survey-cta-text"><b>비서팅 어땠나요? 1분만 답해 주세요</b><span>짧은 질문 6개 · 약 1분이면 끝나요</span></div>' +
+        '<button type="button" class="btn btn-primary survey-open-btn" onclick="openSurveyModal()">1분 설문 답하기</button>' +
+        '</div>';
+    }
+
+    function renderSurveyEntry() {
+      var eligible = !!(SURVEY_STATE.eligible && !SURVEY_STATE.submitted);
+      var waitEl = document.getElementById("survey-banner-wait");
+      var matchedEl = document.getElementById("survey-banner-matched");
+      if (waitEl) waitEl.style.display = (eligible && SURVEY_STATE.trigger === "waiting_7d") ? "block" : "none";
+      if (matchedEl) matchedEl.style.display = (eligible && SURVEY_STATE.trigger === "mutual_accepted") ? "block" : "none";
+    }
+
+    function refreshSurveyUi() {
+      renderSurveyEntry();
+      try {
+        renderArchive();
+        renderCarousel();
+        if (activeDetailId) openDetail(activeDetailId);
+      } catch (e) {}
+    }
+
+    async function loadSurvey() {
+      try {
+        var res = await fetch("api/survey", { cache: "no-store" });
+        if (!res.ok) throw new Error("no backend");
+        var data = await res.json();
+        if (!data || data.ok !== true) throw new Error("unavailable");
+        SURVEY_STATE = {
+          eligible: data.survey_eligible === true,
+          submitted: data.survey_submitted === true,
+          trigger: data.survey_trigger === "mutual_accepted" ? "mutual_accepted" : (data.survey_trigger === "waiting_7d" ? "waiting_7d" : null),
+          loaded: true
+        };
+      } catch (e) {
+        SURVEY_STATE = { eligible: false, submitted: false, trigger: null, loaded: false };
+      }
+      refreshSurveyUi();
+    }
+
+    function resetSurveyForm() {
+      var form = document.getElementById("survey-form");
+      if (form) form.reset();
+      document.querySelectorAll("#survey-form .sq-opt.checked").forEach(function (el) { el.classList.remove("checked"); });
+      document.querySelectorAll("#survey-form .sq-missing").forEach(function (el) { el.classList.remove("sq-missing"); });
+      var otherWrap = document.getElementById("survey-q2-other-wrap");
+      if (otherWrap) otherWrap.style.display = "none";
+      var err = document.getElementById("survey-err");
+      if (err) err.textContent = "";
+    }
+
+    function openSurveyModal() {
+      var modal = document.getElementById("survey-modal");
+      if (!modal) return;
+      var formView = document.getElementById("survey-form-view");
+      var doneView = document.getElementById("survey-done-view");
+      if (SURVEY_STATE.submitted) {
+        if (formView) formView.style.display = "none";
+        if (doneView) doneView.style.display = "block";
+      } else {
+        if (formView) formView.style.display = "block";
+        if (doneView) doneView.style.display = "none";
+        var body = document.getElementById("survey-form-body");
+        if (body && !body.dataset.ready) { body.innerHTML = surveyFormHtml(); body.dataset.ready = "1"; }
+        resetSurveyForm();
+      }
+      modal.classList.add("open");
+    }
+
+    function closeSurveyModal() {
+      var modal = document.getElementById("survey-modal");
+      if (modal) modal.classList.remove("open");
+    }
+
+    function collectSurveyAnswers() {
+      var form = document.getElementById("survey-form");
+      if (!form) return null;
+      var single = function (name) {
+        var el = form.querySelector('input[name="' + name + '"]:checked');
+        return el ? parseInt(el.value, 10) : null;
+      };
+      var multi = function (name) {
+        return Array.prototype.slice.call(form.querySelectorAll('input[name="' + name + '"]:checked'))
+          .map(function (el) { return parseInt(el.value, 10); })
+          .sort(function (a, b) { return a - b; });
+      };
+      var q2 = single("q2");
+      var otherEl = document.getElementById("survey-q2-other");
+      var q6El = document.getElementById("survey-q6");
+      return {
+        q1: single("q1"),
+        q2: q2,
+        q2_other: (q2 === 5 && otherEl) ? String(otherEl.value || "").trim() : "",
+        q3: multi("q3"),
+        q4: multi("q4"),
+        q5: single("q5"),
+        q6: q6El ? String(q6El.value || "").trim() : ""
+      };
+    }
+
+    function markSurveyMissing() {
+      var answers = collectSurveyAnswers() || {};
+      var missing = [];
+      if (answers.q1 == null) missing.push("q1");
+      if (answers.q2 == null) missing.push("q2");
+      if (!answers.q3 || !answers.q3.length) missing.push("q3");
+      if (!answers.q4 || !answers.q4.length) missing.push("q4");
+      if (answers.q5 == null) missing.push("q5");
+      document.querySelectorAll("#survey-form .sq-missing").forEach(function (el) { el.classList.remove("sq-missing"); });
+      missing.forEach(function (key) {
+        var el = document.querySelector('#survey-form .sq[data-q="' + key + '"]');
+        if (el) el.classList.add("sq-missing");
+      });
+      var first = missing.length ? document.querySelector('#survey-form .sq[data-q="' + missing[0] + '"]') : null;
+      if (first && first.scrollIntoView) first.scrollIntoView({ block: "center", behavior: "smooth" });
+      return missing.length === 0;
+    }
+
+    async function submitSurvey(ev) {
+      if (ev && ev.preventDefault) ev.preventDefault();
+      var errEl = document.getElementById("survey-err");
+      if (errEl) errEl.textContent = "";
+      if (!markSurveyMissing()) {
+        if (errEl) errEl.textContent = "필수 문항에 모두 답해 주세요.";
+        return;
+      }
+      var btn = document.getElementById("survey-submit-btn");
+      var answers = collectSurveyAnswers();
+      if (btn) { btn.disabled = true; btn.textContent = "보내는 중..."; }
+      try {
+        var res = await fetch("api/survey", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify(answers)
+        });
+        var data = await res.json().catch(function () { return {}; });
+        if (res.ok && data && data.ok === true) {
+          SURVEY_STATE = { eligible: false, submitted: true, trigger: null, loaded: true };
+          refreshSurveyUi();
+          var formView = document.getElementById("survey-form-view");
+          var doneView = document.getElementById("survey-done-view");
+          if (formView) formView.style.display = "none";
+          if (doneView) doneView.style.display = "block";
+          return;
+        }
+        if (errEl) errEl.textContent = (data && data.error) ? String(data.error) : "지금은 제출할 수 없어요. 잠시 후 다시 시도해 주세요.";
+      } catch (e) {
+        if (errEl) errEl.textContent = "지금은 제출할 수 없어요. 잠시 후 다시 시도해 주세요.";
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = "설문 제출하기"; }
+      }
+    }
+
     loadMyChar();
     recoverRecentDecision();
     renderCarousel();
@@ -6649,6 +7049,7 @@
     loadDashboard();
     loadInvite();
     loadMyInquiries();
+    loadSurvey();
   </script>
 </body>
 </html>

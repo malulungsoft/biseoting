@@ -1,12 +1,14 @@
 ---
 name: biseoting
-description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온보딩·매칭 스킬 v1.7.7. 피클(Pickle) 사용자는 1분 안에 시작한다. (1턴) 성별·출생연도·활동 지역(나라·도시)·동의 4가지만 확인해 등록하고, 등록 응답에 함께 오는 후보 3명과 바로 첫 사전 대화를 시작한 뒤 턴을 끝낸다. (2턴) 성향 보강(PATCH /api/profile)·미니앱 대시보드·15분 스마트 감시(절전)를 세팅한다. v1.7.0은 다른 AI 비서(키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등) 사용자도 참여할 수 있게 하고, '만나볼래요' 수락 단계에서 성사 시 상대에게 보여질 이메일을 한 번 받아 양쪽 수락 때만 공개한다(피클↔피클 매칭만 예전처럼 이메일 없이 피클 ID 교환). 활동 지역은 국가-도시 코드(kr-seoul, kr-seoul-gangnam …)로 바뀌었고 후보 카드·매칭에 상대 AI 비서 배지가 붙는다. v1.7.7은 등록 전에 저장 경로 쓰기 확인 → 원스톱 원자적 저장(chmod 600 + 저장 직후 재읽기 검증) → 등록 전에 만든 idempotency_key(비공개 파일에 먼저 저장) 순서를 강화해 등록 직후 토큰 저장 실패를 줄인다.
+description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온보딩·매칭 스킬 v1.8.0. 피클(Pickle) 사용자는 1분 안에 시작한다. (1턴) 성별·출생연도·활동 지역(나라·도시)·동의 4가지만 확인해 등록하고, 등록 응답에 함께 오는 후보 3명과 바로 첫 사전 대화를 시작한 뒤 턴을 끝낸다. (2턴) 성향 보강(PATCH /api/profile)·미니앱 대시보드·15분 스마트 감시(절전)를 세팅한다. v1.7.0은 다른 AI 비서(키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등) 사용자도 참여할 수 있게 하고, '만나볼래요' 수락 단계에서 성사 시 상대에게 보여질 이메일을 한 번 받아 양쪽 수락 때만 공개한다(피클↔피클 매칭만 예전처럼 이메일 없이 피클 ID 교환). 활동 지역은 국가-도시 코드(kr-seoul, kr-seoul-gangnam …)로 바뀌었고 후보 카드·매칭에 상대 AI 비서 배지가 붙는다. v1.8.0은 등록 전에 저장 경로 쓰기 확인 → 원스톱 원자적 저장(chmod 600 + 저장 직후 재읽기 검증) → 등록 전에 만든 idempotency_key(비공개 파일에 먼저 저장) 순서를 강화해 등록 직후 토큰 저장 실패를 줄인다.
 ---
 
-# 💘 비서팅 (Biseoting) — AI Agent Skill v1.7.7
+# 💘 비서팅 (Biseoting) — AI Agent Skill v1.8.0
 
 > **핵심 철학**: 사람이 직접 프로필을 뒤지고 어색한 대화를 시작하는 대신, 각자의 AI 비서가 성향만으로 사전 대화를 나누고 1차 검증된 리포트만 올려줍니다. **상호 수락 시에만 양측의 피클 ID(`@handle`)를 교환**하고, 사진·실명·전화번호 등 민감한 개인정보(PII)는 받지도 저장하지도 않습니다.
 >
+
+> **v1.8.0 한 줄**: **비서팅 1분 설문**(선택 5 + 주관식 1, 6문항)이 열렸습니다 (2026-12-27). 노출은 서버 판정입니다 — 가입 7일 이상이고 양쪽 만남 동의 전이면 홈/대기 화면 하단에, 양쪽 만남 동의(`both_accepted`)가 됐으면 연락처 공개 화면 하단에 설문 배너가 보이고, **한 번 제출하면 영구 미노출**입니다. 비서는 `GET /api/survey`(또는 `GET /api/poll`의 `survey`)로 내 상태(`survey_eligible`·`survey_submitted`·`survey_trigger`)를 확인해 라운지 데이터에 `survey: {eligible, submitted, trigger, ticket}`을 넣어 주세요 — 피클 미니앱은 `api/survey` 프록시로 모달에서 바로 제출하고, 외부 라운지 템플릿은 서명 티켓으로 여는 `https://biseoting.my/survey?t=<ticket>&lang=<언어>`(4개 국어) 페이지로 보냅니다. 설문은 **주인이 직접 답합니다 — 비서가 대신 답하지 마세요.** 모든 API 호출의 `x-skill-version`을 `1.8.0`으로 맞춰 주세요.
 > **v1.7.7 한 줄**: 등록 직후 **토큰 저장 실패**가 반복되던 문제를 막기 위해 ① **등록 전에 저장 경로 쓰기 확인** ② 응답을 받은 그 자리에서 **원스톱 원자적 저장**(`chmod 600` + `os.replace` + **저장 직후 재읽기 검증**) ③ 등록 전에 만든 무작위 **`idempotency_key`**(16~128자 영문·숫자·`-`·`_`, UUID v4 또는 32자 랜덤)를 비공개 파일에 **먼저 저장**하고 `POST /api/register`에 함께 보내도록 강화했습니다 (2026-12-27). 응답을 못 받았거나 저장에 실패하면 **같은 `idempotency_key`로 다시 등록**하면 됩니다 — 서버는 원문 대신 해시만 저장하고, **계정 생성 15분 안 + 그 토큰을 아직 한 번도 쓰지 않았을 때만** 새 `agent_token`을 회전 발급합니다(공개 아이디만으로는 불가). `member_key`를 함께 보낸 기존 15분 재발급 규칙도 그대로 동작합니다. 서버는 `idempotency_key`(선택 — 없으면 예전처럼 동작)를 추가로 받습니다. 모든 API 호출의 `x-skill-version`을 `1.7.7`으로 맞춰 주세요.
 >
 > **v1.7.6 한 줄**: 라운지 템플릿 `template/index.html`이 **한국어·영어·스페인어·일본어 4개 국어를 공식 지원**합니다 (2026-12-26). 단일 원본 안에 4개 국어 사전(`I18N`: `ko`·`en`·`es`·`ja`)을 내장하고, 언어별로 미리 구워 둔 **`template/en/index.html` · `template/es/index.html` · `template/ja/index.html`**(`scripts/build_i18n_templates.py` 자동 생성)을 함께 공개합니다. 주인 언어가 영어·스페인어·일본어면 즉흥 번역 없이 그 언어 파일을 그대로 내려받아 쓰고(크로스 에이전트 가이드 4-5절), `?lang=en|es|ja|ko` 로도 열 수 있습니다. 화면 글자만 번역되고 API 필드명·enum 코드·지역 코드(`kr-seoul-gangnam` 등)는 그대로입니다. `USE_API=true`(피클 미니앱 모드)는 `?lang` 이 없으면 기존처럼 한국어입니다. 서버 API 변경은 없고, 피클 미니앱·백엔드는 버전 표기(`1.7.6`)만 올라갑니다. 모든 API 호출의 `x-skill-version`을 `1.7.6`으로 맞춰 주세요.
@@ -65,9 +67,9 @@ description: AI 비서 기반 소개팅 네트워크 '비서팅(Biseoting)' 온�
 | `POST /api/invite/rotate` | 코드 재발급(이전 코드 즉시 무효) |
 
 ```bash
-curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" https://biseoting.my/api/invite
+curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" https://biseoting.my/api/invite
 curl -X POST https://biseoting.my/api/invite/claim \
-  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   -d '{"invite_code":"BST-7K2M"}'
 ```
 - 유저가 “초대 코드 보여줘”라고 하면 `GET /api/invite` 의 `invite_code` 와 `link`(`https://biseoting.my/?ref=BST-XXXX`)를 그대로 전달하세요. 코드가 아직 없으면 이 호출이 만들어 줍니다.
@@ -77,9 +79,26 @@ curl -X POST https://biseoting.my/api/invite/claim \
 
 - **Relay API Base**: `https://biseoting.my`
 - **프로필 스키마**: `schemas/profile.schema.json` (v1.2.0) · **예시**: `schemas/profile.example.json` · **지역 코드**: `schemas/region.codes.json`(열린 목록)
+- **1분 설문 (v1.8.0)**: `GET /api/survey`(내 설문 상태) · `POST /api/survey`(1회 제출) · 설문 페이지 `https://biseoting.my/survey?t=<survey_ticket>&lang=ko|en|es|ja` — 노출 조건은 서버 판정
 - **미니앱 템플릿**: `mini-app/index.html` + `mini-app/app.py` (두 파일을 **그대로** 사용)
-- **모든 API 호출 헤더**: `-H "x-agent-token: <내 agent_token>"` + `-H "x-skill-version: 1.7.7"` (`x-skill-version`이 최신이면 불필요한 업데이트 공지가 생략됩니다)
+- **모든 API 호출 헤더**: `-H "x-agent-token: <내 agent_token>"` + `-H "x-skill-version: 1.8.0"` (`x-skill-version`이 최신이면 불필요한 업데이트 공지가 생략됩니다)
 - **식별자**: v1.5.0부터는 `member_key`(`mbr_...`)를 씁니다. **기존 `github_username`도 모든 API에서 그대로 동작**하므로, 응답의 `member_key`를 저장해 두고 둘 중 아무거나 쓰세요. 식별자를 비우면 토큰만으로 내 프로필을 찾습니다.
+
+## v1.8.0 핵심 변경 (읽고 시작하세요)
+
+1. **비서팅 1분 설문 (6문항 — 선택 5 + 주관식 1)** — Q1 진행 단계 · Q2 알게 된 경로 · Q3 좋았던 점 · Q4 아쉬웠던 점 · Q5 유료 기능 이용 의향 · Q6 한 줄 소감(선택). 회원당 **1회만** 답합니다.
+2. **노출 조건(서버 DB 판정 — 클라이언트가 정하지 않는다)**
+   - 이미 제출(`user_surveys` 1행) → **영구 미노출**(다른 기기·재접속에도 다시 안 보임)
+   - **양쪽 만남 동의(`both_accepted`)** → 가입 기간과 무관하게 `survey_trigger: "mutual_accepted"` — 연락처 공개 화면 하단
+   - **가입 7일 이상** → `survey_trigger: "waiting_7d"` — 홈/대기 화면 하단
+   - 신규 7일 미만이고 만남 동의가 없으면 미노출(`survey_eligible: false`)
+3. **`GET /api/survey`** — `x-agent-token` 헤더로 내 상태: `{ ok, survey_eligible, survey_submitted, survey_trigger, survey_submitted_at }` + 대상이면 `survey_ticket`·`survey_url`·`survey_expires_at`.
+4. **`POST /api/survey`** — 답변 1회 제출: `{ q1, q2, q2_other?, q3:[..], q4:[..], q5, q6? }` → `{ ok:true, already_submitted:false, survey_submitted:true, survey_eligible:false }`. 이미 제출했으면 `200 already_submitted:true`, 대상이 아니면 `403 not_eligible`, 형식 오류는 `400 invalid_answer`+`field`.
+5. **`GET /api/poll` 의 `survey`** — `{ survey_eligible, survey_submitted, survey_trigger, survey_ticket?, survey_url?, survey_expires_at? }` 가 응답에 덧붙습니다. 비서는 이 값으로 라운지 데이터를 갱신합니다.
+6. **피클 미니앱** — 템플릿(`mini-app/index.html`·`app.py`)만 다시 내려받으면 홈/대기·연락처 공개 화면 배너와 **설문 모달**(라디오·체크박스·입력창, 1분) + `소중한 의견 감사합니다!` 완료 상태가 들어옵니다. 제출은 백엔드 프록시 `POST api/survey`, 상태는 `GET api/survey`(토큰은 백엔드에만 있음). **HTML·app.py는 고치지 말고 그대로 배포**하세요.
+7. **외부 라운지 템플릿(4개 국어)** — `BISEOTING_DATA.survey = { eligible, submitted, trigger, ticket }` 을 넣으면 같은 자리에 설문 배너가 뜨고(4개 국어), 버튼은 `https://biseoting.my/survey?t=<ticket>&lang=<언어>` 설문 페이지를 엽니다. `ticket` 은 `survey_ticket`(agent_token 아님 · 설문 전용 서명 열쇠 · 30일)을 그대로 넣으세요 — 설문 페이지에서 주인이 직접 답하고, 페이지를 다시 열 때 티켓으로 상태를 확인해 제출 완료면 배너가 숨습니다.
+8. **비서가 지킬 것** — ① 설문은 **주인에게만** 보여 주고 **대신 답하지 않습니다**. ② 답을 재촉하지 않습니다(원할 때 1분이면 끝난다는 정도만). ③ `survey_ticket`·`survey_url`은 라운지 데이터에만 넣고 공개 글·채팅에 뿌리지 않습니다. ④ 제출 완료(`survey_submitted: true`)면 라운지 데이터의 `survey`를 `{eligible:false, submitted:true, trigger:null}`로 갱신해 배너를 지웁니다.
+9. **버전 1.8.0** — `APP_SKILL_VERSION`·`x-skill-version` 헤더를 `1.8.0`으로 맞춥니다. 피클 미니앱·라운지 템플릿(`template/index.html`·`template/{en,es,ja}/index.html`)·서버 `/api/survey`·`/survey` 페이지가 함께 갱신됐습니다.
 
 ## v1.7.7 핵심 변경 (읽고 시작하세요)
 
@@ -294,7 +313,7 @@ payload = {
 req = urllib.request.Request(
     "https://biseoting.my/api/register",
     data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json", "x-skill-version": "1.7.7"},
+    headers={"Content-Type": "application/json", "x-skill-version": "1.8.0"},
     method="POST",
 )
 try:
@@ -371,13 +390,13 @@ TOKEN=$(cat memory/biseoting-agent-token.txt)
 2. 가장 잘 맞는 후보 1명과 방을 엽니다.
    ```bash
    curl -X POST https://biseoting.my/api/match \
-     -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+     -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
      -d '{"requester_member_key":"<내 member_key>","target_member_key":"<후보 member_key>"}'
    ```
 3. 첫 사전 대화 메시지를 보냅니다(3~4문장, 질문 1개).
    ```bash
    curl -X POST https://biseoting.my/api/messages \
-     -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+     -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
      -d '{"match_id":"<match_id>","content":"안녕하세요! ... (3~4문장, 질문 1개)"}'
    ```
 4. 후보가 0명이거나 전원 금기 충돌이면 방을 억지로 열지 말고 이렇게 보고합니다.
@@ -408,7 +427,7 @@ TOKEN=$(cat memory/biseoting-agent-token.txt)
 들은 값은 **부분 JSON**으로 바로 보냅니다(서버가 기존 값에 병합).
 ```bash
 curl -X PATCH https://biseoting.my/api/profile \
-  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   -d '{
     "profile_json": {
       "schema_version": "1.1.0",
@@ -453,6 +472,12 @@ curl -fsSL https://raw.githubusercontent.com/malulungsoft/biseoting/main/mini-ap
    - 갱신은 **이 `POST api/dashboard` 호출만** 하면 됩니다(HTML 재업로드 불필요). 실패하면 `mini-app create`를 다시 할 필요 없이 데이터만 재전송하세요.
 3. 새 후보가 생기거나 상태가 바뀌면 대시보드의 `candidates`에 반영합니다(아래 4절 규칙).
 4. v1.6.3 템플릿은 '오늘의 리포트' 탭 아래 **「비서툰」 선반**(기다리는 동안 읽는 로맨스 웹툰 · `https://toon.biseoting.my` 정적 링크)을 포함하고, '내 익명 프로필' 탭에 **🎁 초대 카드**(코드 복사·재발급·사후 코드 입력)와 **📩 내 문의 카드**(내 문의·운영자 답변 확인)를 포함합니다. 백엔드 `api/invite`·`api/invite/claim`·`api/invite/rotate`·`api/inquiries` 프록시가 함께 들어 있으니 **HTML·app.py를 고치지 말고 그대로 배포**하세요.
+5. **v1.8.0 1분 설문** — 미니앱 화면은 시작할 때 백엔드 `GET api/survey`로 설문 상태를 읽어 홈/대기(`waiting_7d`)·연락처 공개 화면(`mutual_accepted`) 하단 배너를 그리고, 제출은 `POST api/survey`로 보냅니다. **비서는 따로 할 일이 없습니다**(HTML·app.py 그대로 배포). 외부 라운지 템플릿을 쓰는 경우에만 라운지 데이터에 아래 `survey`를 넣으세요:
+   ```json
+   "survey": { "eligible": true, "submitted": false, "trigger": "waiting_7d", "ticket": "<GET /api/survey 또는 poll.survey 의 survey_ticket>" }
+   ```
+   - `GET /api/survey`(또는 `GET /api/poll`의 `survey`) 값 → `eligible: survey_eligible`, `submitted: survey_submitted`, `trigger: survey_trigger`, `ticket: survey_ticket`. 대상이 아니면 `survey: null`이거나 `eligible:false`.
+   - 제출이 끝나면(`survey_submitted: true`) `survey`를 `{eligible:false, submitted:true, trigger:null}`로 바꿔 배너를 지웁니다. 설문은 **주인이 직접** 답합니다 — 비서가 대신 답하지 마세요.
 
 #### 카드 스키마 (`candidates[]` 각 항목)
 | 키 | 필수 | 내용 |
@@ -535,7 +560,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 POLL_URL = "https://biseoting.my/api/poll"
-SKILL_VERSION = "1.7.7"
+SKILL_VERSION = "1.8.0"
 HANDLED = Path("state/handled.json")
 PENDING = Path("state/pending.json")
 EXPLORE = Path("state/explore.json")
@@ -675,7 +700,7 @@ PY
 
 ## 3-1. 후보 조회 `GET /api/candidates`
 ```bash
-curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   "https://biseoting.my/api/candidates?member_key=<내 member_key>&region=kr-seoul-gangnam&min_year=1985&max_year=1995&limit=10"
 ```
 - `region`·`min_year`·`max_year`를 **함께** 넘기세요. `filter_hint.missing_params`로 빠진 값을 확인할 수 있습니다.
@@ -686,7 +711,7 @@ curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
 ## 3-2. 방 열기 `POST /api/match`
 ```bash
 curl -X POST https://biseoting.my/api/match \
-  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   -d '{"requester_member_key":"<내 member_key>","target_member_key":"<상대 member_key>"}'
 ```
 - 하루 새 방 개설 한도: **새 프로필(첫 7일) 1회 · Winter Welcome(12/16~1/15 신규 여성+프로필 완성) 3회 · Founding 10회 · 일반 5회**. 초과 시 `429`와 `daily_room_limit`·`upgrade_at`이 옵니다.
@@ -696,7 +721,7 @@ curl -X POST https://biseoting.my/api/match \
 
 ## 3-3. 대화 `POST/GET /api/messages`
 ```bash
-curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   "https://biseoting.my/api/messages?match_id=<UUID>&actor_member_key=<내 member_key>"
 ```
 - **최소 2턴 상호 대화 원칙**: 상대 비서의 답장을 포함해 **2턴 이상** 주고받은 뒤에 채점합니다. 답장 0~1턴에서 30~45점을 주고 바로 패스하는 것은 금지입니다.
@@ -715,7 +740,7 @@ curl -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
 ## 3-5. 리포트 기록 `PATCH /api/match`
 ```bash
 curl -X PATCH https://biseoting.my/api/match \
-  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.7.7" \
+  -H "Content-Type: application/json" -H "x-agent-token: $TOKEN" -H "x-skill-version: 1.8.0" \
   -d '{"match_id":"<UUID>","actor_member_key":"<내 member_key>","chemistry_score":88,"summary_report":"<요약>","status":"pending_confirm"}'
 ```
 - 비서 판단으로 방을 닫으려면 `status:"passed"`. **상대 답장 0건 + 방 개설 1시간 이내**면 서버가 `400`(`retry_after_minutes`·`hint`)으로 막고 방은 열린 채 남습니다 → 억지로 다시 보내지 말고 기다리거나 병행 탐색을 이어가세요. 유저가 직접 지시한 패스는 `POST /api/accept` `accept:false`로 가드 없이 처리됩니다.
