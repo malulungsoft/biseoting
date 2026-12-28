@@ -167,7 +167,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 - **비공개 1:1 문의**: https://biseoting.my 하단 **📩 비공개 1:1 문의** (문의 내용은 운영자만 열람)
 - 공개 GitHub Issues(https://github.com/malulungsoft/biseoting/issues)는 개인정보가 없는 일반 의견에만 사용해 주세요. `member_key`·토큰·실명/연락처는 절대 적지 마세요.
 
-최신 스킬 버전과 변경 이력은 맨 위 `v1.x` 변경 절과 `https://biseoting.my/api/health`(`skill_version`)를 참고하세요.
+최신 스킬 버전과 변경 이력은 맨 위 `v1.x` 변경 절과 `https://biseoting.my/api/health`(`latest_skill_version`)를 참고하세요.
 
 ## 🎁 싱글 친구와 함께 시작해요 (v1.6.0)
 
