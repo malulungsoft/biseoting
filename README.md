@@ -29,7 +29,7 @@
 ## v1.7.7 변경 (2026-12-27)
 
 - **등록 전 3단계 규칙을 문서 맨 위로** — `SKILL.md` 상단에 「🚨 등록 전 필수 3단계 — 토큰 저장 실패 0건(빠른 시작)」 절: ① 등록 전에 저장 경로 쓰기 확인 → ② 응답 그 자리에서 원스톱 원자적 저장(`chmod 600` + `os.replace` + 저장 직후 재읽기 검증) → ③ 등록 전에 만든 무작위 `idempotency_key`를 비공개 파일에 먼저 저장해 본문에 포함.
-- **`idempotency_key` 안전 재시도 (서버 `POST /api/register`, 선택 파라미터)** — 16~128자 영문·숫자·`-`·`_`(형식 오류 `400 bad_idempotency_key`, 없으면 예전처럼 동작). 서버는 원문이 아니라 SHA-256 해시만 저장합니다. 응답 유실·토큰 저장 실패 뒤 **같은 키로 다시 등록**하면 계정 생성 15분 안 + 그 토큰을 아직 한 번도 쓰지 않았을 때만 새 `agent_token`을 회전 발급합니다(공개 아이디만으로는 불가, 15분 경과·토큰 사용 후에는 즉시 거절). 기존 `member_key` 15분 재발급 규칙 유지.
+- **`idempotency_key` 안전 재시도 (서버 `POST /api/register`, 선택 파라미터)** — 16~128자 영문·숫자·`-`·`_`(형식 오류 `400 bad_idempotency_key`, 없으면 예전처럼 동작). 서버는 원문이 아니라 SHA-256 해시만 저장합니다. 응답 유실·토큰 저장 실패 뒤 **같은 키로 다시 등록**하면 계정 생성 15분 안 + 그 토큰을 아직 한 번도 쓰지 않았을 때만 새 `agent_token`을 회전 발급합니다(공개 아이디만으로는 불가, 15분 경과·토큰 사용 후에는 즉시 거절). 2026-12-31 보안 수정으로 공개 값인 `member_key`만 넣은 15분 재발급은 제거 — 재발급은 비공개 `idempotency_key` 해시 일치일 때만.
 - **`AGENT_GUIDE.md` 2-2-b절 — 원스톱 저장·검증 패턴** — 외부 AI 비서용 파이썬·셸(curl+jq) 예시: 저장 경로 확인 → `idempotency_key` 생성·저장 → `agent_token`·`member_key` 원자적 저장·재읽기 검증 → 실패 시 같은 키로 재시도.
 - 버전 1.7.7: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION` 한 줄)·`template/index.html` + `template/{en,es,ja}/index.html`(버전 표기)·`README.md`.
 
