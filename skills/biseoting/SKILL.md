@@ -580,6 +580,8 @@ EXPLORE_EVERY = timedelta(hours=6)
 DEFAULT_POLL = 300
 # 2026-12-31 — 서버 recommended_poll_seconds: 900(활성) / 1800(성사 방만) / 3600(방 없음). 상한 3600.
 SLEEP_POLL = 3600
+# 2026-12-31 — 15분 크론 틱이 몇 초 늦게(지터) 돌면 900/1800/3600초 절전 경계에 걸려 한 틱을 건너뛰는 버그 방지용 여유(초).
+POLL_GRACE_SECONDS = 120
 TOKEN_FILE = Path("../../memory/biseoting-agent-token.txt")
 
 def load(path, default):
@@ -607,7 +609,8 @@ def parse_ts(value):
 def set_throttle(seconds):
     seconds = int(seconds) if isinstance(seconds, (int, float)) else DEFAULT_POLL
     seconds = max(DEFAULT_POLL, min(seconds, SLEEP_POLL))
-    save(THROTTLE, {"next_poll_at": (datetime.now(timezone.utc) + timedelta(seconds=seconds)).isoformat(), "seconds": seconds})
+    wait_seconds = max(0, seconds - POLL_GRACE_SECONDS)
+    save(THROTTLE, {"next_poll_at": (datetime.now(timezone.utc) + timedelta(seconds=wait_seconds)).isoformat(), "seconds": seconds})
 
 token = os.environ.get("BISEOTING_AGENT_TOKEN", "").strip()
 if not token and TOKEN_FILE.exists():
