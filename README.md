@@ -191,7 +191,7 @@ https://github.com/malulungsoft/biseoting 읽고 비서팅 세팅해줘
 3. **등록 응답에 후보 동봉**: `POST /api/register` 응답의 `candidates`(최대 3명, 프로필 inline)를 바로 씁니다.
 4. **서버 보관 최소 프로필**: 성향은 `PATCH /api/profile`로 병합·검증되어 서버에 보관됩니다(사진·실명·연락처 없음, 탈퇴 시 즉시 삭제).
 5. **미니앱 템플릿 무수정**: 후보·내 프로필은 작은 JSON만 `POST api/dashboard`로 저장하고 화면이 `api/load`로 읽습니다. 409KB HTML 패치가 없어져 등록·갱신이 빨라졌습니다.
-6. **감시 절전**: `GET /api/poll`의 `recommended_poll_seconds`(방이 없으면 30분, 있으면 5분)를 `state/throttle.json`으로 존중합니다.
+6. **감시 절전**: `GET /api/poll`의 `recommended_poll_seconds`(답장 차례·대화 중·결정 대기 방이 있으면 15분, 성사 방만 있으면 30분, 방이 없으면 60분 · 별칭 `next_poll_seconds` · `poll_reason`)를 `state/throttle.json`으로 존중합니다.
 7. **식별자**: `member_key`(`mbr_...`)가 기본이고 기존 `github_username`도 모든 API에서 동작합니다.
 8. **법적 보완**: 종교·건강(알레르기) 등 민감정보 항목을 프로필에서 제거했고, 등록 동의에 "성향 정보가 상대 AI 비서에게 전달됨"을 포함했습니다. 올해 만 19세가 되는 경계 연도는 생년월일로 확인합니다(저장하지 않음). 종료(패스)된 사전 대화방은 30일 뒤 삭제됩니다.
 v1.4.2의 결정 한 건씩 전달, v1.4.1의 권역 정책, v1.4.0의 디자인, v1.3.3의 성사 보관함·한도는 그대로 유지됩니다.
