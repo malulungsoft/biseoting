@@ -3645,11 +3645,11 @@
             <span class="toon-kicker">기다리는 동안 한 편</span>
             <h2 class="toon-title" id="toon-shelf-title">비서툰</h2>
           </div>
-          <a class="toon-all" href="https://toon.biseoting.my">전체 보기 <span aria-hidden="true">→</span></a>
+          <a class="toon-all" href="https://toon.biseoting.my" target="_blank" rel="noopener noreferrer">전체 보기 <span aria-hidden="true">→</span></a>
         </div>
         <p class="toon-sub">내 비서가 먼저 다녀오는 동안 읽는 로맨스 웹툰이에요. 매일 새 화가 올라요.</p>
         <div class="toon-list">
-          <a class="toon-work" href="https://toon.biseoting.my/#/w/w1">
+          <a class="toon-work" href="https://toon.biseoting.my/#/w/w1" target="_blank" rel="noopener noreferrer">
             <span class="toon-thumb tc-w1" aria-hidden="true"></span>
             <span class="toon-body">
               <span class="toon-name">회귀 7회차 영애</span>
@@ -3657,7 +3657,7 @@
               <span class="toon-go">웹에서 보기 →</span>
             </span>
           </a>
-          <a class="toon-work" href="https://toon.biseoting.my/#/w/w2">
+          <a class="toon-work" href="https://toon.biseoting.my/#/w/w2" target="_blank" rel="noopener noreferrer">
             <span class="toon-thumb tc-w2" aria-hidden="true"></span>
             <span class="toon-body">
               <span class="toon-name">물으시기 전에 읽었습니다</span>
@@ -3665,7 +3665,7 @@
               <span class="toon-go">웹에서 보기 →</span>
             </span>
           </a>
-          <a class="toon-work" href="https://toon.biseoting.my/#/w/w3">
+          <a class="toon-work" href="https://toon.biseoting.my/#/w/w3" target="_blank" rel="noopener noreferrer">
             <span class="toon-thumb tc-w3" aria-hidden="true"></span>
             <span class="toon-body">
               <span class="toon-name">명령하지 않아도, 비서는 알고 있다</span>
@@ -4403,8 +4403,8 @@
         "연락두절 불가": "No going silent",
         "{0}년생": "born {0}",
         "{0}년생 ~ {1}년생": "born {0}–{1}",
-        "{0}년생 이상": "born {0} or later",
-        "{0}년생 이하": "born {0} or earlier",
+        "{0}년생 이후(연하)": "born {0} or later",
+        "{0}년생 이전(연상)": "born {0} or earlier",
         "{0}~{1}년생": "born {0}–{1}",
         "한국 — 수도권": "Korea — Greater Seoul",
         "한국 — 그 밖": "Korea — Other",
@@ -4867,8 +4867,8 @@
         "연락두절 불가": "Sin desaparecer",
         "{0}년생": "nac. {0}",
         "{0}년생 ~ {1}년생": "nac. {0}–{1}",
-        "{0}년생 이상": "nac. desde {0}",
-        "{0}년생 이하": "nac. hasta {0}",
+        "{0}년생 이후(연하)": "nac. desde {0}",
+        "{0}년생 이전(연상)": "nac. hasta {0}",
         "{0}~{1}년생": "nac. {0}–{1}",
         "한국 — 수도권": "Corea — Área de Seúl",
         "한국 — 그 밖": "Corea — Otras",
@@ -5331,8 +5331,8 @@
         "연락두절 불가": "連絡不通NG",
         "{0}년생": "{0}年生まれ",
         "{0}년생 ~ {1}년생": "{0}年生〜{1}年生",
-        "{0}년생 이상": "{0}年生以降",
-        "{0}년생 이하": "{0}年生以前",
+        "{0}년생 이후(연하)": "{0}年生以降",
+        "{0}년생 이전(연상)": "{0}年生以前",
         "{0}~{1}년생": "{0}〜{1}年生",
         "한국 — 수도권": "韓国・首都圏",
         "한국 — 그 밖": "韓国・その他",
@@ -6354,8 +6354,8 @@
       if (!ar || typeof ar !== "object") return "";
       const lo = ar.min_birth_year, hi = ar.max_birth_year;
       if (lo && hi) return lo + "년생 ~ " + hi + "년생";
-      if (lo) return lo + "년생 이상";
-      if (hi) return hi + "년생 이하";
+      if (lo) return lo + "년생 이후(연하)";
+      if (hi) return hi + "년생 이전(연상)";
       return "";
     }
     /* v1.7.4 — rows: [라벨, 값, 편집 키?]. USE_API=false 정적 모드에서 빈 항목 칩을 누르면
@@ -6590,8 +6590,8 @@
       if (String(d.min_birth_year) !== String(base.min_birth_year) || String(d.max_birth_year) !== String(base.max_birth_year)) {
         let range = "";
         if (d.min_birth_year && d.max_birth_year) range = d.min_birth_year + "~" + d.max_birth_year + "년생";
-        else if (d.min_birth_year) range = d.min_birth_year + "년생 이상";
-        else if (d.max_birth_year) range = d.max_birth_year + "년생 이하";
+        else if (d.min_birth_year) range = d.min_birth_year + "년생 이후(연하)";
+        else if (d.max_birth_year) range = d.max_birth_year + "년생 이전(연상)";
         items.push(peItem("희망 나이 범위", range ? peL(range) : EMPTY));
       }
       if (peJoinLabels(d.dealbreakers, PE_DEALBREAKER_LABELS) !== peJoinLabels(base.dealbreakers, PE_DEALBREAKER_LABELS)) {
