@@ -4969,19 +4969,19 @@
       if (val === "accepted") {
         targetEl.innerHTML = `
           <div class="status-banner accepted">
-            <span>🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.</span>
+            <span>🎉 수락 선택됨 · 아직 비서에게 전달 전이에요. 전달하고 상대도 수락하면 연락처가 공개돼요.</span>
             <span class="banner-btns">
               <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'accepted')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">다시 고르기</button>
             </span>
           </div>`;
       } else if (val === "passed") {
         targetEl.innerHTML = `
           <div class="status-banner passed">
-            <span>패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.</span>
+            <span>패스 선택됨 · 아직 비서에게 전달 전이에요. 전달하면 다음 후보를 이어서 찾아봐요.</span>
             <span class="banner-btns">
               <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'passed')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">다시 고르기</button>
             </span>
           </div>`;
       } else {
@@ -6407,7 +6407,7 @@
       document.getElementById(id).addEventListener("input", updatePreview);
     });
 
-    const APP_SKILL_VERSION = "1.8.0";
+    const APP_SKILL_VERSION = "1.8.1";
 
     function isNewerVersion(latest, current) {
       const a = String(latest || "").split(".").map(n => parseInt(n, 10) || 0);

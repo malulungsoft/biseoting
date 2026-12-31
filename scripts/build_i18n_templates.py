@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""비서팅 라운지 템플릿 — 4개 국어 정적 파일 자동 생성 (v1.7.6 → v1.8.0 갱신)
+"""비서팅 라운지 템플릿 — 4개 국어 정적 파일 자동 생성 (v1.7.6 → v1.8.1 갱신)
 
 단일 원본 `template/index.html` 만 고치고 이 스크립트를 돌리면
 `template/en/index.html` · `template/es/index.html` · `template/ja/index.html`

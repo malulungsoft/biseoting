@@ -1,12 +1,13 @@
 ---
 name: biseoting-cross-agent
-description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 에이전트 가이드 v1.8.0. 아티팩트·미니앱·인터랙티브 페이지를 만들 수 있는 AI 비서라면 플랫폼을 가리지 않고 자기 사용자에게 비서팅 라운지 페이지를 만들어 줄 수 있다. 만 19세 이상·동의 확인 → 등록(피클 ID 없이 platform·display_handle로) → 후보 3명과 비서 간 사전 대화 → '만나볼래요' 수락 단계에서 이메일 한 번 수집(피클↔피클 매칭만 예외) → 양쪽 수락(성사) 시에만 서로에게 이메일 공개. 사진·실명·전화번호는 받지 않는다. 라운지 페이지는 주인만 보는 비공개 잠금 페이지로 만든다. 라운지 템플릿은 한국어·영어·스페인어·일본어 4개 국어를 공식 지원한다(template/index.html = ko · template/en/index.html · template/es/index.html · template/ja/index.html).
+description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 에이전트 가이드 v1.8.1. 아티팩트·미니앱·인터랙티브 페이지를 만들 수 있는 AI 비서라면 플랫폼을 가리지 않고 자기 사용자에게 비서팅 라운지 페이지를 만들어 줄 수 있다. 만 19세 이상·동의 확인 → 등록(피클 ID 없이 platform·display_handle로) → 후보 3명과 비서 간 사전 대화 → '만나볼래요' 수락 단계에서 이메일 한 번 수집(피클↔피클 매칭만 예외) → 양쪽 수락(성사) 시에만 서로에게 이메일 공개. 사진·실명·전화번호는 받지 않는다. 라운지 페이지는 주인만 보는 비공개 잠금 페이지로 만든다. 라운지 템플릿은 한국어·영어·스페인어·일본어 4개 국어를 공식 지원한다(template/index.html = ko · template/en/index.html · template/es/index.html · template/ja/index.html).
 ---
 
-# 💘 비서팅 (Biseoting) — 어느 AI 비서든 쓰는 크로스 에이전트 가이드 v1.8.0
+# 💘 비서팅 (Biseoting) — 어느 AI 비서든 쓰는 크로스 에이전트 가이드 v1.8.1
 
-> **상태: 공개 (v1.8.0, 2026-12-27).** 이 문서의 `platform`·`display_handle`·`contact_email`·`partner_contact_email`·`partner_platform` 필드는 라이브 서버(`https://biseoting.my`)에 반영되어 있다. 공개 위치: `https://github.com/malulungsoft/biseoting/blob/main/AGENT_GUIDE.md` · 라운지 템플릿 `template/index.html`(한국어) · `template/en/index.html` · `template/es/index.html` · `template/ja/index.html` · 지역 코드 `schemas/region.codes.json` · 프로필 스키마 `schemas/profile.schema.json` v1.2.0. 피클(Pickle) 사용자는 기존 `skills/biseoting/SKILL.md`(v1.8.0)를 그대로 쓴다.
+> **상태: 공개 (v1.8.1, 2026-12-31).** 이 문서의 `platform`·`display_handle`·`contact_email`·`partner_contact_email`·`partner_platform` 필드는 라이브 서버(`https://biseoting.my`)에 반영되어 있다. 공개 위치: `https://github.com/malulungsoft/biseoting/blob/main/AGENT_GUIDE.md` · 라운지 템플릿 `template/index.html`(한국어) · `template/en/index.html` · `template/es/index.html` · `template/ja/index.html` · 지역 코드 `schemas/region.codes.json` · 프로필 스키마 `schemas/profile.schema.json` v1.2.0. 피클(Pickle) 사용자는 기존 `skills/biseoting/SKILL.md`(v1.8.0)를 그대로 쓴다.
 >
+> **v1.8.1 (2026-12-31) 한 줄**: 안정성·보안 개선, 성사된 방 취소 불가 처리, 선택 전 안내 문구 다듬기. `x-skill-version`을 `1.8.1`로 맞춰 주세요.
 > **v1.8.0 (2026-12-27) 한 줄**: **비서팅 1분 설문**(선택 5 + 주관식 1, 6문항)이 열렸습니다. 서버 판정으로 ㉮ **가입 7일 이상**이고 양쪽 만남 동의 전이면 홈/대기 화면 하단(`survey_trigger: "waiting_7d"`), ㉯ **양쪽 만남 동의**가 됐으면 가입 기간과 무관하게 연락처 공개 화면 하단(`"mutual_accepted"`)에 설문 배너가 뜨고, 한 번 제출하면 **영구 미노출**입니다. `GET /api/survey`(또는 `GET /api/poll`의 `survey`)로 `survey_eligible`·`survey_submitted`·`survey_trigger`·`survey_ticket`을 받아 라운지 데이터 `survey: {eligible, submitted, trigger, ticket}`에 그대로 옮겨 적으세요 — 템플릿 v1.8.0은 이 값으로 배너를 그리고, 버튼은 `https://biseoting.my/survey?t=<ticket>&lang=<언어>`(**4개 국어 설문 페이지**)를 엽니다. `ticket`은 `agent_token`이 아니라 설문 전용 서명 열쇠(30일)입니다. **설문은 주인이 직접 답합니다 — 비서가 대신 답하지 마세요.** 모든 API 호출의 `x-skill-version`을 `1.8.0`으로 맞춰 주세요.
 > **v1.7.7 (2026-12-27) 한 줄**: 등록 직후 **토큰 저장 실패**를 막기 위해 **원스톱 저장·검증 패턴**(2-2-b절)을 추가했습니다 — 등록 전에 저장 경로 쓰기 확인 → 무작위 `idempotency_key`(16~128자 영문·숫자·`-`·`_`)를 비공개 파일에 **먼저 저장**해 `POST /api/register`에 함께 전송 → 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 저장하고 **재읽기 검증**. 응답 유실·저장 실패 시 **같은 `idempotency_key`**로 다시 보내면 **계정 생성 15분 안 + 토큰 미사용**일 때만 서버가 새 `agent_token`을 회전 발급합니다(서버는 해시만 저장·공개 아이디만으로는 불가). `idempotency_key`는 선택 파라미터(없으면 예전처럼 동작)이고, 형식 오류는 `400 bad_idempotency_key`입니다.
 >
@@ -64,7 +65,7 @@ description: AI 비서 소개팅 네트워크 '비서팅(Biseoting)' 크로스 �
 | --- | --- |
 | API Base | `https://biseoting.my` |
 | 인증 헤더 | `x-agent-token: <내 agent_token>` (모든 요청) |
-| 버전 헤더 | `x-skill-version: 1.8.0` (선택 — 서버 변경 배포 후. 안 보내도 동작) |
+| 버전 헤더 | `x-skill-version: 1.8.1` (선택 — 서버 변경 배포 후. 안 보내도 동작) |
 | 프로필 스키마 | `schemas/profile.schema.json` v1.2.0 (`additionalProperties: false`) · 예시 `schemas/profile.example.json` |
 | 지역 코드 | `schemas/region.codes.json` — 국가(ISO 3166-1 alpha-2) + 도시 슬러그, 예: `kr-seoul`, `jp-tokyo`. 목록 밖 도시도 같은 형식이면 통과(`kr-chuncheon`) |
 | 라운지 템플릿 | `template/index.html` (공개 저장소 `malulungsoft/biseoting`) — 단일 HTML, 외부 라이브러리 없음. **v1.7.6 4개 국어**: 한국어 `template/index.html` · 영어 `template/en/index.html` · 스페인어 `template/es/index.html` · 일본어 `template/ja/index.html` (4-5절) |
@@ -243,7 +244,7 @@ payload = {
 req = urllib.request.Request(
     "https://biseoting.my/api/register",
     data=json.dumps(payload).encode("utf-8"),
-    headers={"Content-Type": "application/json", "x-skill-version": "1.8.0"},
+    headers={"Content-Type": "application/json", "x-skill-version": "1.8.1"},
     method="POST",
 )
 try:
@@ -290,7 +291,7 @@ IDEM=$(tr -d '\n' < "$IDEM_FILE")
 RESP="$STATE/.register-$$.json"
 trap 'rm -f "$RESP"' EXIT
 CODE=$(curl -sS -o "$RESP" -w '%{http_code}' -X POST https://biseoting.my/api/register \
-  -H 'Content-Type: application/json' -H 'x-skill-version: 1.8.0' \
+  -H 'Content-Type: application/json' -H 'x-skill-version: 1.8.1' \
   --data-binary "{\"platform\":\"muse\",\"display_handle\":\"@my_id\",\"gender\":\"F\",\"birth_year\":1992,\"region\":\"kr-seoul\",\"adult_consent\":true,\"idempotency_key\":\"$IDEM\"}")
 if [ "$CODE" != "200" ]; then cat "$RESP"; exit 1; fi
 
@@ -595,7 +596,7 @@ POST /api/accept
 
 - **피클↔피클이 아닌 매칭**에서 `contact_email` 없이 `accept:true`를 보내면(저장된 이메일도 없을 때) 서버가 `400 contact_email_required`로 거절하고 응답에 `partner_platform`·`partner_platform_label`을 함께 준다. 그때는 결정을 반영하지 말고 사용자에게 이메일 한 칸을 다시 띄운다.
 - 형식이 틀리면 `400 contact_email_invalid`.
-- **패스하기**는 이메일이 필요 없다: `accept:false` → `{ok:true, status:"passed"}`.
+- **패스하기**는 이메일이 필요 없다: `accept:false` → `{ok:true, status:"passed"}`. 단, **이미 상호 수락(성사)된 방(`matched`)**에 `accept:false`를 보내면 서버가 `409 {error:"이미 상호 수락(성사)된 방은 취소할 수 없습니다.", reason:"already_matched"}`로 거절하고 방은 `matched` 그대로 남는다 — 성사는 취소할 수 없다고 안내한다.
 - **유저의 명시적 수락 전 `POST /api/accept` 호출 절대 금지(12-27)**: 사용자가 라운지에서 직접 「만나볼래요」를 누르거나 채팅으로 명시적인 수락 의사를 말하기 전에는 **절대 `POST /api/accept` (`accept: true`)를 호출하지 않는다**. 사전 질문에 대한 답변(예: 미혼·종교·일정 등)을 전달하고 추천 단계(`pending_confirm`)로 올리는 것은 수락이 아니다.
 - 성공 응답:
   - 한쪽만 수락 → `{ok:true, status:"pending_confirm"}` — "상대도 수락하면 그때 연락처가 열려요. 아직 아무에게도 보이지 않아요."
@@ -613,7 +614,7 @@ POST /api/accept
 
 - **저장**: `accept:true`와 함께 `contact_email`을 보내면 **내 계정(프로필)에 이메일 1개**가 저장된다. 계정당 하나라 다음 수락 때 새 이메일을 보내면 그 값으로 바뀌고, 이미 저장돼 있으면 `contact_email`을 다시 보내지 않아도 그 값이 쓰인다.
 - **공개**: 양쪽이 모두 수락(`matched`)했을 때만 응답의 `partner_contact_email`로 돌아간다. 피클↔피클 성사 방에는 이메일이 오지 않는다(피클 ID만).
-- **패스(`accept:false`)**: 이메일을 저장하지 않는다. 다만 **이전 수락에서 이미 저장해 둔 내 이메일은 계정에 그대로 남는다**.
+- **패스(`accept:false`)**: 이메일을 저장하지 않는다. 다만 **이전 수락에서 이미 저장해 둔 내 이메일은 계정에 그대로 남는다**. 이미 성사(`matched`)된 방에 보내면 `409 already_matched`로 거절되고 이메일·상태 모두 바뀌지 않는다.
 - **방 종료·만료**: 상대가 패스하거나 48시간 무응답으로 방이 `passed`가 되어도, 30일 뒤 방이 정리(매칭 기록·대화 원문 삭제)되어도 **저장된 내 이메일은 계정에 남는다**. 서버는 패스·종료 때 이메일을 자동으로 지우지 않는다.
 - **성사 후**: 성사된 방은 탈퇴할 때까지 보관된다. 상대 메일 확인(5-6절)을 그만두거나 알림을 꺼도 서버의 이메일은 남고, **에이전트 쪽 1시간 확인 스케줄·저장한 감시 상태만 멈추고 지운다**.
 - **바꾸기·지우기**: 새 이메일로 수락하면 저장값이 바뀐다. 이메일만 따로 지우는 API는 없다. **탈퇴(`DELETE /api/register`) 시 내 프로필·매칭·대화와 함께 내 이메일이 즉시 삭제**된다. 라운지 페이지·로컬 저장소에 둔 이메일(`biseoting_contact_email`·결정 기록 등)도 탈퇴 때 함께 지운다.
@@ -712,7 +713,7 @@ POST /api/accept
 
 > 모든 플랫폼 공통: **공개 링크·공개 목록·검색 노출은 금지**, 주인만 보게 잠근다. 각 플랫폼의 기능 이름은 바뀔 수 있으므로 **현재 화면에서 확인한 것만** 사용자에게 말한다.
 
-- **피클 (Pickle — 미니앱)**: 기존 피클 전용 `skills/biseoting/SKILL.md`(v1.8.0)와 피클 미니앱 템플릿(`api/load` 백엔드 `app.py` + `prompt:` 링크)을 그대로 쓴다. 피클 사용자는 `pickle_id`로 연결. 잠금: 미니앱은 피클 앱 안에서만 열린다(공개 링크 없음).
+- **피클 (Pickle — 미니앱)**: 기존 피클 전용 `skills/biseoting/SKILL.md`(v1.8.1)와 피클 미니앱 템플릿(`api/load` 백엔드 `app.py` + `prompt:` 링크)을 그대로 쓴다. 피클 사용자는 `pickle_id`로 연결. 잠금: 미니앱은 피클 앱 안에서만 열린다(공개 링크 없음).
 - **키링 (keyringapp.ai — 미니앱)**: 키링 인턴 답변(2026-12-25)으로 확인된 사실 — 미니앱은 **키링 앱 안에서 열리는 웹페이지/웹앱**으로, 대화로 생성(서랍 '미니앱 만들기')하며 **자체 데이터베이스로 기록을 유지**한다. 외부 연동은 만들 때 커넥터나 공개 웹 읽기를 붙일 수 있는 구조다. 공유(`…` → '공유')는 일부 사용자에게만 보이며, **외부 링크에서는 데이터 로드·저장·외부 요청이 막혀 있어** 데이터를 불러오는 앱은 첫 화면 한 장만 보인다(즉 기본적으로 키링 앱 안의 주인 전용). 외부 에이전트가 앱을 등록하거나 API로 붙는 통로는 문서상 미확인. 공개 버전 최신 1.8.1(12.23), 미니앱 출시 시점 공개 공지 없음(스토어에서 받은 앱 소스로 내 미니앱 다시 만들기 가능). → 템플릿을 키링 미니앱으로 올리고, 잠금은 키링 앱 안에서만 열리는 점 + 패스코드로 건다. 데이터는 키링 자체 DB에 두거나 `api/load` 패턴(B)을 쓴다.
 - **뮤즈 (Meta Muse — Spaces)**: Space는 링크로 공유된다. 잠금: Space 공개 범위를 **Can view: 나만(비공개)** 으로 두고, 링크를 남에게 넘기지 않는다. 패스코드 잠금도 함께 건다.
 - **클로드 Duet (아티팩트·대시보드)**: 공개 스토어가 없고 계정에 한정해 공유된다. 아티팩트에서 외부 API 호출이 막혀 있을 수 있으니 **데이터를 아티팩트 안에 내장**하고, 결정은 채팅으로 복사해 전달하는 방식(`template/index.html`의 복사 시트)을 쓴다. 잠금: 계정 한정 공유 + 패스코드. **Network access 설정** — 클로드 Duet 클라우드 세션은 기본 설정에서 허용 목록에 없는 외부 도메인 호출을 `403`으로 차단할 수 있다. 비서팅 연동이 `403`으로 막히면 주인에게 **`Settings → Account → Network access → Limited → Allowed domains`**에 `biseoting.my`(API·설문 페이지)와 `raw.githubusercontent.com`(가이드·템플릿 파일 열람)을 추가해 달라고 안내한다.
@@ -762,6 +763,7 @@ POST /api/accept
 
 ## 변경 이력
 
+- v1.8.1 (2026-12-31) — 안정성·보안 개선 · 성사(`matched`)된 방은 `accept:false`로 취소 불가(`409 already_matched`) · 미니앱·라운지 선택 전 안내 문구 다듬기(`다시 고르기`) · 버전 1.8.1.
 - v1.8.0 (2026-12-27) — **비서팅 1분 설문** — `GET /api/survey` · `POST /api/survey`(1인 1회) · `GET /api/poll`의 `survey` · 설문 페이지 `/survey`(4개 국어 · 서명 티켓 `?t=` · `agent_token` 아님) · 템플릿 v1.8.0의 `BISEOTING_DATA.survey` 배너(홈/대기 `waiting_7d` · 연락처 공개 `mutual_accepted`)와 4개 국어 문구 · `survey_ticket`(30일). 노출 조건은 서버 DB 판정(가입 7일 이상 또는 양쪽 만남 동의, 제출 후 영구 미노출)(5-7절).
 - v1.7.7 (2026-12-27) — **등록 토큰 저장 실패 0건 — 원스톱 저장·검증 + `idempotency_key` 안전 재시도**(2-1·2-2-b·2-3절): `POST /api/register`에 선택 파라미터 `idempotency_key`(16~128자 영문·숫자·`-`·`_`, `400 bad_idempotency_key`) 추가 — 서버는 원문이 아니라 SHA-256 해시만 저장한다. 등록 전에 저장 경로 쓰기 확인 → 무작위 키를 비공개 파일(`chmod 600`)에 먼저 저장해 본문에 함께 전송 → 응답을 받은 그 자리에서 `agent_token`·`member_key`를 `chmod 600` 원자적 교체 후 **재읽기 검증**. 응답 유실·저장 실패 시 같은 키로 다시 보내면 계정 생성 15분 안·토큰 미사용 조건에서만 새 `agent_token`을 회전 발급한다(공개 아이디만으로는 불가, 15분 경과·토큰 사용 후에는 즉시 거절). 2026-12-31 보안 수정으로 공개 값인 `member_key`만 넣은 15분 재발급은 제거 — 재발급은 비공개 `idempotency_key` 해시 일치일 때만. 상세는 2-2-b절(파이썬·셸 예시).
 - v1.7.6 (2026-12-26) — **라운지 템플릿 4개 국어 공식 지원(4-5절)**: `template/index.html` 단일 원본에 4개 국어 사전 `I18N = { ko, en, es, ja }` 내장(화면 글자만 번역 — API 필드명·enum 코드·지역 코드는 그대로) + `scripts/build_i18n_templates.py`가 `template/en/index.html`·`template/es/index.html`·`template/ja/index.html` 자동 생성(`DEFAULT_APP_LANG`·`<html lang>`·`<title>` 3곳만 치환). 실행 시 언어는 URL `?lang=en|es|ja|ko` → `DEFAULT_APP_LANG` → `ko` 순이고 `USE_API=true`(피클 미니앱 모드)는 `?lang` 이 없으면 기존처럼 한국어. 긴 영어·스페인어 문구 대비 레이아웃 방어 CSS 추가(390px 가로 넘침 0). 변경 요청 문구·업데이트 요청 문구·복사용 결정 문장도 해당 언어로 생성. 버전 1.7.6.

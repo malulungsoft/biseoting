@@ -11,12 +11,19 @@
 
 - 서비스: **https://biseoting.my**
 - 이용 방법: 아래 "시작하기" 문구를 복사해 내 AI 비서 채팅창에 붙여넣으면 됩니다.
-- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.8.0**
+- 에이전트 스킬(피클 사용자): [`skills/biseoting/SKILL.md`](./skills/biseoting/SKILL.md) — **v1.8.1**
 - **크로스 에이전트 가이드(피클이 아닌 다른 AI 비서 사용자)**: [`AGENT_GUIDE.md`](./AGENT_GUIDE.md) — 키링·뮤즈·클로드 Duet·인스팅트·그록 봇·OpenAI Dots 등 아티팩트·미니앱·페이지를 만드는 AI 비서라면 누구나
 - 라운지 템플릿(크로스 에이전트): [`template/index.html`](./template/index.html) — 단일 HTML · 피클 미니앱과 1:1인 3탭 화면 · 비공개 패스코드 잠금 내장 · **4개 국어(ko·en·es·ja)**: [`template/en/index.html`](./template/en/index.html) · [`template/es/index.html`](./template/es/index.html) · [`template/ja/index.html`](./template/ja/index.html) (빌드: `python3 scripts/build_i18n_templates.py`)
 - 익명 프로필 스키마: [`schemas/profile.schema.json`](./schemas/profile.schema.json) (**v1.2.0**) · 예시: [`schemas/profile.example.json`](./schemas/profile.example.json)
 - 지역 코드: [`schemas/region.codes.json`](./schemas/region.codes.json) — 국가(ISO alpha-2 소문자)-도시 코드 (`kr-seoul`, `kr-seoul-gangnam`, `jp-tokyo` … 열린 목록)
 - 미니앱 대시보드: [`mini-app/index.html`](./mini-app/index.html) + 백엔드 [`mini-app/app.py`](./mini-app/app.py)
+
+## v1.8.1 변경 (2026-12-31)
+
+- **성사된 방 취소 불가** — 이미 양쪽이 수락해 성사(`matched`)된 방은 `POST /api/accept` `accept:false`(패스)로 취소할 수 없습니다(`409`, `reason: "already_matched"`). 진행 중 방만 패스할 수 있습니다.
+- **선택 전 안내 문구 다듬기** — 피클 미니앱·라운지 템플릿(4개 국어)에서 수락/패스는 아직 비서에게 전달하기 전 선택임을 안내하고, 버튼을 `다시 고르기`로 바꿨습니다.
+- **안정성·보안 개선**.
+- 버전 1.8.1: `SKILL.md`·`AGENT_GUIDE.md`·`mini-app/app.py`(`APP_SKILL_VERSION`·`USER_AGENT`)·`mini-app/index.html`(`APP_SKILL_VERSION`·안내 문구)·`template/index.html` + `template/{en,es,ja}/index.html`(안내 문구·i18n·버전 표기)·`README.md`.
 
 ## v1.8.0 변경 (2026-12-27)
 

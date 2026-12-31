@@ -3911,7 +3911,7 @@
 
   <script>
     /* ═══════════════════════════════════════════════════════════════════════════
-       비서팅 크로스 에이전트 라운지 템플릿 (v1.8.0 · cross-1.0)
+       비서팅 크로스 에이전트 라운지 템플릿 (v1.8.1 · cross-1.0)
        ─ 피클 미니앱 화면·구조·디자인·탭·인터랙션을 그대로 옮긴 단일 HTML 템플릿.
          외부 라이브러리 없음 · 어느 런타임(아티팩트/미니앱/정적 호스팅)에서든 동작.
        ─ 에이전트가 채우는 곳은 아래 ① BISEOTING_CONFIG, ② BISEOTING_DATA 두 군데뿐이다.
@@ -3932,6 +3932,7 @@
        ─ v1.7.7: 등록 토큰 저장 실패 방지(문서·서버) 버전 — 화면·동작 변경 없음, 버전 표기만 1.7.7.
        ─ v1.8.0: 1분 설문 — BISEOTING_DATA.survey(eligible·submitted·trigger·ticket)가 있으면 홈/대기·연락처 공개 화면 하단에 설문 배너가 뜨고,
          버튼은 서명 티켓으로 https://biseoting.my/survey?t=…&lang=… 설문 페이지를 연다(라운지에 토큰 없음).
+       ─ v1.8.1: 수락/패스 선택은 아직 비서에게 전달 전(로컬 선택)임을 안내하고 되돌리기 버튼을 '다시 고르기'로 바꿈. 4개 국어 사전 갱신 · 버전 표기 1.8.1.
        ═══════════════════════════════════════════════════════════════════════════ */
 
     /* v1.7.6 — 라운지 기본 언어. 빌드 스크립트(scripts/build_i18n_templates.py)가 en / es / ja 로 치환한다. */
@@ -4198,10 +4199,9 @@
         "이메일": "Email",
         "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ This room ended after a brief hello. This one wraps up here.",
         "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 Pre-chat in progress · the assistants are talking. I'll notify you when it's done.",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 Saved as accepted! If they accept too, your Pickle IDs (@handles) are shown to each other.",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 Saved as accepted! If they accept too, your emails are shown to each other.",
-        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "Saved as pass. Send it to your assistant and it will look for the next candidate.",
-        "되돌리기": "Undo",
+        "🎉 수락 선택됨 · 아직 비서에게 전달 전이에요. 전달하고 상대도 수락하면 연락처가 공개돼요.": "🎉 Accepted — not sent to your assistant yet. Send it and, once they accept too, your contact details are shared.",
+        "패스 선택됨 · 아직 비서에게 전달 전이에요. 전달하면 다음 후보를 이어서 찾아봐요.": "Pass selected — not sent to your assistant yet. Send it and your assistant will keep looking for the next candidate.",
+        "다시 고르기": "Choose again",
         "패스하기": "Pass",
         "내일 수락 가능": "Available tomorrow",
         "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "One match is done today — new acceptances open tomorrow",
@@ -4662,10 +4662,9 @@
         "이메일": "Correo",
         "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ Esta sala terminó tras un saludo. Esta conexión acaba aquí.",
         "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 Chat previo en curso · los asistentes están conversando. Te avisaré cuando termine.",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 ¡Guardado como aceptado! Si la otra persona también acepta, se muestran sus Pickle ID (@handles).",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 ¡Guardado como aceptado! Si la otra persona también acepta, se muestran sus correos.",
-        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "Guardado como descarte. Envíalo a tu asistente y buscará al siguiente candidato.",
-        "되돌리기": "Deshacer",
+        "🎉 수락 선택됨 · 아직 비서에게 전달 전이에요. 전달하고 상대도 수락하면 연락처가 공개돼요.": "🎉 Aceptado seleccionado · aún no se envió a tu asistente. Si lo envías y la otra persona también acepta, se comparten los datos de contacto.",
+        "패스 선택됨 · 아직 비서에게 전달 전이에요. 전달하면 다음 후보를 이어서 찾아봐요.": "Descarte seleccionado · aún no se envió a tu asistente. Si lo envías, tu asistente seguirá buscando al siguiente candidato.",
+        "다시 고르기": "Elegir de nuevo",
         "패스하기": "Pasar",
         "내일 수락 가능": "Disponible mañana",
         "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "Ya hay un match hoy — podrás aceptar de nuevo mañana",
@@ -5126,10 +5125,9 @@
         "이메일": "メール",
         "🕊️ 인사를 나눈 뒤 종료된 방이에요. 이번 인연은 여기서 마무리됐어요.": "🕊️ 挨拶を交わして終了した部屋です。今回のご縁はここで終わりました。",
         "💬 사전 대화 진행 중 · 비서끼리 대화를 나누고 있어요. 완료되면 알림으로 알려드려요.": "💬 事前会話中 · アシスタント同士が話しています。終わったら通知でお知らせします。",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 피클 ID(@핸들)가 공개돼요.": "🎉 承諾として保存しました！相手も承諾すると、お互いのピクルID（@ハンドル）が公開されます。",
-        "🎉 수락으로 저장했어요! 상대도 수락하면 서로의 이메일이 공개돼요.": "🎉 承諾として保存しました！相手も承諾すると、お互いのメールアドレスが公開されます。",
-        "패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.": "パスとして保存しました。アシスタントに伝えると次の候補を続けて探します。",
-        "되돌리기": "元に戻す",
+        "🎉 수락 선택됨 · 아직 비서에게 전달 전이에요. 전달하고 상대도 수락하면 연락처가 공개돼요.": "🎉 承諾を選択しました · まだアシスタントに送っていません。送信して相手も承諾すると、お互いの連絡先が公開されます。",
+        "패스 선택됨 · 아직 비서에게 전달 전이에요. 전달하면 다음 후보를 이어서 찾아봐요.": "パスを選択しました · まだアシスタントに送っていません。送信すると次の候補を続けて探します。",
+        "다시 고르기": "選び直す",
         "패스하기": "パスする",
         "내일 수락 가능": "明日は承諾可",
         "오늘 성사 1건이 완료되어 새 수락은 내일부터 가능해요": "今日の成立が1件済みのため、新しい承諾は明日から可能です",
@@ -7300,19 +7298,19 @@
       if (val === "accepted") {
         targetEl.innerHTML = `
           <div class="status-banner accepted">
-            <span>🎉 수락으로 저장했어요! 상대도 수락하면 ${isPicklePair(c) ? "서로의 피클 ID(@핸들)가 공개돼요." : "서로의 이메일이 공개돼요."}</span>
+            <span>🎉 수락 선택됨 · 아직 비서에게 전달 전이에요. 전달하고 상대도 수락하면 연락처가 공개돼요.</span>
             <span class="banner-btns">
               <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'accepted')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">다시 고르기</button>
             </span>
           </div>`;
       } else if (val === "passed") {
         targetEl.innerHTML = `
           <div class="status-banner passed">
-            <span>패스로 저장했어요. 비서에게 전달하면 다음 후보를 이어서 찾아봐요.</span>
+            <span>패스 선택됨 · 아직 비서에게 전달 전이에요. 전달하면 다음 후보를 이어서 찾아봐요.</span>
             <span class="banner-btns">
               <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="openDecisionRelay('${cid}', 'passed')">비서에게 전달</button>
-              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">되돌리기</button>
+              <button class="btn btn-ghost" style="padding:6px 10px; font-size:12px;" onclick="setDecision('${cid}', '')">다시 고르기</button>
             </span>
           </div>`;
       } else {
@@ -8812,7 +8810,7 @@
       if (btn) { btn.disabled = false; btn.style.opacity = "1"; btn.textContent = "네, 모두 삭제할게요"; }
     }
 
-    const APP_SKILL_VERSION = "1.8.0";
+    const APP_SKILL_VERSION = "1.8.1";
 
     let LATEST_SKILL_VERSION_SEEN = "";
 
